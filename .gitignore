@@ -1,0 +1,10 @@
+# what Jupyter and Python write when a notebook is opened or a module is imported
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# what the synthetic example of the pipeline and its jobs write, and the local file of paths
+pipeline/src/training/example_runs/
+pipeline/src/*/logs/
+pipeline/paths.local.yaml
+*.log

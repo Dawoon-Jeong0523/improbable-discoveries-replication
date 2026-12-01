@@ -1,0 +1,214 @@
+{
+  "built": "2026-09-07T16:11:58",
+  "chunk_docs": 100000,
+  "corpus": "training_corpora.paper_by_year_with_id (work_<year>.parquet)",
+  "usable_from": "usable = rows with publication year == file year, non-null openalex_id and >= 10 words (counted by the pilot sampler of the production run)",
+  "hash": "blake2b(f'{year}:{openalex_id}', 8 bytes) mod n_chunks",
+  "years": {
+    "1980": {
+      "corpus_rows": 452068,
+      "usable": 405160,
+      "n_chunks": 5
+    },
+    "1981": {
+      "corpus_rows": 470310,
+      "usable": 422628,
+      "n_chunks": 5
+    },
+    "1982": {
+      "corpus_rows": 482347,
+      "usable": 429973,
+      "n_chunks": 5
+    },
+    "1983": {
+      "corpus_rows": 514996,
+      "usable": 459146,
+      "n_chunks": 5
+    },
+    "1984": {
+      "corpus_rows": 541647,
+      "usable": 483057,
+      "n_chunks": 5
+    },
+    "1985": {
+      "corpus_rows": 570461,
+      "usable": 510930,
+      "n_chunks": 6
+    },
+    "1986": {
+      "corpus_rows": 600024,
+      "usable": 537877,
+      "n_chunks": 6
+    },
+    "1987": {
+      "corpus_rows": 644103,
+      "usable": 576823,
+      "n_chunks": 6
+    },
+    "1988": {
+      "corpus_rows": 676212,
+      "usable": 605716,
+      "n_chunks": 7
+    },
+    "1989": {
+      "corpus_rows": 753385,
+      "usable": 674628,
+      "n_chunks": 7
+    },
+    "1990": {
+      "corpus_rows": 796605,
+      "usable": 714514,
+      "n_chunks": 8
+    },
+    "1991": {
+      "corpus_rows": 812548,
+      "usable": 724974,
+      "n_chunks": 8
+    },
+    "1992": {
+      "corpus_rows": 849903,
+      "usable": 760605,
+      "n_chunks": 8
+    },
+    "1993": {
+      "corpus_rows": 889149,
+      "usable": 801057,
+      "n_chunks": 9
+    },
+    "1994": {
+      "corpus_rows": 926091,
+      "usable": 835054,
+      "n_chunks": 9
+    },
+    "1995": {
+      "corpus_rows": 974466,
+      "usable": 874544,
+      "n_chunks": 9
+    },
+    "1996": {
+      "corpus_rows": 1027255,
+      "usable": 901389,
+      "n_chunks": 10
+    },
+    "1997": {
+      "corpus_rows": 1050731,
+      "usable": 924411,
+      "n_chunks": 10
+    },
+    "1998": {
+      "corpus_rows": 1119490,
+      "usable": 978148,
+      "n_chunks": 10
+    },
+    "1999": {
+      "corpus_rows": 1195463,
+      "usable": 1043854,
+      "n_chunks": 11
+    },
+    "2000": {
+      "corpus_rows": 1370770,
+      "usable": 1192813,
+      "n_chunks": 12
+    },
+    "2001": {
+      "corpus_rows": 1485145,
+      "usable": 1302209,
+      "n_chunks": 14
+    },
+    "2002": {
+      "corpus_rows": 1919128,
+      "usable": 1726957,
+      "n_chunks": 18
+    },
+    "2003": {
+      "corpus_rows": 1949614,
+      "usable": 1721397,
+      "n_chunks": 18
+    },
+    "2004": {
+      "corpus_rows": 2121806,
+      "usable": 1858246,
+      "n_chunks": 19
+    },
+    "2005": {
+      "corpus_rows": 2322946,
+      "usable": 2076689,
+      "n_chunks": 21
+    },
+    "2006": {
+      "corpus_rows": 2566281,
+      "usable": 2311400,
+      "n_chunks": 24
+    },
+    "2007": {
+      "corpus_rows": 2774343,
+      "usable": 2490200,
+      "n_chunks": 25
+    },
+    "2008": {
+      "corpus_rows": 2997324,
+      "usable": 2724510,
+      "n_chunks": 28
+    },
+    "2009": {
+      "corpus_rows": 3296224,
+      "usable": 2971132,
+      "n_chunks": 30
+    },
+    "2010": {
+      "corpus_rows": 3660085,
+      "usable": 3290319,
+      "n_chunks": 33
+    },
+    "2011": {
+      "corpus_rows": 3751565,
+      "usable": 3343719,
+      "n_chunks": 34
+    },
+    "2012": {
+      "corpus_rows": 3898154,
+      "usable": 3480009,
+      "n_chunks": 35
+    },
+    "2013": {
+      "corpus_rows": 4079081,
+      "usable": 3640607,
+      "n_chunks": 37
+    },
+    "2014": {
+      "corpus_rows": 4046822,
+      "usable": 3602824,
+      "n_chunks": 37
+    },
+    "2015": {
+      "corpus_rows": 3978924,
+      "usable": 3550094,
+      "n_chunks": 36
+    },
+    "2016": {
+      "corpus_rows": 3842611,
+      "usable": 3452092,
+      "n_chunks": 35
+    },
+    "2017": {
+      "corpus_rows": 3813664,
+      "usable": 3461852,
+      "n_chunks": 35
+    },
+    "2018": {
+      "corpus_rows": 4062508,
+      "usable": 3684045,
+      "n_chunks": 37
+    },
+    "2019": {
+      "corpus_rows": 4364647,
+      "usable": 3946543,
+      "n_chunks": 40
+    },
+    "2020": {
+      "corpus_rows": 4909805,
+      "usable": 4414268,
+      "n_chunks": 45
+    }
+  }
+}

@@ -1,0 +1,7 @@
+group,filed,patents,families,share_in_a_family_of_2_or_more,share_not_first,share_first_member_of_an_earlier_year
+all patents,1980-2020,6803225,5565424,29.6,18.9,16.8
+PPP patents,1980-2020,253051,198300,39.5,25.7,23.5
+non-PPP patents citing papers,1980-2020,1699518,1253430,43.2,29.4,26.1
+other patents,1980-2020,4850656,4186819,24.4,14.8,13.3
+all patents,1980-2000,2224946,2107641,10.9,5.5,4.8
+all patents,2001-2020,4578279,3516749,38.8,25.3,22.7

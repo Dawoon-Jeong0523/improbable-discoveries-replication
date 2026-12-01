@@ -1,0 +1,6 @@
+outcome,The patent's citation rank,The patent's citation rank,The patent's citation rank,The patent's Foundation rank,The patent's Foundation rank,The patent's Foundation rank,The paper's citation rank,The paper's citation rank,The paper's citation rank
+cross_level,low,middle,high,low,middle,high,low,middle,high
+own_level,,,,,,,,,
+high,+2.2**,+1.3***,+0.7**,+2.2**,+1.2***,+0.6**,−3.7***,−1.8***,−0.9***
+middle,+0.2,0,−0.1,+0.3,0,−0.0,−1.2***,0,+0.3*
+low,−1.6***,−1.2***,−0.6,−1.0***,−0.7**,−0.4,−0.0,+0.8***,+0.1

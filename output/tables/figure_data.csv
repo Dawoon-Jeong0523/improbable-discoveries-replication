@@ -1,0 +1,50 @@
+figure,panels,observations,count
+Figure 1,"C, D",papers citing the paper of the pair,9
+Figure 1,"C, D",patents citing its paired patent,626
+Figure 1,E-H,pairs on the five-year window,246062
+Figure 1,E-H,pairs on the three-year window,207007
+Figure 1,E-H,pairs on the ten-year window,225092
+Figure S12,"B, D, E",articles followed for twenty years,16994606
+Figure S12,"B, D, E",documents citing these articles,620156170
+Figure S12,"B, D, E",patents followed for twenty years,3227736
+Figure S12,"B, D, E",patents citing these patents,79960934
+Figure S12,C,groups with a Foundation curve,475
+Figure S12,C,groups with an Extension curve,479
+Figure S12,C,groups with a Generalization curve,531
+Figure 2,"B, K",words written as a single WordPiece,7444
+Figure 2,"B, K",words shared by the two corpora,11516
+Figure 2,C,papers,45826438
+Figure 2,D-F,papers,30323003
+Figure 2,G,patents,6803224
+Figure 2,H-J,patents,3527855
+Figure 3,A (surface),pairs drawn,329053
+Figure 3,A (surface),pairs,335702
+Figure 3,A (insets),"pair observations, paper side",311898
+Figure 3,A (insets),"pair observations, patent side",334680
+Figure 3,A (insets),papers of the reference distribution,45862407
+Figure 3,A (insets),patents of the reference distribution,6803225
+Figure 3,B (percentiles),PPP papers,263977
+Figure 3,B (percentiles),non-PPP papers,67359923
+Figure 3,B (percentiles),PPP patents,254018
+Figure 3,B (percentiles),non-PPP patents,6559521
+Figure 3,B (shares),PPP papers,244789
+Figure 3,B (shares),non-PPP papers,49639403
+Figure 3,B (shares),PPP patents,201843
+Figure 3,B (shares),non-PPP patents,5188006
+Figure 3,"C, D",pairs,246062
+Figure 3,"C, D",papers,155770
+Figure 3,"C, D",patents,152731
+Figure 4,A-C,papers,44437644
+Figure 4,A-C,PPP papers,227577
+Figure 4,D-F,patents,6471417
+Figure 4,D-F,PPP patents,250093
+Figure 4,G,papers,37136382
+Figure 4,H,patents,5303820
+Figure 4,I (counts),patents,4578279
+Figure 4,I (counts),PPP patents,173810
+Figure 4,I (counts),non-PPP patents citing papers,1284909
+Figure 4,I (counts),other patents,3119560
+Figure 4,I (shares),patents,3601169
+Figure 4,I (shares),PPP patents,138253
+Figure 4,I (shares),non-PPP patents citing papers,1031179
+Figure 4,I (shares),other patents,2431737

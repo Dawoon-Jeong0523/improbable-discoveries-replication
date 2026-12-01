@@ -1,0 +1,18 @@
+outcome,pairs,citations,citations,foundation,foundation
+document,,paper,patent,paper,patent
+label,,,,,
+All pairs,246062,−2.7***,+3.2***,−3.3***,+2.1***
+Engineering,61339,−3.0***,+1.6*,−6.2***,+0.3
+Medicine,49024,−3.2***,+4.0***,−2.3*,+3.5***
+Biology,37394,−2.8***,+4.7***,−3.4**,+3.2***
+Computer Science,36628,−1.0**,+4.5***,+0.3,+3.0***
+Materials Science,15907,−4.1***,+1.9,−3.5*,−0.3
+Physics,11794,−1.7***,+0.6,−3.3,+0.4
+Chemistry,9873,−0.8,+3.3*,−3.0,+1.8
+Other fields,22509,−2.2***,+1.9,−2.1,+1.2
+A  Human necessities,40414,−3.8***,+3.3***,−3.1**,+4.3***
+B  Operations; transport,9288,−4.7***,−1.5,−9.2***,−1.7
+C  Chemistry; metallurgy,76273,−1.6***,+3.1***,−2.5**,+1.5**
+F  Mechanical engineering,2811,−2.0,−1.1,−3.2,−3.1
+G  Physics,69994,−3.0***,+3.9***,−3.6***,+2.4***
+H  Electricity,45688,−2.0***,+3.1***,−2.2*,+0.6

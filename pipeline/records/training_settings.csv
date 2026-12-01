@@ -1,0 +1,169 @@
+chain,setting,value,read_from
+OA_BERT,num_train_epochs,1,training_args.bin of every trained year
+OA_BERT,per_device_train_batch_size,32,training_args.bin of every trained year
+OA_BERT,gradient_accumulation_steps,1,training_args.bin of every trained year
+OA_BERT,learning_rate,0.0001,training_args.bin of every trained year
+OA_BERT,lr_scheduler_type,linear,training_args.bin of every trained year
+OA_BERT,warmup_ratio,0.02,training_args.bin of every trained year
+OA_BERT,warmup_steps,0,training_args.bin of every trained year
+OA_BERT,weight_decay,0.01,training_args.bin of every trained year
+OA_BERT,max_grad_norm,1.0,training_args.bin of every trained year
+OA_BERT,optim,adamw_torch_fused,training_args.bin of every trained year
+OA_BERT,adam_beta1,0.9,training_args.bin of every trained year
+OA_BERT,adam_beta2,0.999,training_args.bin of every trained year
+OA_BERT,adam_epsilon,1e-08,training_args.bin of every trained year
+OA_BERT,bf16,True,training_args.bin of every trained year
+OA_BERT,fp16,False,training_args.bin of every trained year
+OA_BERT,seed,42,training_args.bin of every trained year
+OA_BERT,group_by_length,True,training_args.bin of every trained year
+OA_BERT,eval_strategy,no,training_args.bin of every trained year
+OA_BERT,do_eval,False,training_args.bin of every trained year
+OA_BERT,load_best_model_at_end,False,training_args.bin of every trained year
+OA_BERT,save_strategy,epoch,training_args.bin of every trained year
+OA_BERT,logging_strategy,epoch,training_args.bin of every trained year
+OA_BERT,max_length,256,parameters printed by the trainer in every training log
+OA_BERT,mlm_prob,0.15,parameters printed by the trainer in every training log
+OA_BERT,min_samples_per_year,100,parameters printed by the trainer in every training log
+OA_BERT,start_year,1976,parameters printed by the trainer in every training log
+OA_BERT,end_year,2025,parameters printed by the trainer in every training log
+OA_BERT,lowercase_abstracts_when_loading,True,"line ""lowercase"" of every training log"
+OA_SciBERT,num_train_epochs,1,training_args.bin of every trained year
+OA_SciBERT,per_device_train_batch_size,32,training_args.bin of every trained year
+OA_SciBERT,gradient_accumulation_steps,1,training_args.bin of every trained year
+OA_SciBERT,learning_rate,0.0001,training_args.bin of every trained year
+OA_SciBERT,lr_scheduler_type,linear,training_args.bin of every trained year
+OA_SciBERT,warmup_ratio,0.02,training_args.bin of every trained year
+OA_SciBERT,warmup_steps,0,training_args.bin of every trained year
+OA_SciBERT,weight_decay,0.01,training_args.bin of every trained year
+OA_SciBERT,max_grad_norm,1.0,training_args.bin of every trained year
+OA_SciBERT,optim,adamw_torch_fused,training_args.bin of every trained year
+OA_SciBERT,adam_beta1,0.9,training_args.bin of every trained year
+OA_SciBERT,adam_beta2,0.999,training_args.bin of every trained year
+OA_SciBERT,adam_epsilon,1e-08,training_args.bin of every trained year
+OA_SciBERT,bf16,True,training_args.bin of every trained year
+OA_SciBERT,fp16,False,training_args.bin of every trained year
+OA_SciBERT,seed,42,training_args.bin of every trained year
+OA_SciBERT,group_by_length,True,training_args.bin of every trained year
+OA_SciBERT,eval_strategy,no,training_args.bin of every trained year
+OA_SciBERT,do_eval,False,training_args.bin of every trained year
+OA_SciBERT,load_best_model_at_end,False,training_args.bin of every trained year
+OA_SciBERT,save_strategy,epoch,training_args.bin of every trained year
+OA_SciBERT,logging_strategy,epoch,training_args.bin of every trained year
+OA_SciBERT,max_length,256,parameters printed by the trainer in every training log
+OA_SciBERT,mlm_prob,0.15,parameters printed by the trainer in every training log
+OA_SciBERT,min_samples_per_year,100,parameters printed by the trainer in every training log
+OA_SciBERT,start_year,1976,parameters printed by the trainer in every training log
+OA_SciBERT,end_year,2025,parameters printed by the trainer in every training log
+OA_SciBERT,lowercase_abstracts_when_loading,True,"line ""lowercase"" of every training log"
+Pat_BERT,num_train_epochs,1,training_args.bin of every trained year
+Pat_BERT,per_device_train_batch_size,32,training_args.bin of every trained year
+Pat_BERT,gradient_accumulation_steps,1,training_args.bin of every trained year
+Pat_BERT,learning_rate,0.0001,training_args.bin of every trained year
+Pat_BERT,lr_scheduler_type,linear,training_args.bin of every trained year
+Pat_BERT,warmup_ratio,0.02,training_args.bin of every trained year
+Pat_BERT,warmup_steps,0,training_args.bin of every trained year
+Pat_BERT,weight_decay,0.01,training_args.bin of every trained year
+Pat_BERT,max_grad_norm,1.0,training_args.bin of every trained year
+Pat_BERT,optim,adamw_torch_fused,training_args.bin of every trained year
+Pat_BERT,adam_beta1,0.9,training_args.bin of every trained year
+Pat_BERT,adam_beta2,0.999,training_args.bin of every trained year
+Pat_BERT,adam_epsilon,1e-08,training_args.bin of every trained year
+Pat_BERT,bf16,True,training_args.bin of every trained year
+Pat_BERT,fp16,False,training_args.bin of every trained year
+Pat_BERT,seed,42,training_args.bin of every trained year
+Pat_BERT,group_by_length,True,training_args.bin of every trained year
+Pat_BERT,eval_strategy,no,training_args.bin of every trained year
+Pat_BERT,do_eval,False,training_args.bin of every trained year
+Pat_BERT,load_best_model_at_end,False,training_args.bin of every trained year
+Pat_BERT,save_strategy,epoch,training_args.bin of every trained year
+Pat_BERT,logging_strategy,epoch,training_args.bin of every trained year
+Pat_BERT,max_length,256,parameters printed by the trainer in every training log
+Pat_BERT,mlm_prob,0.15,parameters printed by the trainer in every training log
+Pat_BERT,min_samples_per_year,100,parameters printed by the trainer in every training log
+Pat_BERT,start_year,1976,parameters printed by the trainer in every training log
+Pat_BERT,end_year,2025,parameters printed by the trainer in every training log
+Pat_BERT,lowercase_abstracts_when_loading,True,"line ""lowercase"" of every training log"
+Pat_PatBERT,num_train_epochs,1,training_args.bin of every trained year
+Pat_PatBERT,per_device_train_batch_size,32,training_args.bin of every trained year
+Pat_PatBERT,gradient_accumulation_steps,1,training_args.bin of every trained year
+Pat_PatBERT,learning_rate,0.0001,training_args.bin of every trained year
+Pat_PatBERT,lr_scheduler_type,linear,training_args.bin of every trained year
+Pat_PatBERT,warmup_ratio,0.02,training_args.bin of every trained year
+Pat_PatBERT,warmup_steps,0,training_args.bin of every trained year
+Pat_PatBERT,weight_decay,0.01,training_args.bin of every trained year
+Pat_PatBERT,max_grad_norm,1.0,training_args.bin of every trained year
+Pat_PatBERT,optim,adamw_torch_fused,training_args.bin of every trained year
+Pat_PatBERT,adam_beta1,0.9,training_args.bin of every trained year
+Pat_PatBERT,adam_beta2,0.999,training_args.bin of every trained year
+Pat_PatBERT,adam_epsilon,1e-08,training_args.bin of every trained year
+Pat_PatBERT,bf16,True,training_args.bin of every trained year
+Pat_PatBERT,fp16,False,training_args.bin of every trained year
+Pat_PatBERT,seed,42,training_args.bin of every trained year
+Pat_PatBERT,group_by_length,True,training_args.bin of every trained year
+Pat_PatBERT,eval_strategy,no,training_args.bin of every trained year
+Pat_PatBERT,do_eval,False,training_args.bin of every trained year
+Pat_PatBERT,load_best_model_at_end,False,training_args.bin of every trained year
+Pat_PatBERT,save_strategy,epoch,training_args.bin of every trained year
+Pat_PatBERT,logging_strategy,epoch,training_args.bin of every trained year
+Pat_PatBERT,max_length,256,parameters printed by the trainer in every training log
+Pat_PatBERT,mlm_prob,0.15,parameters printed by the trainer in every training log
+Pat_PatBERT,min_samples_per_year,100,parameters printed by the trainer in every training log
+Pat_PatBERT,start_year,1976,parameters printed by the trainer in every training log
+Pat_PatBERT,end_year,2025,parameters printed by the trainer in every training log
+Pat_PatBERT,lowercase_abstracts_when_loading,False,"line ""lowercase"" of every training log"
+Pat_BERT_filing,num_train_epochs,1,training_args.bin of every trained year
+Pat_BERT_filing,per_device_train_batch_size,32,training_args.bin of every trained year
+Pat_BERT_filing,gradient_accumulation_steps,1,training_args.bin of every trained year
+Pat_BERT_filing,learning_rate,0.0001,training_args.bin of every trained year
+Pat_BERT_filing,lr_scheduler_type,linear,training_args.bin of every trained year
+Pat_BERT_filing,warmup_ratio,0.02,training_args.bin of every trained year
+Pat_BERT_filing,warmup_steps,0,training_args.bin of every trained year
+Pat_BERT_filing,weight_decay,0.01,training_args.bin of every trained year
+Pat_BERT_filing,max_grad_norm,1.0,training_args.bin of every trained year
+Pat_BERT_filing,optim,adamw_torch_fused,training_args.bin of every trained year
+Pat_BERT_filing,adam_beta1,0.9,training_args.bin of every trained year
+Pat_BERT_filing,adam_beta2,0.999,training_args.bin of every trained year
+Pat_BERT_filing,adam_epsilon,1e-08,training_args.bin of every trained year
+Pat_BERT_filing,bf16,True,training_args.bin of every trained year
+Pat_BERT_filing,fp16,False,training_args.bin of every trained year
+Pat_BERT_filing,seed,42,training_args.bin of every trained year
+Pat_BERT_filing,group_by_length,True,training_args.bin of every trained year
+Pat_BERT_filing,eval_strategy,no,training_args.bin of every trained year
+Pat_BERT_filing,do_eval,False,training_args.bin of every trained year
+Pat_BERT_filing,load_best_model_at_end,False,training_args.bin of every trained year
+Pat_BERT_filing,save_strategy,epoch,training_args.bin of every trained year
+Pat_BERT_filing,logging_strategy,epoch,training_args.bin of every trained year
+Pat_BERT_filing,max_length,256,parameters printed by the trainer in every training log
+Pat_BERT_filing,mlm_prob,0.15,parameters printed by the trainer in every training log
+Pat_BERT_filing,min_samples_per_year,100,parameters printed by the trainer in every training log
+Pat_BERT_filing,start_year,1976,parameters printed by the trainer in every training log
+Pat_BERT_filing,end_year,2025,parameters printed by the trainer in every training log
+Pat_BERT_filing,lowercase_abstracts_when_loading,True,"line ""lowercase"" of every training log"
+Pat_PatBERT_filing,num_train_epochs,1,training_args.bin of every trained year
+Pat_PatBERT_filing,per_device_train_batch_size,32,training_args.bin of every trained year
+Pat_PatBERT_filing,gradient_accumulation_steps,1,training_args.bin of every trained year
+Pat_PatBERT_filing,learning_rate,0.0001,training_args.bin of every trained year
+Pat_PatBERT_filing,lr_scheduler_type,linear,training_args.bin of every trained year
+Pat_PatBERT_filing,warmup_ratio,0.02,training_args.bin of every trained year
+Pat_PatBERT_filing,warmup_steps,0,training_args.bin of every trained year
+Pat_PatBERT_filing,weight_decay,0.01,training_args.bin of every trained year
+Pat_PatBERT_filing,max_grad_norm,1.0,training_args.bin of every trained year
+Pat_PatBERT_filing,optim,adamw_torch_fused,training_args.bin of every trained year
+Pat_PatBERT_filing,adam_beta1,0.9,training_args.bin of every trained year
+Pat_PatBERT_filing,adam_beta2,0.999,training_args.bin of every trained year
+Pat_PatBERT_filing,adam_epsilon,1e-08,training_args.bin of every trained year
+Pat_PatBERT_filing,bf16,True,training_args.bin of every trained year
+Pat_PatBERT_filing,fp16,False,training_args.bin of every trained year
+Pat_PatBERT_filing,seed,42,training_args.bin of every trained year
+Pat_PatBERT_filing,group_by_length,True,training_args.bin of every trained year
+Pat_PatBERT_filing,eval_strategy,no,training_args.bin of every trained year
+Pat_PatBERT_filing,do_eval,False,training_args.bin of every trained year
+Pat_PatBERT_filing,load_best_model_at_end,False,training_args.bin of every trained year
+Pat_PatBERT_filing,save_strategy,epoch,training_args.bin of every trained year
+Pat_PatBERT_filing,logging_strategy,epoch,training_args.bin of every trained year
+Pat_PatBERT_filing,max_length,256,parameters printed by the trainer in every training log
+Pat_PatBERT_filing,mlm_prob,0.15,parameters printed by the trainer in every training log
+Pat_PatBERT_filing,min_samples_per_year,100,parameters printed by the trainer in every training log
+Pat_PatBERT_filing,start_year,1976,parameters printed by the trainer in every training log
+Pat_PatBERT_filing,end_year,2025,parameters printed by the trainer in every training log
+Pat_PatBERT_filing,lowercase_abstracts_when_loading,False,"line ""lowercase"" of every training log"

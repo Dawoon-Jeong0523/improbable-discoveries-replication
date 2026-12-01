@@ -1,0 +1,9 @@
+contrast,measure,mean_low,mean_high,difference,firms
+deciles 8-10 against 1-3,raw,48.28,54.62,+6.34***,5878
+deciles 8-10 against 1-3,within firm × grant year,50.64,50.69,+0.05*,5878
+deciles 8-10 against 1-3,… and net of patents per firm-day,50.66,50.67,+0.00,5878
+deciles 8-10 against 1-3,"top 10%, raw",9.0,11.69,+2.69***,5878
+deciles 8-10 against 1-3,"top 10%, within firm × grant year",10.06,10.05,-0.01,5878
+PPP patents against the other patents,raw,50.43,56.43,+6.00**,6093
+PPP patents against the other patents,within firm × grant year,50.66,50.75,+0.09**,6093
+PPP patents against the other patents,… and net of patents per firm-day,50.66,50.68,+0.02,6093

@@ -1,0 +1,5 @@
+sample,pairs,pearson,spearman,pearson_within_cells
+pairs with both improbability deciles,333117,0.082,0.083,0.089
+"the sample of Figure 3 c, d",246062,0.084,0.083,0.090
+one pair per paper (drawn at random),204300,0.085,0.084,0.093
+one pair per patent (drawn at random),203947,0.090,0.091,0.097

@@ -1,0 +1,9 @@
+condition,pairs,papers,patents
+paper and patent of 1980-2020 with a reference,335702,205515,205604
+both with an improbability decile,333117,204300,203947
+paper's five-year window closed,333115,204299,203946
+patent's five-year window observed,333115,204299,203946
+both five-year citation percentiles observed,333111,204296,203944
+paper cited within its window,311293,189211,192601
+"patent cited within its window (Figure 3C, D)",246062,155770,152731
+of which: patent's window complete (filed by 2013),185666,122642,115872

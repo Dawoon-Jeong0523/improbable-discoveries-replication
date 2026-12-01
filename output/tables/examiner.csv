@@ -1,0 +1,8 @@
+measure,window_years,citation_type,PPP patents,non-PPP patents citing papers,other patents,PPP patents minus non-PPP patents citing papers,non-PPP patents citing papers minus other patents
+examiner-added citations per patent,5,all types,+0.144***,+0.174***,+0.027*,-0.031*,+0.148***
+examiner-added citations per patent,5,foundation,+0.024***,+0.035***,+0.009***,-0.011**,+0.025***
+examiner-added citations per patent,5,extension,+0.014***,+0.021***,-0.009**,-0.007,+0.031***
+examiner-added citations per patent,5,generalization,+0.106***,+0.119***,+0.027***,-0.013,+0.092***
+examiner-added citations per patent,10,all types,+0.329***,+0.373***,+0.104***,-0.044,+0.269***
+examiner-added share,5,all types,+1.23***,+0.82***,-0.51*,+0.41,+1.33***
+examiner-added share,10,all types,+1.07***,+0.61***,-0.41,+0.46**,+1.02***

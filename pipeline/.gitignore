@@ -1,0 +1,4 @@
+paths.local.yaml
+src/training/example_runs/
+src/*/logs/
+__pycache__/

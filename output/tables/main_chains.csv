@@ -1,0 +1,3 @@
+chain,-25,-1,0,25,yearly_change_percent,break_log,break_percent,break_percent_of_sd
+OA_BERT,4.69,3.2,3.1,3.13,-1.54,-0.0101,-1.0,1.8
+Pat_BERT_filing,2.75,2.36,2.29,2.66,-0.65,-0.0168,-1.7,3.9

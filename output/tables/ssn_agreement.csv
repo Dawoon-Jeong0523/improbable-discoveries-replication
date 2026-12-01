@@ -1,0 +1,8 @@
+measure,papers,rho,equal_percent,within_one_percent,same_sign_percent
+Five-year citations,44885589,0.995,73.9,88.5,
+CD index (disruption),39874836,0.776,,,79.9
+"Journal-pair z-score, median",30592053,0.695,,,98.1
+"Journal-pair z-score, 10th percentile",30592053,0.685,,,77.1
+Sleeping-beauty coefficient,39420015,0.593,,,65.5
+Authors,44694580,0.839,84.9,91.6,
+References,44921297,0.991,46.7,67.8,

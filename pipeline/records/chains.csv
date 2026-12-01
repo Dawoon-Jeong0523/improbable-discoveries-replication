@@ -1,0 +1,7 @@
+chain,training_key,checkpoint_folder,domain,corpus_year,initialization,layers,hidden_size,attention_heads,vocabulary,checkpoints,first_year,last_year,years_trained,years_not_trained,abstracts_trained_on,training_hours,gpu,submissions,python,torch,transformers
+OA_BERT,paper_bert,Annual_OpenAlexBERT_base_fast,paper,publication,bert-base-uncased,12,768,12,30522,50,1976,2025,49,2025,97966598,105.7,NVIDIA H100 NVL,3,3.12.12,2.9.1+cu128,4.57.3
+OA_SciBERT,paper_scibert,Annual_OpenAlexSciBERT_base_fast,paper,publication,allenai/scibert_scivocab_uncased,12,768,12,31090,50,1976,2025,49,2025,97966598,110.5,NVIDIA H100 NVL,3,3.12.12,2.9.1+cu128,4.57.3
+Pat_BERT,patent_bert,Annual_PatentBERT_base_fast,patent,grant,bert-base-uncased,12,768,12,30522,50,1976,2025,50,,8531165,1.9,NVIDIA H200,1,3.12.12,2.9.1+cu128,4.57.3
+Pat_PatBERT,patent_patbert,Annual_PatentBERT_pretrain_fast,patent,grant,BERT for Patents (local copy),24,1024,16,39859,50,1976,2025,50,,8531165,4.3,NVIDIA H200,1,3.12.12,2.9.1+cu128,4.57.3
+Pat_BERT_filing,patent_bert_filing,Annual_PatentBERT_base_filing,patent,filing,bert-base-uncased,12,768,12,30522,50,1976,2025,50,,8414327,1.9,NVIDIA H200,1,3.12.12,2.9.1+cu128,4.57.3
+Pat_PatBERT_filing,patent_patbert_filing,Annual_PatentBERT_pretrain_filing,patent,filing,BERT for Patents (local copy),24,1024,16,39859,50,1976,2025,50,,8414327,4.2,NVIDIA H200,1,3.12.12,2.9.1+cu128,4.57.3

@@ -1,0 +1,9 @@
+corner,paper_id,journal,publication_year,field,paper_improbability,paper_improbability_decile,paper_citation_percentile,patent_id,assignee,filing_year,cpc_section,patent_improbability,patent_improbability_decile,patent_citation_percentile
+both probable,W2112430581,ACM Transactions on Information Systems,2005,Computer Science,-1.23,1,1.0,8103611,New York University,2009,G,-1.23,1,1.0
+both probable,W2035373899,Energy & Environmental Science,2010,Engineering,-0.87,2,1.0,8277643,University of Massachusetts,2009,C,-0.98,2,1.0
+"paper improbable, patent probable",W2081198853,Annals of Physics,2007,Engineering,1.14,9,1.0,8400024,MASSACHUSETTS INSTITUTE OF TECHNOLOGY,2009,B,-1.26,1,1.0
+"paper improbable, patent probable",W2138368127,Journal of Vacuum Science & Technology B Microelectronics and Nanometer Structures Processing Measurement and Phenomena,2000,Engineering,0.9,9,1.0,6932934,"Molecular Imprints, Inc.",2002,G,-1.17,2,1.0
+"paper probable, patent improbable",W2108038398,Nature Biotechnology,2014,"Biochemistry, Genetics and Molecular Biology",-1.16,1,1.0,10119133,The General Hospital Corporation,2014,C,1.89,10,1.0
+"paper probable, patent improbable",W2119708685,Proceedings of the National Academy of Sciences,2006,Engineering,-1.36,1,1.0,7371400,The General Hospital Corporation,2002,A,1.04,9,1.0
+both improbable,W2157614013,,2009,Computer Science,1.49,10,1.0,8160063,Microsoft Corporation,2009,H,1.88,10,1.0
+both improbable,W1983488739,Proceedings of the National Academy of Sciences,1990,Medicine,1.04,9,1.0,5240846,THE REGENTS OF THE UNIVERSITY OF MICHIGAN,1990,C,1.81,10,1.0

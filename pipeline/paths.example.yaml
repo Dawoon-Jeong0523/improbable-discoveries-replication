@@ -1,0 +1,40 @@
+# Where the pipeline finds its inputs and writes its outputs. Copy to paths.local.yaml (in this folder) and fill in; the
+# scripts read it through src/scitech/config.py (the environment variable SCITECH_PATHS names another file).
+
+training_corpora:
+  # Inputs and intermediates of src/training/build_paper_corpus.py: the OpenAlex works dump (a directory of parquet
+  # shards) and the English works with an abstract, partitioned by publication year
+  openalex_works_dump: /path/to/openalex/works.parquet
+  paper_partitioned: /path/to/works_en_1970plus_by_year
+  # The annual corpora the chains train on
+  paper_by_year: /path/to/OpenAlex/Data                              # work_<year>.parquet
+  paper_by_year_with_id: /path/to/OpenAlex/Data/work_by_year_with_id  # work_<year>.parquet, the same rows with openalex_id (scored)
+  patent_filing_year: /path/to/patent_filing_year                    # patents_<year>.parquet, year = filing year
+  patent_grant_year: /path/to/patent_grant_year                      # patents_<year>.parquet, year = grant year (robustness chains)
+
+patentsview:
+  # The PatentsView bulk tables read by src/training/build_patent_corpus.py: g_patent, g_application, g_patent_abstract
+  granted_raw: /path/to/PatentsView/Granted
+  # patent_id, filing_year, grant_year of every patent: the second patent clock of the year-matrix scorer
+  metadata_all: /path/to/patent_metadata_all.parquet
+
+pairs:
+  # The patent-paper pairs with both abstracts (paperid, patent_id, paper_abstract, patent_abstract, paper_year,
+  # filing_year, ...), and the table with the papers' revised abstracts
+  ppp_links: /path/to/PPP_df_wabstract.parquet
+  ppp_links_rev: /path/to/PPP_df_wabstract_rev.parquet
+
+models:
+  hf_cache: /path/to/.cache/huggingface         # holds bert-base-uncased and allenai/scibert_scivocab_uncased
+  patentbert_base_local: /path/to/PatentBERT    # BERT for Patents: config.json, model.safetensors, tokenizer files
+  checkpoints_root: /path/to/checkpoints        # <chain>/<year>/{final_model,final_tokenizer}
+
+scores:
+  root: /path/to/scores                         # PaperCorpusAll/<chain>/paper_<year>.parquet, PatentCorpus/<chain>/clock_<clock>/patent_<year>.parquet
+  ppp: /path/to/scores/PPP                      # <chain>/paper_<year>.parquet, <chain>/clock_<clock>/patent_<year>.parquet
+  ppp_rev: /path/to/scores/PPP_rev              # re-scored pair papers
+  ppp_docs: /path/to/PPP_docs                   # frozen document lists of the pair scorers
+  ppp_cross: /path/to/scores/PPP_cross          # <chain>/<side>_m<model year>.parquet
+  ppp_cross_docs: /path/to/PPP_docs_cross       # document lists of the cross scorer, each with its checkpoint
+  contamination: /path/to/year_matrix_samples   # sample_papers.csv, sample_patents_grant.csv, sample_patents_filing.csv
+  contamination_matrix: /path/to/year_matrix    # matrix/<chain>_<checkpoint year>.parquet, pppl_year_matrix.parquet

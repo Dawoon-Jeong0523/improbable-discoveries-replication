@@ -1,0 +1,19 @@
+domain,group,documents,foundation,extension,generalization
+paper,Medicine,3824713,1.34,0.57,0.84
+paper,Biology,2517232,1.28,0.53,0.90
+paper,Engineering,1841663,1.54,0.67,0.96
+paper,Physics,1235523,1.22,0.52,0.73
+paper,Social Sciences,888734,1.94,0.90,1.19
+paper,Materials Science,791899,1.38,0.60,0.93
+paper,Chemistry,726973,1.25,0.55,0.77
+paper,Computer Science,613009,1.46,0.66,1.00
+paper,GeoScience,429943,1.71,0.69,0.97
+paper,Mathematics,405656,1.76,0.78,1.26
+patent,G,757089,1.46,0.63,0.70
+patent,H,690374,1.41,0.60,0.67
+patent,B,541949,1.69,0.70,0.80
+patent,A,425731,1.95,0.78,0.82
+patent,C,404731,1.64,0.67,0.78
+patent,F,266576,1.67,0.71,0.82
+patent,E,96342,1.69,0.74,0.88
+patent,D,43434,1.66,0.69,0.78

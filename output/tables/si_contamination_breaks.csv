@@ -1,0 +1,11 @@
+domain,chain,clock,training_clock,jump,pseudo_perplexity_percent,percent_of_sd,slope_before,slope_after
+paper,OA_BERT,publication,True,-0.0101,-1.0,-1.9,-0.0085,0.0059
+paper,OA_SciBERT,publication,True,-0.0118,-1.2,-2.2,-0.0093,0.0051
+patent,Pat_BERT_filing,filing,True,-0.0168,-1.7,-3.8,-0.005,0.0034
+patent,Pat_BERT_filing,grant,False,0.0062,0.6,1.4,-0.0055,0.0046
+patent,Pat_PatBERT_filing,filing,True,-0.0282,-2.8,-6.4,-0.0061,0.0033
+patent,Pat_PatBERT_filing,grant,False,0.0055,0.5,1.2,-0.008,0.0046
+patent,Pat_BERT,grant,True,-0.0222,-2.2,-5.0,-0.0049,0.004
+patent,Pat_BERT,filing,False,-0.0107,-1.1,-2.4,-0.0052,-0.0013
+patent,Pat_PatBERT,grant,True,-0.0319,-3.1,-7.2,-0.0066,0.0041
+patent,Pat_PatBERT,filing,False,-0.0218,-2.2,-4.9,-0.0049,-0.0023
