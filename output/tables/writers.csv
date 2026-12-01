@@ -1,11 +1,11 @@
 domain,,paper,paper,patent,patent
 population,,all documents,PPP documents,all documents,PPP documents
 attribute,contrast,,,,
-career age,early career minus mid career,+0.114***,+0.081***,+0.075***,+0.155***
+career age,early career minus mid career,+0.113***,+0.081***,+0.075***,+0.155***
 career age,senior minus mid career,+0.040***,-0.028***,+0.025***,-0.016
 team size,two largest sizes minus sizes 1 and 2,-0.328***,-0.112***,-0.065***,-0.142***
 scientist-inventors,two minus one,-0.000,+0.017***,+0.077***,+0.025***
 scientist-inventors,three minus one,+0.020***,+0.022***,+0.118***,+0.054***
 scientist-inventors,four or more minus one,+0.042***,+0.037***,+0.083***,+0.027*
 scientist-inventors,three or more minus one or two,+0.028***,+0.021***,+0.084***,+0.031***
-,documents (career age),"44,437,644","227,577","6,471,417","250,093"
+,documents (career age),"44,371,307","227,387","6,471,417","250,093"

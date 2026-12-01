@@ -332,7 +332,7 @@ Read by `notebooks/Figure3.ipynb`.
 
 ### `figure3/pairs.parquet`
 
-246,062 rows. One row: one patent-paper pair of the sample of panels C and D (both five-year windows closed, both documents cited).
+245,876 rows. One row: one patent-paper pair of the sample of panels C and D (both five-year windows closed, both documents cited).
 
 Read by `notebooks/Figure3.ipynb` and `notebooks/SI_S01_data.ipynb` and `notebooks/SI_S06_pairs.ipynb` and `notebooks/SI_S09_encoders.ipynb`.
 
@@ -645,7 +645,7 @@ Read by `notebooks/SI_S01_data.ipynb`.
 
 ### `si/s01_data/count_histogram.parquet`
 
-1,142 rows. One row: one cell of the joint distribution of the two five-year counts that holds at least one paper.
+1,141 rows. One row: one cell of the joint distribution of the two five-year counts that holds at least one paper.
 
 Read by `notebooks/SI_S01_data.ipynb`.
 
@@ -724,7 +724,7 @@ Read by `notebooks/SI_S01_data.ipynb`.
 
 | column | meaning |
 | --- | --- |
-| `citation_count` | "this study" (the line of Figure 3C, D, on its 246,062 pairs) or "SciSciNet v2" (its count, over the pairs whose paper it holds) |
+| `citation_count` | "this study" (the line of Figure 3C, D, on its 245,876 pairs) or "SciSciNet v2" (its count, over the pairs whose paper it holds) |
 | `ordered_by` | whose improbability orders the pairs: paper (Figure 3C) or patent (Figure 3D) |
 | `improbability_decile` | decile of that improbability among the paired documents |
 | `mean_rank` | adjusted mean of the paper's five-year citation rank (0-1) at that decile (the other document's decile and both cohort cells held fixed) |
@@ -1223,7 +1223,7 @@ Read by `notebooks/SI_S04_timing.ipynb`.
 
 ### `si/s04_timing/curvature_topics_groups.parquet`
 
-7,053 rows. One row: one OpenAlex topic (papers) or CPC main group (patents) and one citation type.
+7,041 rows. One row: one OpenAlex topic (papers) or CPC main group (patents) and one citation type.
 
 Read by `notebooks/SI_S04_timing.ipynb`.
 
@@ -2257,7 +2257,7 @@ Read by `notebooks/SI_S05_words_and_terms.ipynb`.
 
 ### `si/s05_words_and_terms/ppp_word_rates.parquet`
 
-6,472 rows. One row: a single-piece word used at least 50 times in the abstracts of the main pairs' papers and of their patents (in alphabetical order).
+6,469 rows. One row: a single-piece word used at least 50 times in the abstracts of the main pairs' papers and of their patents (in alphabetical order).
 
 Read by `notebooks/SI_S05_words_and_terms.ipynb`.
 
@@ -3021,7 +3021,7 @@ Read by `notebooks/SI_S06_pairs.ipynb`.
 
 ### `si/s06_pairs/two_readings.parquet`
 
-410,728 rows. One row: one document of a patent-paper pair of Figure 3's population (205,515 papers and 205,213 patents; 49 of them without the two scores).
+410,327 rows. One row: one document of a patent-paper pair of Figure 3's population (205,307 papers and 205,020 patents; 49 of them without the two scores).
 
 Read by `notebooks/SI_S06_pairs.ipynb`.
 
@@ -3460,7 +3460,7 @@ Read by `notebooks/SI_S09_encoders.ipynb`.
 
 | column | meaning |
 | --- | --- |
-| `specification` | the chains that supply the two improbabilities: the manuscript (the primary chains OA_BERT and Pat_BERT_filing; "Primary" in the table of the SI); BERT-base, grant-year patent chain (OA_BERT, Pat_BERT); domain models (OA_SciBERT, Pat_PatBERT); SciBERT for the papers alone (OA_SciBERT, Pat_BERT_filing); BERT for Patents alone (OA_BERT, Pat_PatBERT); and "the manuscript, all pairs" (the primary chains on the 246,062 pairs of Figure 3 C, D rather than on the 191,849 with a decile under every chain) |
+| `specification` | the chains that supply the two improbabilities: the manuscript (the primary chains OA_BERT and Pat_BERT_filing; "Primary" in the table of the SI); BERT-base, grant-year patent chain (OA_BERT, Pat_BERT); domain models (OA_SciBERT, Pat_PatBERT); SciBERT for the papers alone (OA_SciBERT, Pat_BERT_filing); BERT for Patents alone (OA_BERT, Pat_PatBERT); and "the manuscript, all pairs" (the primary chains on the 245,876 pairs of Figure 3 C, D rather than on the 191,681 with a decile under every chain) |
 | `document` | whose outcome: paper or patent |
 | `outcome` | citations (five-year citation rank), foundation, extension or generalization (rank of the share of that type among five-year citations) |
 | `ordered_by` | the improbability the pairs are ordered by: paper or patent |
@@ -3477,7 +3477,7 @@ Read by `notebooks/SI_S09_encoders.ipynb`.
 
 | column | meaning |
 | --- | --- |
-| `specification` | the chains that supply the two improbabilities: the manuscript (the primary chains OA_BERT and Pat_BERT_filing; "Primary" in the table of the SI); BERT-base, grant-year patent chain (OA_BERT, Pat_BERT); domain models (OA_SciBERT, Pat_PatBERT); SciBERT for the papers alone (OA_SciBERT, Pat_BERT_filing); BERT for Patents alone (OA_BERT, Pat_PatBERT); and "the manuscript, all pairs" (the primary chains on the 246,062 pairs of Figure 3 C, D rather than on the 191,849 with a decile under every chain) |
+| `specification` | the chains that supply the two improbabilities: the manuscript (the primary chains OA_BERT and Pat_BERT_filing; "Primary" in the table of the SI); BERT-base, grant-year patent chain (OA_BERT, Pat_BERT); domain models (OA_SciBERT, Pat_PatBERT); SciBERT for the papers alone (OA_SciBERT, Pat_BERT_filing); BERT for Patents alone (OA_BERT, Pat_PatBERT); and "the manuscript, all pairs" (the primary chains on the 245,876 pairs of Figure 3 C, D rather than on the 191,681 with a decile under every chain) |
 | `paper_chain` | the chain that scores the papers |
 | `patent_chain` | the chain that scores the patents |
 | `document` | whose outcome: paper or patent |
@@ -3496,7 +3496,7 @@ Read by `notebooks/SI_S09_encoders.ipynb`.
 
 | column | meaning |
 | --- | --- |
-| `specification` | the chains that supply the two improbabilities: the manuscript (the primary chains OA_BERT and Pat_BERT_filing; "Primary" in the table of the SI); BERT-base, grant-year patent chain (OA_BERT, Pat_BERT); domain models (OA_SciBERT, Pat_PatBERT); SciBERT for the papers alone (OA_SciBERT, Pat_BERT_filing); BERT for Patents alone (OA_BERT, Pat_PatBERT); and "the manuscript, all pairs" (the primary chains on the 246,062 pairs of Figure 3 C, D rather than on the 191,849 with a decile under every chain) |
+| `specification` | the chains that supply the two improbabilities: the manuscript (the primary chains OA_BERT and Pat_BERT_filing; "Primary" in the table of the SI); BERT-base, grant-year patent chain (OA_BERT, Pat_BERT); domain models (OA_SciBERT, Pat_PatBERT); SciBERT for the papers alone (OA_SciBERT, Pat_BERT_filing); BERT for Patents alone (OA_BERT, Pat_PatBERT); and "the manuscript, all pairs" (the primary chains on the 245,876 pairs of Figure 3 C, D rather than on the 191,681 with a decile under every chain) |
 | `document` | whose outcome: paper or patent |
 | `outcome` | citations (five-year citation rank), foundation, extension or generalization (rank of the share of that type among five-year citations) |
 | `ordered_by` | the improbability the pairs are ordered by: paper or patent |
@@ -3505,7 +3505,7 @@ Read by `notebooks/SI_S09_encoders.ipynb`.
 
 ### `si/s09_encoders/paired_documents_by_chain.parquet`
 
-807,836 rows. One row: one paired document under one chain: the papers and the patents of the patent-paper pairs (papers published and patents filed 1980-2020, both with a reference) that every one of these five chains scored, 157,297 papers and 164,414 patents.
+806,902 rows. One row: one paired document under one chain: the papers and the patents of the patent-paper pairs (papers published and patents filed 1980-2020, both with a reference) that every one of these five chains scored, 157,097 papers and 164,236 patents.
 
 Read by `notebooks/SI_S09_encoders.ipynb`.
 
@@ -3515,8 +3515,8 @@ Read by `notebooks/SI_S09_encoders.ipynb`.
 | `document` | a running number of the document within its domain |
 | `year` | publication year (papers) or filing year (patents) |
 | `chain` | the chain whose scores are used: OA_BERT or OA_SciBERT (papers); Pat_BERT_filing, Pat_BERT or Pat_PatBERT (patents) |
-| `improbability` | the chain's score standardized among these paired documents within the cell (year x field, or filing year x CPC section); missing for 67 papers and 220 patents |
-| `improbability_decile` | its decile within the cell, among these documents; missing for 1,154 papers and 360 patents |
+| `improbability` | the chain's score standardized among these paired documents within the cell (year x field, or filing year x CPC section); missing for 67 papers and 221 patents |
+| `improbability_decile` | its decile within the cell, among these documents; missing for 1,151 papers and 358 patents |
 
 ### `si/s09_encoders/score_profiles.parquet`
 

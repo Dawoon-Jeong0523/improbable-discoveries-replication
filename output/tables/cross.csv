@@ -1,9 +1,9 @@
 outcome,"paper improbability, alone","paper improbability, cross fixed",paper's unfamiliarity to technology,"patent improbability, alone","patent improbability, cross fixed",patent's unfamiliarity to science
 The paper's citation rank,−0.61***,−0.95***,+0.60***,+0.17***,+0.57***,−0.70***
-The paper's Foundation rank,−0.81***,−1.17***,+0.62***,−0.06,+0.33**,−0.69***
-The paper's Extension rank,−0.79***,−0.95***,+0.35**,+0.84***,+1.38***,−0.92***
-The paper's Generalization rank,+0.98***,+1.40***,−0.78***,−0.96***,−1.68***,+1.24***
-The patent's citation rank,+0.86***,+0.92***,−0.20,+0.05,−0.52***,+0.95***
-The patent's Foundation rank,+0.55***,+0.67***,−0.19*,+0.29**,+0.25,+0.09
+The paper's Foundation rank,−0.81***,−1.17***,+0.63***,−0.06,+0.34**,−0.70***
+The paper's Extension rank,−0.82***,−0.97***,+0.34**,+0.83***,+1.37***,−0.92***
+The paper's Generalization rank,+1.00***,+1.42***,−0.77***,−0.94***,−1.67***,+1.25***
+The patent's citation rank,+0.86***,+0.92***,−0.19,+0.05,−0.52***,+0.94***
+The patent's Foundation rank,+0.56***,+0.67***,−0.19*,+0.29**,+0.24,+0.09
 The patent's Extension rank,+0.38***,+0.21,+0.18,−0.87***,−1.41***,+0.87***
 The patent's Generalization rank,−0.26**,−0.10,−0.17,+0.87***,+1.30***,−0.69***

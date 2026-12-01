@@ -1,7 +1,7 @@
 domain,citation_type,documents,share at 5 years (%),share at 10 years (%),r,top tenth stays (%),in top three tenths (%),to lower half (%),"rho, later citers"
-paper,foundation,"25,136,018",9.6,17.5,0.77,64,94,0.6,0.58
-paper,extension,"25,136,018",65.1,58.0,0.85,57,81,9.4,0.6
-paper,generalization,"25,136,018",25.3,24.6,0.85,74,97,0.5,0.55
+paper,foundation,"25,050,842",9.6,17.5,0.77,64,94,0.6,0.58
+paper,extension,"25,050,842",65.0,57.8,0.85,57,81,9.4,0.6
+paper,generalization,"25,050,842",25.4,24.7,0.85,74,97,0.5,0.55
 patent,foundation,"1,822,652",11.5,21.9,0.69,57,94,0.6,0.5
 patent,extension,"1,822,652",39.7,34.3,0.85,58,85,5.0,0.62
 patent,generalization,"1,822,652",48.8,43.8,0.83,56,84,5.7,0.58

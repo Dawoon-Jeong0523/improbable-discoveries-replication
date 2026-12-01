@@ -1,9 +1,9 @@
 group,count,percent
-"papers of the pairs of Figure 3C, D",155770,100.0
-papers trained in their publication year,147387,94.6
-papers whose year moved,8078,5.2
-"of them, trained later (scored by an earlier checkpoint)",7835,5.0
+"papers of the pairs of Figure 3C, D",155643,100.0
+papers trained in their publication year,147263,94.6
+papers whose year moved,8076,5.2
+"of them, trained later (scored by an earlier checkpoint)",7833,5.0
 "of them, trained earlier (scored by a checkpoint trained on them)",243,0.2
-papers not in the training corpus under their identifier,305,0.2
-"pairs of Figure 3C, D",246062,100.0
-pairs whose paper was trained in its publication year,233137,94.7
+papers not in the training corpus under their identifier,304,0.2
+"pairs of Figure 3C, D",245876,100.0
+pairs whose paper was trained in its publication year,232955,94.7

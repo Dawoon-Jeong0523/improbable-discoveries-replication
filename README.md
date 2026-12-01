@@ -1,24 +1,87 @@
-# Replication
+# 📘 Improbable discoveries are overlooked in science but anchor high-impact inventions
 
-This folder redraws the figures of the paper and of its Supplementary Materials from small tables, rebuilds the supplementary
-tables, and prints the numbers the text quotes for them. It stands on its own: the notebooks read only what is in `data/`,
-`static/` and `src/`.
+Replication materials for the paper and its Supplementary Materials.
 
-## Running the notebooks
+## 🔍 Overview
+
+This repository redraws every figure of the paper and of its Supplementary Materials from small tables, rebuilds the
+supplementary tables, and prints the numbers the text quotes for them. It stands on its own: the notebooks read only what
+is in `data/`, `static/` and `src/`.
+
+- 📈 **Main figures**: one notebook per figure (Figures 1 to 4)
+- 📑 **Supplementary Materials**: one notebook per section (S1 to S10, two for S5), figure by figure and table by table
+- 🔢 **Numbers in the text**: each notebook ends a part with the numbers the text gives for that figure or table
+- ⚙️ **Pipeline**: the code that built the two training corpora, trained the annual model chains and scored the abstracts
+
+The populations behind the figures are large (45.8 million papers and 6.8 million patents in Figure 2 C and G), so `data/` holds what the
+figures draw (means by decile, contrasts, coefficients, counts), not the documents. The abstracts, the model checkpoints
+and the score files are not included.
+
+## 📁 Repository Structure
 
 ```
+├── notebooks/                      # One notebook per main figure and per supplementary section
+│   ├── Figure1.ipynb … Figure4.ipynb
+│   └── SI_S01_data.ipynb … SI_S10_robustness.ipynb
+│
+├── data/                           # The tables the notebooks read (parquet); data/README.md describes every file and column
+│   ├── figure1/ … figure4/         # Tables of the main figures
+│   └── si/                         # Tables of the Supplementary Materials, one folder per section
+│
+├── src/                            # The code the notebooks call
+│   ├── style.py                    # Fonts, colours, type sizes; helpers to lay a figure out in millimetres
+│   ├── stats.py                    # Small statistics (decile contrasts, curvature exponent, stars)
+│   ├── figure1.py … figure4.py     # Drawing code of each main figure, one function per panel
+│   ├── si_s01.py … si_s10.py       # The same for each supplementary section (S2, S4, S5, S6, S10: more than one module)
+│   ├── citation_tree.py            # The citation tree of a document (Figure 1 C and D; the five pairs of section S5)
+│   ├── pair_rows.py                # Panels that follow the pairs along an improbability (Figure 1 E to H; section S10)
+│   ├── pair_model.py               # The model behind Figure 3 C and D
+│   ├── figure1_pptx.py             # Writes static/Figure1_panels_AB.pptx from the marks of figure1.py
+│   └── fonts/                      # Nimbus Sans, the typeface of the figures
+│
+├── static/                         # A schematic panel (the three citation types) and Figure1_panels_AB.pptx,
+│                                   # panels A and B of Figure 1 as editable PowerPoint shapes
+├── output/                         # What the notebooks write: figures/ (PDF and PNG) and tables/ (CSV)
+│
+├── pipeline/                       # Corpus building, annual training and scoring; a synthetic example that runs on a
+│                                   # CPU; tables that record the production runs (pipeline/README.md)
+│
+├── environment.yml                 # Conda environment of the notebooks
+└── README.md                       # This file
+```
+
+To change how a figure looks, start in `src/style.py` (colours, type sizes) or in the figure's function in
+`src/figure<k>.py` or `src/si_s<nn>.py`. Figure 1 and the panels that repeat its panels E to H take their type sizes from
+`src/pair_rows.py`. Each of those modules has a function per panel or figure, which the notebook calls with the tables it
+needs.
+
+## 💻 Environment
+
+The notebooks were run with:
+
+- Python 3.12 and the package versions of `environment.yml`
+- OS: Linux
+- Recommended: a Conda environment
+
+To recreate the environment and open the notebooks:
+
+```bash
 conda env create -f environment.yml
 conda activate scitech-replication
 cd notebooks
 jupyter lab
 ```
 
-The notebooks need only the packages of `environment.yml`. Two other parts of the folder have needs of their own:
-python-pptx, only to write `static/Figure1_panels_AB.pptx` again (`python -m src.figure1_pptx`, run from the folder), and
-the packages of `pipeline/requirements.txt`, only for the pipeline.
+The notebooks need only the packages of `environment.yml`. Two other parts of the repository have needs of their own:
+python-pptx, only to write `static/Figure1_panels_AB.pptx` again (`python -m src.figure1_pptx`, run from the top folder),
+and the packages of `pipeline/requirements.txt`, only for the pipeline.
+
+With another version of matplotlib a label may land a fraction of a millimetre elsewhere; the numbers do not depend on it.
+
+## ▶️ Running the Notebooks
 
 Every notebook runs from top to bottom in a minute or two. The section *Estimating the lines of C and D* of
-`Figure3.ipynb` fits a model on 246,062 pairs and needs under 3 GB of memory.
+`Figure3.ipynb` fits a model on 245,876 pairs and needs under 3 GB of memory.
 
 Each notebook follows the same order: load the tables, look at them, draw the figure panel by panel, save the whole
 figure to `output/figures/` (PDF and PNG), and compute the numbers quoted in the text.
@@ -51,66 +114,32 @@ written to `output/tables/` and the numbers the text gives for it.
 The supplementary tables that describe sources and design (the data sources, the composition of the training corpora, the
 model families and their settings) hold no estimates and are not rebuilt; the notebooks say where they stand.
 
-## What is in the folder
+## 📊 Data
 
-```
-data/          the tables, as parquet files; data/README.md describes every file and column
-  figure1/ … figure4/    the tables of the main figures
-  si/                    the tables of the Supplementary Materials, one folder per section
-notebooks/     one notebook per main figure and per supplementary section
-src/           the code the notebooks call
-  style.py       fonts, colours, type sizes, and helpers to lay a figure out in millimetres
-  stats.py       the small statistics the notebooks use (decile contrasts, curvature exponent, stars)
-  figure1.py … figure4.py    the drawing code of each figure, one function per panel
-  si_s01.py … si_s10.py      the same for each supplementary section (sections S2, S4, S5, S6 and S10 have more than one module)
-  citation_tree.py  the citation tree of a document (Figure 1 C and D, and the five pairs of section S5)
-  pair_rows.py   the panels that follow the pairs along an improbability (Figure 1 E to H, and section S10)
-  pair_model.py  the model behind Figure 3 C and D
-  figure1_pptx.py   writes static/Figure1_panels_AB.pptx from the marks of figure1.py (needs python-pptx)
-  fonts/         Nimbus Sans, the typeface of the figures
-static/        a panel that is a picture (the three citation types, in the first figure of section S4), and
-               Figure1_panels_AB.pptx, panels A and B of Figure 1 as editable PowerPoint shapes, one panel a slide
-output/        what the notebooks write: figures/ (PDF and PNG) and tables/ (CSV)
-pipeline/      the code that built the two training corpora, trained the annual model chains and scored the abstracts,
-               a synthetic example that runs on a CPU, and tables that record the production runs (pipeline/README.md);
-               the abstracts, checkpoints and score files are not included, and the notebooks do not need the pipeline
-```
+`data/` holds 273 tables (49 MB). They were computed from the public sources named below, as the Materials and
+Methods and the Supplementary Materials describe. A few tables are at the level of single documents, all on the
+patent-paper pairs:
 
-To change how a figure looks, start in `src/style.py` (colours, type sizes) or in the figure's function in
-`src/figure<k>.py` or `src/si_s<nn>.py`. Figure 1 and the panels that repeat its panels E to H take their type sizes from
-`src/pair_rows.py`. Each of those modules has a function per panel or figure, which the notebook calls with the tables it
-needs.
-
-## The data
-
-The populations behind the figures are large (45.8 million papers and 6.8 million patents in Figure 2 C and G),
-so `data/` holds what the figures draw: means by decile, contrasts, coefficients, counts (273 tables, 49 MB). They were computed from the
-public sources named below, as the Materials and Methods and the Supplementary Materials describe. A few tables are at the level of single documents, all on the patent-paper pairs:
-`data/figure3/pairs.parquet`, with one row per pair of Figure 3 C and D, so that the model behind those panels can be
-estimated here, and two tables of scores without identifiers (`data/si/s06_pairs/two_readings.parquet`,
-`data/si/s09_encoders/paired_documents_by_chain.parquet`). The citation trees are drawn from the documents that cite six
-example pairs and from the citations among them (`data/figure1/example_tree_*.parquet` and the tree tables of
-`data/si/s05_words_and_terms/`).
+- `data/figure3/pairs.parquet`: one row per pair of Figure 3 C and D, so that the model behind those panels can be estimated here
+- `data/si/s06_pairs/two_readings.parquet` and `data/si/s09_encoders/paired_documents_by_chain.parquet`: scores without identifiers
+- `data/figure1/example_tree_*.parquet` and the tree tables of `data/si/s05_words_and_terms/`: the documents that cite six
+  example pairs and the citations among them, from which the citation trees are drawn
 
 The papers leave out the records of the abstract service ChemInform, which reprinted summaries of chemistry papers
 published in other journals as works of their own (835,129 OpenAlex works; Supplementary Materials, section S1); the
 patent-paper pairs whose paper is such a record are left out too.
 
-Ranks and shares are on a 0 to 1 scale unless a column says otherwise (data/README.md gives the scale of every column);
+Ranks and shares are on a 0 to 1 scale unless a column says otherwise (`data/README.md` gives the scale of every column);
 differences of ranks are quoted in the text in percentile points, 100 times the difference on the 0 to 1 scale.
 Improbability is in standard deviations within year and field for papers, within filing year and CPC section for patents.
 
-## Sources
+## 📚 Sources
 
-- Papers: [OpenAlex](https://openalex.org) (CC0).
-- Patents: [PatentsView](https://patentsview.org) (CC BY 4.0, with attribution to PatentsView).
-- Patent-paper pairs and patent citations to papers: [Reliance on Science](https://relianceonscience.org) (Marx and
-  Fuegi 2020, 2022; Marx and Scharfmann 2024). Its data are provided under CC BY-NC 4.0, as the
-  project's site and its latest release on Zenodo (v66, 25 September 2026) state; the first releases, of 2020, were under
-  ODC-By 1.0.
-- Scientist-inventor links: Scharfmann, Marx and Fleming (2025).
-
-The figures were produced with the package versions of `environment.yml`. With another version of matplotlib a label
-may land a fraction of a millimetre elsewhere; the numbers do not depend on it.
+- 📄 Papers: [OpenAlex](https://openalex.org) (CC0)
+- 📜 Patents: [PatentsView](https://patentsview.org) (CC BY 4.0, with attribution to PatentsView)
+- 🔗 Patent-paper pairs and patent citations to papers: [Reliance on Science](https://relianceonscience.org) (Marx and
+  Fuegi 2020, 2022; Marx and Scharfmann 2024). Its data are provided under CC BY-NC 4.0, as the project's site and its
+  latest release on Zenodo (v66, 25 September 2026) state; the first releases, of 2020, were under ODC-By 1.0.
+- 🧑‍🔬 Scientist-inventor links: Scharfmann, Marx and Fleming (2025)
 
 The typeface in `src/fonts/` is Nimbus Sans (URW), distributed under the licence in that folder.
