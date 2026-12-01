@@ -24,12 +24,13 @@ import pandas as pd
 from matplotlib.patches import Ellipse, FancyBboxPatch, Polygon, Rectangle
 
 from .citation_tree import DESCENT, FOCAL_COLOR, TREE_COLOR, draw_tree, generations, summary, tree_of
-from .pair_rows import MM, ROW_TYPE, ROW_W, axis_of, grid_geometry, grid_panels, main_panels, row_style
+from .pair_rows import MM, ROW_TYPE, ROW_W, axis_of, figure1_panels, grid_geometry, grid_panels, row_style
 from .style import CITATION_TYPE, INK, PAPER, PATENT
 
 TYPE_NAMES = {kind: name for kind, (name, _) in CITATION_TYPE.items()}
 TYPE_COLORS = {kind: colour for kind, (_, colour) in CITATION_TYPE.items()}
 MAIN_NAMES = {'paper': 'Papers', 'patent': 'Paired patents'}        # the two documents as Figure 3 names them
+EMPHASIS = 'Top 5%'                                                 # the cutoff that panels F and H bring forward
 
 F1_MUTED, F1_SOFT = '#666666', '#F4F4F4'              # the second-order words; the ground of a group
 F1_REF, F1_FOCAL = '#A6A6A6', '#3A3A3A'               # the concept drawing: references and earlier citers; the focal document
@@ -391,7 +392,7 @@ def panels_e_to_h(lines, tops, smooth=True):
     """Panels E to H alone: the pairs along the paper's improbability; smooth: the lines as smoothing splines, as in the
     figure (the dots are the estimates)."""
     fig, _ = sheet(LOWER['width'], LOWER['height'])
-    grid_panels(fig, main_panels('EFGH', tops), smooth, axis_of(lines, names=MAIN_NAMES))
+    grid_panels(fig, figure1_panels(tops), smooth, axis_of(lines, names=MAIN_NAMES), emphasis=EMPHASIS)
     return fig
 
 
@@ -411,5 +412,5 @@ def draw(lines, tops, nodes, links, documents):
     draw_a(cv, 0.0, H - F1_TOP)
     draw_b(cv, F1_B_X, H - F1_TOP, W)
     draw_trees(fig, cv, nodes, links, documents, LOWER['height'], (W, H))
-    grid_panels(fig, main_panels('EFGH', tops), True, axis_of(lines, names=MAIN_NAMES), origin=(W - LOWER['width'], 0.0), size=(W, H))
+    grid_panels(fig, figure1_panels(tops), True, axis_of(lines, names=MAIN_NAMES), origin=(W - LOWER['width'], 0.0), size=(W, H), emphasis=EMPHASIS)
     return fig

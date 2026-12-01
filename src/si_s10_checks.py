@@ -44,6 +44,7 @@ COUNT_MODELS = [('Base', 'base', 'base'),
 # the rows of the table of checks: heading, row, check, specification, the outcome set in the columns of the citation rank
 RANK_AMONG_PAIRED = "Self-citation: the patent's rank among paired patents"
 OWN_CITERS = "The document's own number of five-year citers"
+OWN_BOTH = "The document's own numbers of five-year citers and of references"
 TABLE_ROWS = [
     ('Base', "Both cohort cells and the patent's decile", 'base', 'base', 'citations'),
     (RANK_AMONG_PAIRED, 'All citers', 'self-citation', 'base', 'citers, rank among paired patents'),
@@ -59,7 +60,11 @@ TABLE_ROWS = [
      'other institutional assignees only', 'citations'),
     (OWN_CITERS, 'As fixed effects', 'number of citers', 'own citer count held fixed', 'citations'),
     (OWN_CITERS, 'As fixed effects within the cohort cell', 'number of citers', 'own citer count held fixed within cohort cell', 'citations'),
-    *[(OWN_CITERS, f'{s} citers', 'number of citers', f'own citers: {s}', 'citations') for s in CITER_STRATA]]
+    *[(OWN_CITERS, f'{s} citers', 'number of citers', f'own citers: {s}', 'citations') for s in CITER_STRATA],
+    (OWN_BOTH, 'Citers within the cohort cell, and references', 'number of citers and references',
+     'own citer count and reference count held fixed', 'citations'),
+    (OWN_BOTH, 'One fixed effect per cohort cell, citers and references', 'number of citers and references',
+     'cohort cell × citer count × reference count', 'citations')]
 
 
 def plain_style():

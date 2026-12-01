@@ -4087,18 +4087,18 @@ Read by `notebooks/SI_S10_robustness.ipynb`.
 
 ### `si/s10_robustness/pair_check_lines.parquet`
 
-440 rows. One row: one line of a check of Figure 3 C at one decile of paper improbability.
+480 rows. One row: one line of a check of Figure 3 C at one decile of paper improbability.
 
 Read by `notebooks/SI_S10_robustness.ipynb`.
 
 | column | meaning |
 | --- | --- |
-| `check` | base (the model of the checks: the patent's own improbability decile and the cohort cells of both documents held fixed), self-citation, firms and inventors, or number of citers |
-| `specification` | base, or what the model adds or the pairs it is fitted on: fixed effects for the patent's first assignee or first inventor; the sector of the paper's authors and a company assignee as controls; company assignees only; other institutional assignees only (university, research institute, hospital, government); the document's own number of five-year citers held fixed (as fixed effects, alone or within its cohort cell); or the pairs whose document has that many citers |
+| `check` | base (the model of the checks: the patent's own improbability decile and the cohort cells of both documents held fixed), self-citation, firms and inventors, number of citers, or number of citers and references |
+| `specification` | base, or what the model adds or the pairs it is fitted on: fixed effects for the patent's first assignee or first inventor; the sector of the paper's authors and a company assignee as controls; company assignees only; other institutional assignees only (university, research institute, hospital, government); the document's own number of five-year citers held fixed (as fixed effects, alone or within its cohort cell); the pairs whose document has that many citers; the document's own number of citers within its cohort cell and its own number of references held fixed (references: the documents it cites in the citation record its citers are typed on; for a patent, U.S. patents); or one fixed effect for every combination of cohort cell, number of citers and number of references |
 | `document` | the document whose outcome it is: paper or patent of the pair |
 | `outcome` | citations (five-year citation percentile), foundation (percentile of the Foundation share), the paired patent's rank among the paired patents of its filing year and CPC section by all its five-year citers or by outsiders only (citers that share no assignee and no inventor with it), or the logarithm of one plus those counts |
 | `unit` | percentile points or log points |
-| `pairs` | pairs the model is fitted on |
+| `pairs` | pairs the model is fitted on (with one fixed effect per combination of cohort cell, citers and references: the pairs in the cells that hold at least two deciles of paper improbability) |
 | `paper_improbability_decile` | decile of paper improbability among the papers of the pairs, within publication year and field (1 = most probable) |
 | `change` | change of the outcome from decile 1 of paper improbability |
 | `se` | its standard error, clustered by paper and by patent |

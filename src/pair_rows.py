@@ -3,7 +3,8 @@
 Two kinds of panel. A *change* panel draws the change of a rank from decile 1 on citation windows of three, five and ten
 years (lighter for the shorter window, with the 95% band of the five-year line) for the paper and for the paired patent. A
 *ratio* panel draws the probability that the document is in the top 25, 10, 5 or 1% of its reference population, relative
-to decile 1, on a logarithmic axis. `grid_panels` sets four such panels in two rows of two (Figure 1 E to H) and `draw_row`
+to decile 1, on a logarithmic axis (`top_panel` brings one cutoff forward, as Figure 1 F and H do with the top 5%).
+`grid_panels` sets four such panels in two rows of two (Figure 1 E to H) and `draw_row`
 sets them in a row with a note under each; the figures of Supplementary section S10 that repeat Figure 1 E to H are drawn
 with the same panels.
 
@@ -304,11 +305,12 @@ def grid_geometry(panels, extra_right=0.0):
     return dict(axes_w=axes_w, reach=WIN_AXES_W / axes_w, row_h=row_h, cells=cells, width=sum(cells) + last, height=2 * row_h)
 
 
-def grid_panels(fig, panels, smooth, axis, beside=(), extra_right=0.0, origin=(0.0, 0.0), size=None):
+def grid_panels(fig, panels, smooth, axis, beside=(), extra_right=0.0, origin=(0.0, 0.0), size=None, emphasis=None):
     """Draw the four panels in two rows of two into `fig`, each panel exactly as draw_row(main=True) draws it in the row:
     the same axes (the row's width and height), margins, names, marks and type. The two ratio panels (the right column)
     share their y axis, which also covers the tables of `beside`. origin: the lower left corner of the four panels in the
-    figure (mm); size: the figure's width and height in mm (those of the four panels alone when not given)."""
+    figure (mm); size: the figure's width and height in mm (those of the four panels alone when not given). emphasis: the
+    cutoff that the ratio panels bring forward (`top_panel`); the cutoffs are graded in shade when it is not given."""
     g = grid_geometry(panels, extra_right)
     (ox, oy), (width, height) = origin, size or (g['width'], g['height'])
     tables = {letter_: what[what.measure.isin(ROW_SHADE)] for letter_, _, _, kind, what in panels if kind == 'ratio'}
@@ -320,6 +322,8 @@ def grid_panels(fig, panels, smooth, axis, beside=(), extra_right=0.0, origin=(0
         ax = fig.add_axes([(x0 + WIN_LEFT[kind]) / width, (y0 + WIN_NOTE_MAIN + WIN_XBAND) / height, g['axes_w'] / width, WIN_AXES_H / height])
         if kind == 'change':
             win_change(ax, what[0], what[1], smooth, axis, g['reach'], star_labels=True)
+        elif emphasis is not None:
+            top_panel(ax, tables[letter_], (lo, hi), ticks, emphasis, reach=g['reach'], by=axis['by'], xlabel=axis['xlabel'])
         else:
             row_ratio(ax, tables[letter_], (lo, hi), ticks, smooth, ylabel='Probability relative to decile 1', by=axis['by'],
                       xlabel=axis['xlabel'], reach=g['reach'], star_labels=True)
@@ -329,12 +333,59 @@ def grid_panels(fig, panels, smooth, axis, beside=(), extra_right=0.0, origin=(0
     return g
 
 
+EMPHASIS_STYLE = dict(lw=1.6, alpha=1.0)              # the line of the cutoff brought forward
+OTHER_STYLE = dict(lw=.8, alpha=.5)                   # the lines of the other cutoffs
+MAIN_HEADS = [('Rank by total citations', 'Mean percentile at 3, 5 and 10 years'), ('Top 5% in total citations', '5 years, other cutoffs in lighter lines'),
+              ('Rank by Foundation citations', 'Mean percentile at 3, 5 and 10 years'), ('Top 5% in Foundation citations', '5 years, other cutoffs in lighter lines')]
+
+
+def top_panel(ax, table, ylim, ticks, emphasis, reach=1.0, by=X, xlabel='Paper improbability decile', ylabel='Probability relative to decile 1'):
+    """A ratio panel with one cutoff brought forward: the probability of a top 25, 10, 5 or 1% value as a ratio to decile 1 on
+    a logarithmic axis, the cutoff `emphasis` heavy and named in bold, the others lighter; each name with the stars of its
+    ratio at decile 10 against decile 1 ('n.s.' and an open marker when P >= 0.05). The lines are smoothing splines and
+    the dots are the estimates."""
+    ax.axhline(1, color=GRAY, lw=ROW_LW['ref'], zorder=1)
+    ends = []
+    for doc, (label, colour) in DOCUMENTS.items():
+        for name in ROW_SHADE:
+            rows = table[(table.measure == name) & (table.document == doc)].sort_values(by)
+            if not len(rows):                                          # a threshold the table leaves out
+                continue
+            r, heavy = rows.ratio.to_numpy(float), name == emphasis
+            style = EMPHASIS_STYLE if heavy else OTHER_STYLE
+            end = row_line(ax, r, True, log=True, color=colour, zorder=4 if heavy else 3, **style)
+            ax.plot(DECILES[1:], r[1:], 'o', ms=1.9 if heavy else 1.5, mfc=colour, mec='white', mew=.25, alpha=.65 * style['alpha'], zorder=5 if heavy else 4)
+            last = rows.iloc[-1]                                       # the ratio at decile 10 against 1 (delta-method standard error)
+            p_end = float(2 * norm.sf(abs(last.ratio - 1) / last.se)) if last.se > 0 else np.nan
+            if not p_end < .05:                                        # an open marker where the ratio does not differ from 1
+                ax.plot([N_DEC], [r[-1]], 'o', ms=2.4, mfc='white', mec=colour, mew=.5, alpha=max(style['alpha'], .6), zorder=6)
+            ends.append((np.log(end), name.lower() + (stars(p_end) or ' n.s.'), colour, 1.0 if heavy else .6, heavy))
+    ax.set_yscale('log')
+    ax.set_ylim(*ylim)
+    gap = 2.35 / ROW_AXES_H * np.log(ylim[1] / ylim[0])                 # two labels at least 2.35 mm apart, in natural logs
+    for (y0, name, colour, alpha, heavy), y in zip(ends, stack_labels([e[0] for e in ends], gap)):
+        ax.plot([beyond(.3, reach), beyond(.85, reach)], [np.exp(y0), np.exp(y)], color=colour, alpha=alpha, lw=.4, clip_on=False, zorder=2)
+        ax.text(beyond(1.0, reach), np.exp(y), name, color=colour, alpha=alpha, ha='left', va='center', fontsize=ROW_TYPE['small'],
+                fontweight='bold' if heavy else 'normal', clip_on=False)
+    ax.yaxis.set_major_locator(FixedLocator(ticks))
+    ax.yaxis.set_minor_formatter(NullFormatter())
+    ax.set_yticklabels([f'×{t:g}' for t in ticks])
+    row_axis(ax, ylabel, xlabel)
+
+
 def main_panels(letters, tops, foundation='foundation citations', title='Foundation citations'):
     """The four panels of Figure 1 E to H: citations and the Foundation citations, each by mean rank on three windows and at
     the top on the five-year window. tops: the tidy table of tops along the improbability the panels run along."""
     a, b, c, d = letters
     return [(a, 'Citations', 'Mean rank', 'change', ('citations', MAIN_YLABEL)), (b, 'Citations', 'Top of the distribution', 'ratio', tops_of(tops, 'citations')),
             (c, title, 'Mean rank', 'change', (foundation, MAIN_YLABEL)), (d, title, 'Top of the distribution', 'ratio', tops_of(tops, foundation))]
+
+
+def figure1_panels(tops):
+    """The four panels of Figure 1 E to H under the names the figure gives them (MAIN_HEADS): the rank by total citations and
+    by Foundation citations, and the top of each distribution."""
+    return [(letter_, title, subtitle, kind, what)
+            for (letter_, _, _, kind, what), (title, subtitle) in zip(main_panels('EFGH', tops), MAIN_HEADS)]
 
 
 def grid_figure(panels, axis, smooth=True, beside=(), extra_right=0.0):
