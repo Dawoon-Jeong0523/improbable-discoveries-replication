@@ -4106,6 +4106,21 @@ Read by `notebooks/SI_S10_robustness.ipynb`.
 | `ci_high` | upper end of the 95% interval |
 | `p` | two-sided P value of the change (none at decile 1, the reference) |
 
+### `si/s10_robustness/pair_citers_and_references_by_decile.parquet`
+
+10 rows. One row: the pairs of Figure 3 C in one decile of paper improbability.
+
+Read by `notebooks/SI_S10_robustness.ipynb`.
+
+| column | meaning |
+| --- | --- |
+| `paper_improbability_decile` | decile of paper improbability among the papers of the pairs, within publication year and field (1 = most probable) |
+| `pairs` | pairs in the decile |
+| `paper_citers` | mean number of papers that cite the paper within five years |
+| `paper_references` | mean number of works the paper cites in the citation record its citers are typed on |
+| `patent_citers` | mean number of patents that cite the paired patent within five years |
+| `patent_references` | mean number of U.S. patents the paired patent cites in the citation record its citers are typed on |
+
 ### `si/s10_robustness/pair_citers_by_document.parquet`
 
 20 rows. One row: the papers or the patents of the pairs of Figure 3 C in one decile of paper improbability.
