@@ -6,8 +6,9 @@ decile. Panel I: the citations patent examiners add, by decile and group of pate
 from the tables of data/figure4; `panels_a_to_f`, `panel_g`, `panel_h` and `panel_i` draw one part alone.
 
 The tables reach the drawing functions through the names set to None below: each public function at the end of the
-module fills the ones its panels read, then draws. The two colours of the brackets of panels A-F (UP, DOWN) are set in
-this module; the other colours and the type sizes come from `style.py`.
+module fills the ones its panels read, then draws. Each of panels A-F has its own y scale. The two colours of a rise and
+a fall (UP, DOWN; for `bracket`, which the printed figure does not use) are set in this module; the other colours and the
+type sizes come from `style.py`.
 """
 import matplotlib.patheffects as pe
 import numpy as np
@@ -22,7 +23,8 @@ AGE_STEP, AGE_TOP = 3, 30                   # career-age bins of three years, th
 SCI_TOP = 4                                 # four or more scientist-inventors are one bin (teams with at least one)
 SIZE_TOP = {'paper': 10, 'patent': 6}       # the largest team-size bin (and more)
 N_DEC = 10
-LOWER_ROW_H = 72                            # height of panels G-I (mm)
+LOWER_ROW_H = 72                            # height of panels G-I drawn alone (mm)
+PRINTED_ROW_H = LOWER_ROW_H + 12            # height of panels G-I in the printed figure (mm)
 POPULATION_CODE = {'all documents': 'all', 'PPP documents': 'ppp'}
 CONTRAST_CODE = {'early career minus mid career': 'early', 'senior minus mid career': 'senior',
                  'two largest sizes minus sizes 1 and 2': 'size_ends', 'three or more minus one or two': 'sci_ends'}
@@ -106,7 +108,7 @@ def draw_stage_panel(c, D, strip, S, xlabel):
 EXAMINER_KEY = {'PPP patents': 'PPP patents', 'non-PPP patents citing papers': 'Non-PPP patents\nciting papers', 'other patents': 'Other patents'}
 EXAMINER_SERIES = [('PPP patents', 'PPP patents', PATENT, 'o', 'PPP'), ('non-PPP patents citing papers', 'Non-PPP patents citing papers', CITING_PAPERS, 'D', 'Citing papers'),
              ('other patents', 'Other patents', GRAY, 's', 'Other')]
-INSET_W, INSET_H = 16.5, 9.5                 # panel I's inset (mm)
+INSET_W, INSET_H = 14.0, 8.0                 # panel I's inset (mm), in the lower right under the lines
 
 
 def draw_i(c):
@@ -125,13 +127,15 @@ def draw_i(c):
         ax.plot(d.decile, d['mean'], '-', marker=mk, ms=MS['small'], lw=LW['data'], color=colr, mew=.6)
     up, dn = D5['mean'] + 1.96 * D5.se, D5['mean'] - 1.96 * D5.se
     lo, hi = float(dn.min()), float(up.max())
-    ix, iy = Lm + 4.8, H - 2.5 - INSET_H - 4.6                   # the inset, over the lines' left part
-    x_in = .6 + (ix + INSET_W + 1.0 - Lm) / w_ax * 9.8           # the decile under the inset's right edge
-    hi_in = float(up[D5.decile <= x_in].max())                   # the highest band under the inset
-    per_mm = max((hi_in - lo) / (iy - 3.6 - y0 - 1.2), (hi - lo) / (h_ax - 2.2))
-    ax.set_ylim(lo - 1.2 * per_mm, lo + (h_ax - 1.2) * per_mm)
+    ix, iy = Lm + w_ax - INSET_W - .3, y0 + 3.0                  # the inset, in the lower right under the lines
+    x_in = .6 + (ix - 1.0 - Lm) / w_ax * 9.8                     # the decile at the inset's left edge
+    lo_in = float(dn[D5.decile >= np.floor(x_in)].min())         # the lowest band over the inset
+    k_in = iy - y0 + INSET_H + 1.6                               # mm from the axis' foot to the lowest band over the inset
+    per_mm = max((hi - lo) / (h_ax - 2.4), (hi - lo_in) / (h_ax - k_in - 1.2))
+    y_foot = min(lo - 1.2 * per_mm, lo_in - k_in * per_mm)
+    ax.set_ylim(y_foot, y_foot + h_ax * per_mm)
     ax.set_xlim(.6, 10.4); ax.set_xticks(range(1, 11)); ax.set_xticklabels(['1', '', '', '', '5', '', '', '', '', '10'])
-    ax.set_yticks([v for v in MaxNLocator(nbins=6, steps=[1, 2, 2.5, 5, 10]).tick_values(lo, hi) if lo - 1.2 * per_mm <= v <= hi + .5 * per_mm])
+    ax.set_yticks([v for v in MaxNLocator(nbins=6, steps=[1, 2, 2.5, 5, 10]).tick_values(lo, hi) if y_foot <= v <= hi + .5 * per_mm])
     ax.set_xlabel("Patent improbability decile", labelpad=1.5)
     ax.set_ylabel('Examiner-added citations\nper patent (5 y)')
     open_axes(ax, grid='y')
@@ -157,11 +161,13 @@ def draw_i(c):
     ins.set_ylim(lo_i - .06 * (hi_i - lo_i), hi_i + .06 * (hi_i - lo_i))
     ins.set_xlim(.6, 10.4); ins.set_xticks([1, 5, 10])
     ins.yaxis.set_major_locator(MaxNLocator(nbins=3, integer=True))
+    ins.yaxis.tick_right()
     ins.tick_params(labelsize=TYPE['small'], length=1.6, pad=1.0)
     ins.patch.set_alpha(0)
     open_axes(ins)
-    mm.text(ix - 3.4, iy + INSET_H + .8, 'Examiner-added share\nof the citations (%)', fontsize=TYPE['small'], color=INK, va='bottom',
-            linespacing=.95)
+    ins.spines['left'].set_visible(False); ins.spines['right'].set_visible(True)
+    mm.text(ix + INSET_W + 4.4, iy + INSET_H / 2, 'Examiner-\nadded share\nof citations (%)', fontsize=TYPE['small'], color=INK, va='center',
+            ha='left', linespacing=.95)
     # under the lines: the examiner-added citations of each type per patent
     ys, hs, gap = 8.6, 11.4, 5.8
     ws = (W - Lm - 2.0 - 2 * gap) / 3
@@ -225,14 +231,15 @@ def contrast(side, pop, attr, term):
 
 def draw_team_panel(c, side, attr, first):
     """One of panels A-F: mean improbability along one attribute of the team, all documents (line in the domain's colour)
-    and PPP documents (dashed, black), with brackets comparing the ends."""
+    and PPP documents (dashed, black), on the panel's own y scale."""
     W, H = size_mm(c)
-    L, R, B, T = (14.5 if first else 4.0), 2.0, 9.0, 4.5
+    L, R, B, T = (14.5 if first else 9.5), 2.0, 9.0, 4.5
     ax = ax_at(c, L, B, W - L - R, H - B - T)
     colr, who = (PAPER, 'Papers') if side == 'paper' else (PATENT, 'Patents')
     d = TEAMS[TEAMS.side == side]
-    lo, hi = float((d['mean'] - 1.96 * d.se).min()), float((d['mean'] + 1.96 * d.se).max())     # one scale for the row
-    ax.set_ylim(lo - .06 * (hi - lo), hi + .62 * (hi - lo))                                     # room above for the brackets
+    dp = d[d.attribute == attr]                                                                 # each panel on its own scale
+    lo, hi = float((dp['mean'] - 1.96 * dp.se).min()), float((dp['mean'] + 1.96 * dp.se).max())
+    ax.set_ylim(lo - .08 * (hi - lo), hi + .08 * (hi - lo))
     top = SIZE_TOP[side]
     if attr == 'career age':
         ax.axvspan(-1.5, EARLY + .5, color=EARLY_CAREER, alpha=.08, lw=0)
@@ -241,29 +248,21 @@ def draw_team_panel(c, side, attr, first):
         g = d[(d.attribute == attr) & (d.population == pop)].sort_values('x')
         ax.errorbar([x_of(attr, side, v) for v in g.x], g['mean'], yerr=1.96 * g.se, color=pc, lw=lw, ls=ls, marker='o', ms=MS['small'],
                     mfc=face, mec=pc, mew=.5, elinewidth=LW['err'], ecolor=pc, capsize=1.0, capthick=LW['err'], zorder=3 if pop == 'all' else 2)
-    yb = hi + .12 * (hi - lo)
-    marks = lambda term, sign=1: [(sign * contrast(side, p_, attr, term)[0], contrast(side, p_, attr, term)[1], cc)
-                                  for p_, cc in (('all', colr), ('ppp', INK))]
     if attr == 'career age':
         ax.set_xlim(-1.5, AGE_TOP + AGE_STEP + 1.5)
         ax.set_xticks([0, 10, 20, 30], ['0', '10', '20', '30+'])
-        bracket(ax, [(0, EARLY + .5), (EARLY + .5, SENIOR - .5)], yb, marks('early', -1))           # early -> mid: mid less early
-        bracket(ax, [(EARLY + .5, SENIOR - .5), (SENIOR - .5, AGE_TOP + AGE_STEP)], yb + .2 * (hi - lo), marks('senior'))
     elif attr == 'team size':
         ax.set_xlim(.4, top + .6)
         ticks = list(range(1, top + 1)) if top <= 6 else [1, 2, 4, 6, 8, 10]
         ax.set_xticks(ticks, [str(v) if v < top else f'{v}+' for v in ticks])
-        bracket(ax, [(.6, 2.4), (top - 1.4, top + .4)], yb, marks('size_ends'))                      # 1-2 -> the last two bins
     else:
         ax.set_xlim(.55, SCI_TOP + .45)                  # the teams with one or more scientist-inventors
         ax.set_xticks(range(1, SCI_TOP + 1), [str(k) for k in range(1, SCI_TOP)] + [f'{SCI_TOP}+'])
-        bracket(ax, [(.6, 2.4), (SCI_TOP - 1.4, SCI_TOP + .4)], yb, marks('sci_ends'))                # 1-2 -> 3-4+
     ax.yaxis.set_major_locator(MaxNLocator(4))
+    ax.tick_params(axis='y', pad=1.5)
     ax.set_xlabel(WR_XLABEL.get(attr, 'Authors on the paper' if side == 'paper' else 'Inventors on the patent'), labelpad=1.5)
     if first:
         ax.set_ylabel(f'{who}: mean improbability\n(SD, centred within the cell)', color=colr, linespacing=1.1)
-    else:
-        ax.tick_params(labelleft=False)
     if side == 'paper':
         ax.set_title(WR_TITLE[attr], fontsize=TYPE['title'], fontweight='bold', loc='left', pad=2)
     open_axes(ax, grid='y')
@@ -319,7 +318,7 @@ def _set_examiner(examiner, examiner_share, examiner_slopes):
 
 def _draw_a_to_f(fig, top=0.0):
     """The key and panels A-F, `top` mm from the top of the figure."""
-    draw_key(cell(fig, 0, top, FULL_WIDTH, WR_TOP))
+    draw_key(cell(fig, 0, top, FULL_WIDTH, WR_TOP), brackets=False)
     letters = iter('ABCDEF')
     for i, side in enumerate(('paper', 'patent')):
         for j, attr in enumerate(WR_COLS):
@@ -328,16 +327,16 @@ def _draw_a_to_f(fig, top=0.0):
             letter(c, next(letters))
 
 
-def _draw_stage(fig, side, name, x=0.0, y=0.0):
-    """Panel G (papers) or H (patents)."""
-    c = cell(fig, x, y, 60, LOWER_ROW_H)
+def _draw_stage(fig, side, name, x=0.0, y=0.0, height=LOWER_ROW_H):
+    """Panel G (papers) or H (patents), `height` mm high."""
+    c = cell(fig, x, y, 60, height)
     draw_stage_panel(c, STAGE_SHARES[side], AGE_SHIFT[side], STAGE_TESTS[side], f'{side.capitalize()} improbability decile')
     letter(c, name.upper())
 
 
-def _draw_examiner(fig, x=0.0, y=0.0):
-    """Panel I."""
-    c = cell(fig, x, y, 60, LOWER_ROW_H)
+def _draw_examiner(fig, x=0.0, y=0.0, height=LOWER_ROW_H):
+    """Panel I, `height` mm high."""
+    c = cell(fig, x, y, 60, height)
     draw_i(c)
     letter(c, 'I')
 
@@ -379,15 +378,15 @@ def panel_i(examiner, examiner_share, examiner_slopes):
 
 
 def draw(teams, team_contrasts, stage_shares, age_shift, stage_tests, examiner, examiner_share, examiner_slopes):
-    """Figure 4 from the tables of data/figure4. Returns the figure (180 x 161 mm)."""
+    """Figure 4 from the tables of data/figure4. Returns the figure (180 x 173 mm)."""
     _set_teams(teams, team_contrasts)
     _set_stages(stage_shares, age_shift, stage_tests)
     _set_examiner(examiner, examiner_share, examiner_slopes)
     print_style()
-    fig = canvas(FULL_WIDTH, WR_TOP + 2 * WR_ROW_H + WR_GAP + LOWER_ROW_H)
+    fig = canvas(FULL_WIDTH, WR_TOP + 2 * WR_ROW_H + WR_GAP + PRINTED_ROW_H)
     _draw_a_to_f(fig)
     y = WR_TOP + 2 * WR_ROW_H + WR_GAP
-    _draw_stage(fig, 'paper', 'g', 0, y)
-    _draw_stage(fig, 'patent', 'h', 60, y)
-    _draw_examiner(fig, 120, y)
+    _draw_stage(fig, 'paper', 'g', 0, y, PRINTED_ROW_H)
+    _draw_stage(fig, 'patent', 'h', 60, y, PRINTED_ROW_H)
+    _draw_examiner(fig, 120, y, PRINTED_ROW_H)
     return fig

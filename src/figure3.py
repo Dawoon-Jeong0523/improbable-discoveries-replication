@@ -14,7 +14,6 @@ The tables reach the drawing functions through the names set to None below: each
 fills the ones its panels read, then draws. Inside the module the outcomes carry short names (OUTCOME_CODE): pctl_c5 for
 the citation percentile, and F_5_pctl, E_5_pctl and G_5_pctl for the ranks of the three shares.
 """
-import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Patch
@@ -101,8 +100,7 @@ def draw_a(c):
     W, H = size_mm(c)
     with plt.rc_context({'grid.color': GRID, 'grid.linewidth': .35, 'axes.linewidth': .4}):
         ax = ax_at(c, -2.0, -1.5, W + 1.0, H - 14.5, projection='3d')
-    greens = matplotlib.colors.ListedColormap(plt.cm.Greens(np.linspace(.3, 1, 256)))
-    ax.plot_surface(SX, SY, Z, cmap=greens, vmin=0, vmax=Z.max(), linewidth=0, antialiased=True,
+    ax.plot_surface(SX, SY, Z, cmap=plt.cm.coolwarm, vmin=0, vmax=Z.max(), linewidth=0, antialiased=True,
                     rcount=SX.shape[0], ccount=SX.shape[1], rasterized=True)
     for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
         axis.set_pane_color((1, 1, 1, 0)); axis.line.set_linewidth(.4)
