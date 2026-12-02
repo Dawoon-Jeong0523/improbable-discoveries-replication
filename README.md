@@ -116,7 +116,7 @@ model families and their settings) hold no estimates and are not rebuilt; the no
 
 ## 📊 Data
 
-`data/` holds 274 tables (49 MB). They were computed from the public sources named below, as the Materials and
+`data/` holds 276 tables (49 MB). They were computed from the public sources named below, as the Materials and
 Methods and the Supplementary Materials describe. A few tables are at the level of single documents, all on the
 patent-paper pairs:
 

@@ -14,6 +14,20 @@ percentage points. `se` is a standard error and `p` a two-sided P value.
 
 ## figure1
 
+### `figure1/example_bylines.parquet`
+
+7 rows. One row: one person on the byline of the example paper (its authors) or of its paired patent (its inventors).
+
+Read by `notebooks/Figure1.ipynb`.
+
+| column | meaning |
+| --- | --- |
+| `document` | paper (an author) or patent (an inventor) |
+| `position` | place on the byline, in the order of the source (1 = first) |
+| `name` | the name as the source prints it |
+| `person` | OpenAlex author id (paper) or PatentsView inventor id (patent) |
+| `same_person` | the id of the person on the other byline whom the one-to-one author-inventor mapping identifies as the same person (empty: nobody) |
+
 ### `figure1/example_documents.parquet`
 
 2 rows. One row: the paper or the patent of the example pair (the pair of Figure 2 A).
@@ -408,6 +422,19 @@ Read by `notebooks/Figure3.ipynb`.
 | `p` | two-sided P value |
 
 ## figure4
+
+### `figure4/citing_team_age_shares.parquet`
+
+820 rows. One row: the citing teams of one median career age (years), 0 to 40, among the documents of one improbability decile (each document's share of its citing teams, averaged over the decile).
+
+Read by `notebooks/Figure4.ipynb`.
+
+| column | meaning |
+| --- | --- |
+| `domain` | paper or patent (the cited documents) |
+| `improbability_decile` | decile of the cited document |
+| `career_age` | median career age of the citing team, in years (the whole years: 15 holds medians from 15 up to 16) |
+| `share_percent` | mean over the decile's documents of the share of a document's five-year citing teams with a known career age that have this median career age, in percent |
 
 ### `figure4/citing_team_age_shift.parquet`
 

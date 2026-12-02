@@ -273,6 +273,7 @@ def render(cv, marks, x0=0.0, y0=0.0, z=2.0):
 F1_TOP, F1_GAP = 50.0, 1.0                            # mm: the band of panels A and B; the space under it
 F1_B_X = 126.5                                        # mm: where panel B starts (panel A takes the width before it)
 F1_TREES = {'paper': (1.5, 30.0, 0.6), 'patent': (34.0, 55.0, 1.1)}     # each tree's axes: left edge, width (mm), half-width (leaf lengths)
+F1_PEOPLE_H = 13.5                                    # mm: the band under the trees that holds the two bylines
 HEAD_SIZES = (ROW_TYPE['letter'], ROW_TYPE['title'], ROW_TYPE['annot'])
 LOWER = grid_geometry([(None, None, None, kind, None) for kind in ('change', 'ratio', 'change', 'ratio')])     # the four panels E to H: their cells (mm)
 CITING = {'paper': ('Paper', 'citing papers'), 'patent': ('Paired patent', 'citing patents')}
@@ -288,6 +289,26 @@ def tree_key(cv, x, y, step=2.95):
     for i, (style, word) in enumerate(rows):
         cv.plot([x, x + 4.2], [y - step * i] * 2, solid_capstyle='round', zorder=4, **style)
         cv.text(x + 5.5, y - step * i, word, fontsize=ROW_TYPE['legend'], color=INK, ha='left', va='center')
+    cv.text(x, y - step * len(rows), 'generation 0: cites no earlier citer', fontsize=ROW_TYPE['legend'], color=F1_MUTED, ha='left', va='center')
+
+
+def draw_bylines(cv, bylines, top=F1_PEOPLE_H - 1.3, step=2.45, x_paper=27.0, x_patent=44.0):
+    """Under the trees: the paper's authors (right-aligned, ending at x_paper mm) and the patent's inventors (from x_patent),
+    each in the order of its source, the people whom the author-inventor mapping finds on both joined by a dotted line."""
+    size = ROW_TYPE['legend']
+    cv.text(x_paper, top, "Paper's authors", fontsize=size, color=PAPER, fontweight='bold', ha='right', va='center')
+    cv.text(x_patent, top, "Patent's inventors", fontsize=size, color=PATENT, fontweight='bold', ha='left', va='center')
+    at = {}
+    for side, x, ha in (('paper', x_paper, 'right'), ('patent', x_patent, 'left')):
+        rows = bylines[bylines.document == side].sort_values('position')
+        for i, r in enumerate(rows.itertuples()):
+            y = top - step * (i + 1)
+            cv.text(x, y, r.name, fontsize=size, color=INK, ha=ha, va='center')
+            at[r.person] = y
+    for r in bylines[(bylines.document == 'paper') & bylines.same_person.notna()].itertuples():
+        cv.plot([x_paper + 0.9, x_patent - 0.9], [at[r.person], at[r.same_person]], color=F1_MUTED, lw=0.6, ls=(0, (1, 1.2)), solid_capstyle='round')
+    cv.text(x_patent + 23.0, top - step, 'dotted: same person,', fontsize=size, color=F1_MUTED, ha='left', va='center')
+    cv.text(x_patent + 23.0, top - 2 * step, 'not a citation', fontsize=size, color=F1_MUTED, ha='left', va='center')
 
 
 def trees_span(trees, maxd, height, guess):
@@ -325,15 +346,15 @@ def draw_b(cv, x, y, right):
     render(cv, panel_types(), right - 1.0 - F1_B_SIZE[0], y + F1_TOP - 9.0 - F1_B_SIZE[1])
 
 
-def draw_trees(fig, cv, nodes, links, documents, low, size):
+def draw_trees(fig, cv, nodes, links, documents, low, size, bylines=None):
     """Panels C and D in the lower left of a figure of `size` mm whose lower band is `low` mm high: the citation trees of the
     paper and of the paired patent on common scales, each under its head (the document, its improbability decile, its citing
-    documents in all and by type)."""
+    documents in all and by type), and under the trees the two bylines (when `bylines` is given)."""
     W, H = size
     documents = documents.set_index('document')
     trees = {side: tree_of(nodes[nodes.document == side], links[links.document == side]) for side in F1_TREES}
     maxd = max(max(generations(cit, cc)[0].values(), default=0) for cit, _, cc, _, _ in trees.values()) or 1
-    ay, ah = 2.0, low - 2.0 - 16.5                                      # the trees' axes: foot and height (mm), under the heads
+    ay, ah = 2.0 + F1_PEOPLE_H, low - 2.0 - F1_PEOPLE_H - 16.5          # the trees' axes: foot and height (mm), under the heads, over the bylines
     years = trees_span(trees, maxd, ah, trees_span(trees, maxd, ah, (1970.0, 2030.0)))
     drawn = {}
     for side, (x, width, half) in F1_TREES.items():
@@ -351,9 +372,11 @@ def draw_trees(fig, cv, nodes, links, documents, low, size):
         render(cv, panel_head(letter_, title, lines, height=low, indent=10.0, sizes=HEAD_SIZES) + counts
                + page(4.8, low - 8.6, 4.2, 5.4, FOCAL_COLOR[side], seal=side == 'patent', lw=0.6), x, 0.0)
     tree_key(cv, 2.6, low - 32.0)
+    if bylines is not None:
+        draw_bylines(cv, bylines)
     # the depth of each lineage, said beside its longest line of descent; the roots named once
     to_mm = lambda side, p: (F1_TREES[side][0] + (p[0] + F1_TREES[side][2]) * per_leaf, ay + (p[1] - years[0]) * per_year)
-    said = lambda side: f"{drawn[side]['counts']['deepest_generation']} generation{'' if drawn[side]['counts']['deepest_generation'] == 1 else 's'}"
+    said = lambda side: f"generation {drawn[side]['counts']['deepest_generation']}"
     if len(drawn['paper']['chain']):
         ex, ey = to_mm('paper', drawn['paper']['chain'][-1])
         cv.text(ex + 1.3, ey, said('paper'), fontsize=ROW_TYPE['legend'], color=DESCENT, ha='left', va='center', zorder=12)
@@ -380,11 +403,11 @@ def panel_b():
     return fig
 
 
-def panels_c_d(nodes, links, documents):
+def panels_c_d(nodes, links, documents, bylines=None):
     """Panels C and D alone, at their size in the figure (the lower band is as high as the four panels beside it)."""
     width, height = ROW_W - LOWER['width'], LOWER['height']
     fig, cv = sheet(width, height)
-    draw_trees(fig, cv, nodes, links, documents, height, (width, height))
+    draw_trees(fig, cv, nodes, links, documents, height, (width, height), bylines)
     return fig
 
 
@@ -403,14 +426,14 @@ def tree_table(nodes, links):
     return pd.DataFrame(rows).set_index('panel')
 
 
-def draw(lines, tops, nodes, links, documents):
+def draw(lines, tops, nodes, links, documents, bylines=None):
     """Figure 1 from the tables of data/figure1: A (improbability) and B (the citation types) above; C and D (the citation
-    trees of the example pair) beside E to H (the pairs along the paper's improbability) below. Returns the figure
-    (180 x 165 mm)."""
+    trees of the example pair, the two bylines under them) beside E to H (the pairs along the paper's improbability) below.
+    Returns the figure (180 x 165 mm)."""
     W, H = float(ROW_W), F1_TOP + F1_GAP + LOWER['height']
     fig, cv = sheet(W, H)
     draw_a(cv, 0.0, H - F1_TOP)
     draw_b(cv, F1_B_X, H - F1_TOP, W)
-    draw_trees(fig, cv, nodes, links, documents, LOWER['height'], (W, H))
+    draw_trees(fig, cv, nodes, links, documents, LOWER['height'], (W, H), bylines)
     grid_panels(fig, figure1_panels(tops), True, axis_of(lines, names=MAIN_NAMES), origin=(W - LOWER['width'], 0.0), size=(W, H), emphasis=EMPHASIS)
     return fig

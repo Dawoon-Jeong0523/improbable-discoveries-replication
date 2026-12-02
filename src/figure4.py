@@ -65,7 +65,8 @@ def draw_stage_panel(c, D, strip, S, xlabel):
     senior teams sums the ages from 20 to 40); S: the test of each stage."""
     W, Hh = size_mm(c)
     Lm, Rm = 11.5, 19.0
-    ax = ax_at(c, Lm, 38.0, W - Lm - Rm, Hh - 38.0 - 2.5)
+    ax = ax_at(c, Lm, 38.0, W - Lm - Rm, Hh - 38.0 - 6.5)
+    mm_canvas(c).text(Lm, Hh - 1.6, 'Career stage of the citing teams', fontsize=TYPE['small'], color=INK, fontweight='bold', va='top')
     ch = {k: D[k] - D[k].iloc[0] for k, *_ in STAGES4}
     for k, _, _, col in STAGES4:
         ax.plot(D.index, ch[k], '-o', color=col, lw=LW['data'], ms=MS['small'], mec='white', mew=.3, zorder=3)
@@ -75,7 +76,7 @@ def draw_stage_panel(c, D, strip, S, xlabel):
     ax.set_xlim(.6, 10.4); ax.set_xticks(range(1, 11)); ax.set_xticklabels(['1', '', '', '', '5', '', '', '', '', '10'])
     ax.yaxis.set_major_locator(MaxNLocator(nbins=5, integer=True))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v:+.0f}'.replace('-', '−').replace('+0', '0')))
-    ax.set_xlabel(xlabel, labelpad=1.5); ax.set_ylabel('Change in share of citing\nteams from decile 1 (pts)')
+    ax.set_xlabel(xlabel, labelpad=1.5); ax.set_ylabel('Citing-team share minus\nits decile-1 share (pp)')
     open_axes(ax, grid='y')
     ends = np.array([ch[k].iloc[-1] for k, *_ in STAGES4])
     ys = spread(ends, mm_to_data(ax, dy_mm=5.4))
@@ -95,14 +96,14 @@ def draw_stage_panel(c, D, strip, S, xlabel):
     st.yaxis.set_major_locator(MaxNLocator(nbins=3)); st.tick_params(labelsize=TYPE['small'])
     st.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v:g}'.replace('-', '−')))
     st.set_xlabel("Citing team's median career age (years)", fontsize=TYPE['small'], labelpad=1.2)
-    st.set_ylabel('Δ pts', fontsize=TYPE['small'], labelpad=1.5)
+    st.set_ylabel('Δ pp', fontsize=TYPE['small'], labelpad=1.5)
     open_axes(st)
     halo = [pe.withStroke(linewidth=1.6, foreground='white')]
     for name, a0, a1, colr, x_ in (('early', 0, EARLY, EARLY_CAREER, 1.0), ('mid', EARLY + 1, SENIOR - 1, GRAY, 15.5), ('senior', SENIOR, 40, SENIOR_CAREER, 31.0)):
         st.text(x_, .985, f'{name} {signed(diff.loc[a0:a1].sum())}', transform=st.get_xaxis_transform(), ha='left' if name == 'early' else 'center',
                 va='top', fontsize=TYPE['small'], color=colr, fontweight='bold', path_effects=halo)
     mm = mm_canvas(c)
-    mm.text(1.5, 8.6 + 15.5 + 1.0, 'By career age: improbability deciles 8–10 minus 1–3 (pts)', fontsize=TYPE['small'], color=INK, va='bottom')
+    mm.text(1.5, 8.6 + 15.5 + 1.0, 'Focal deciles 8–10 minus 1–3 (pp)', fontsize=TYPE['small'], color=INK, va='bottom')
 
 
 EXAMINER_KEY = {'PPP patents': 'PPP patents', 'non-PPP patents citing papers': 'Non-PPP patents\nciting papers', 'other patents': 'Other patents'}
@@ -136,7 +137,7 @@ def draw_i(c):
     ax.set_ylim(y_foot, y_foot + h_ax * per_mm)
     ax.set_xlim(.6, 10.4); ax.set_xticks(range(1, 11)); ax.set_xticklabels(['1', '', '', '', '5', '', '', '', '', '10'])
     ax.set_yticks([v for v in MaxNLocator(nbins=6, steps=[1, 2, 2.5, 5, 10]).tick_values(lo, hi) if y_foot <= v <= hi + .5 * per_mm])
-    ax.set_xlabel("Patent improbability decile", labelpad=1.5)
+    ax.set_xlabel("Focal patent improbability decile", labelpad=1.5)
     ax.set_ylabel('Examiner-added citations\nper patent (5 y)')
     open_axes(ax, grid='y')
     mm = mm_canvas(c)
@@ -188,7 +189,7 @@ def draw_i(c):
         mm.text(Lm + j * (ws + gap) + (ws if right else 0), ys + hs + .7, CITATION_TYPE[T][0], fontsize=TYPE['small'], color=CITATION_TYPE[T][1], fontweight='bold',
                 va='bottom', ha='right' if right else 'left')
         if j == 1:
-            a_.set_xlabel("Patent improbability decile", fontsize=TYPE['small'], labelpad=1.2)
+            a_.set_xlabel("Focal patent improbability decile", fontsize=TYPE['small'], labelpad=1.2)
     mm.text(1.5, 8.6 + 15.5 + 1.0, 'By citation type: examiner-added, per patent (5 y)', fontsize=TYPE['small'], color=INK, va='bottom')
 
 
@@ -330,7 +331,7 @@ def _draw_a_to_f(fig, top=0.0):
 def _draw_stage(fig, side, name, x=0.0, y=0.0, height=LOWER_ROW_H):
     """Panel G (papers) or H (patents), `height` mm high."""
     c = cell(fig, x, y, 60, height)
-    draw_stage_panel(c, STAGE_SHARES[side], AGE_SHIFT[side], STAGE_TESTS[side], f'{side.capitalize()} improbability decile')
+    draw_stage_panel(c, STAGE_SHARES[side], AGE_SHIFT[side], STAGE_TESTS[side], f'Focal {side} improbability decile')
     letter(c, name.upper())
 
 

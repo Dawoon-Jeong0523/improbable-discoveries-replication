@@ -190,7 +190,7 @@ MIRROR_TYPES = [('pctl_c5', 'Citations', INK), ('F_5_pctl', *CITATION_TYPE['F'])
 # the two documents of a pair, named from the improbability on the x axis: the document whose improbability varies, and its pair
 SIDE_NAME = {'paper': {'paper': 'Papers', 'patent': 'Paired patents'},      # along paper improbability
              'patent': {'paper': 'Paired papers', 'patent': 'Patents'}}     # along patent improbability
-MIRROR_TITLE = {'paper': 'Along paper improbability', 'patent': 'Along patent improbability'}
+MIRROR_TITLE = {'paper': 'Pairs ordered by paper improbability', 'patent': 'Pairs ordered by patent improbability'}
 MIRROR_ARROW = {'paper': 'Higher paper improbability', 'patent': 'Higher patent improbability'}
 MIRROR_YLIM = 7                    # percentile points on either side of zero
 MIRROR_LABEL_MM = 17.5             # room for the end labels beyond decile 10, each side
