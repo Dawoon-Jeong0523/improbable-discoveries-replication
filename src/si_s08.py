@@ -143,7 +143,8 @@ def examiner_clocks(by_clock, clock_slopes):
 
 def draw_share_by_decile(ax, share_by_decile, share_slopes):
     """The examiner-added share of the PPP patents (the figure says pair patents) by decile of the paired paper's
-    improbability and of the patent's own; in the corner the slopes per SD with both improbabilities in one model."""
+    improbability and of the patent's own; in the corner the slopes per SD with both improbabilities in one model, those of
+    the table of the section (paired_paper_slopes, model 'both improbabilities')."""
     for years, ls in ((5, '-'), (10, '--')):
         for which, colr, mk, lab in (('paired paper', PAPER, 'o', "Paper improbability (the paired paper's)"), ('patent', PATENT, 's', "Patent's own improbability")):
             d = share_by_decile[(share_by_decile.window_years == years) & (share_by_decile.improbability == which)].sort_values('improbability_decile')
@@ -151,8 +152,9 @@ def draw_share_by_decile(ax, share_by_decile, share_slopes):
             ax.plot(d.improbability_decile, d.share_percent, ls=ls, marker=mk, ms=6, lw=2, color=colr, mfc=colr if ls == '-' else 'white', mew=1.4,
                     label=f'{lab}, {years}-year')
     lines = []
+    both = share_slopes[share_slopes.model == 'both improbabilities'] if 'model' in share_slopes else share_slopes
     for years in (5, 10):
-        b = share_slopes[share_slopes.window_years == years].set_index('term')
+        b = both[both.window_years == years].set_index('term')
         paper, patent = b.loc['paired paper improbability'], b.loc['patent improbability']
         lines.append(f'{years}-year: paper {paper.estimate:+.2f}{stars_ns(paper.p)}, patent {patent.estimate:+.2f}{stars_ns(patent.p)}')
     ax.text(.98, .03, 'per SD, both improbabilities in one model:\n' + '\n'.join(lines), transform=ax.transAxes, ha='right', va='bottom',
