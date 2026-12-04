@@ -24,9 +24,10 @@ Read by `notebooks/Figure1.ipynb`.
 | --- | --- |
 | `document` | paper (an author) or patent (an inventor) |
 | `position` | place on the byline, in the order of the source (1 = first) |
-| `name` | the name as the source prints it |
+| `name` | the name printed in the figure: as the source prints it; a person linked by hand takes the form of the patent |
 | `person` | OpenAlex author id (paper) or PatentsView inventor id (patent) |
-| `same_person` | the id of the person on the other byline whom the one-to-one author-inventor mapping identifies as the same person (empty: nobody) |
+| `same_person` | the id of the same person on the other byline (empty: nobody) |
+| `link` | where the link comes from: mapping (the one-to-one author-inventor mapping of Scharfmann et al.) or manual (linked by hand: the mapping holds no candidate pair for either record and the recorded names differ in the middle initial, but the authors judged the two records to be one person); empty: no link |
 
 ### `figure1/example_documents.parquet`
 
@@ -73,7 +74,7 @@ Read by `notebooks/Figure1.ipynb`.
 
 ### `figure1/pair_lines.parquet`
 
-120 rows. One row: one line of panels E and G at one decile of paper improbability.
+120 rows. One row: one line of panels D and F at one decile of paper improbability.
 
 Read by `notebooks/Figure1.ipynb`.
 
@@ -92,7 +93,7 @@ Read by `notebooks/Figure1.ipynb`.
 
 ### `figure1/pair_tops.parquet`
 
-160 rows. One row: one line of panels F and H at one decile of paper improbability.
+160 rows. One row: one line of panels E and G at one decile of paper improbability.
 
 Read by `notebooks/Figure1.ipynb`.
 
@@ -120,7 +121,7 @@ Read by `notebooks/Figure2.ipynb` and `notebooks/SI_S05_reception.ipynb`.
 | column | meaning |
 | --- | --- |
 | `domain` | paper or patent |
-| `outcome` | citations (the five-year citation percentile on a 0-1 scale: the rank of the document's five-year citation count among all OpenAlex works of its field and publication year, or among the patents of its WIPO technology sector and filing year, tied documents taking the lowest rank they share), foundation, extension or generalization (the rank on a 0-1 scale of that type's share among the document's five-year citations, within publication year and field or filing year and CPC section, tied documents taking their mean rank) |
+| `outcome` | citations (the five-year citation percentile on a 0-1 scale: the rank of the document's five-year citation count among all OpenAlex works of its field and publication year, or among the patents of its primary CPC section and filing year, tied documents taking the lowest rank they share), foundation, extension or generalization (the rank on a 0-1 scale of that type's share among the document's five-year citations, within publication year and field or filing year and CPC section, tied documents taking their mean rank) |
 | `group` | "all" (every document of the domain; for papers also those outside the ten fields the figure draws), one of ten scientific fields (papers) or a CPC section letter (patents) |
 | `mean_deciles_1_3` | mean of the outcome over the documents of deciles 1-3 (0-1) |
 | `mean_deciles_8_10` | mean of the outcome over the documents of deciles 8-10 (0-1) |
@@ -142,7 +143,7 @@ Read by `notebooks/Figure2.ipynb` and `notebooks/SI_S05_reception.ipynb` and `no
 | column | meaning |
 | --- | --- |
 | `domain` | paper or patent |
-| `outcome` | citations (the five-year citation percentile on a 0-1 scale: the rank of the document's five-year citation count among all OpenAlex works of its field and publication year, or among the patents of its WIPO technology sector and filing year, tied documents taking the lowest rank they share), foundation, extension or generalization (the rank on a 0-1 scale of that type's share among the document's five-year citations, within publication year and field or filing year and CPC section, tied documents taking their mean rank) |
+| `outcome` | citations (the five-year citation percentile on a 0-1 scale: the rank of the document's five-year citation count among all OpenAlex works of its field and publication year, or among the patents of its primary CPC section and filing year, tied documents taking the lowest rank they share), foundation, extension or generalization (the rank on a 0-1 scale of that type's share among the document's five-year citations, within publication year and field or filing year and CPC section, tied documents taking their mean rank) |
 | `group` | "all" (every document of the domain; for papers also those outside the ten fields the figure draws), one of ten scientific fields (papers) or a CPC section letter (patents) |
 | `improbability_decile` | decile of improbability within year and field (papers) or filing year and CPC section (patents), 1 = most probable |
 | `n` | documents of the decile with the outcome |
@@ -278,7 +279,7 @@ Read by `notebooks/Figure1.ipynb` and `notebooks/Figure3.ipynb` and `notebooks/S
 
 | column | meaning |
 | --- | --- |
-| `outcome` | citations (the five-year citation percentile of the document on a 0-1 scale: the rank of its five-year citation count among all OpenAlex works of its field and publication year, or among the patents of its WIPO technology sector and filing year), foundation, extension or generalization (the rank, 0-1, of that type's share among the document's five-year citations, among the documents of its publication year and field or filing year and CPC section that have at least one reference and were cited within five years) |
+| `outcome` | citations (the five-year citation percentile of the document on a 0-1 scale: the rank of its five-year citation count among all OpenAlex works of its field and publication year, or among the patents of its primary CPC section and filing year), foundation, extension or generalization (the rank, 0-1, of that type's share among the document's five-year citations, among the documents of its publication year and field or filing year and CPC section that have at least one reference and were cited within five years) |
 | `document` | paper or patent |
 | `ordered_by` | paper or patent improbability |
 | `contrast` | decile 10 minus decile 1 (the end labels of the figure) or deciles 8-10 minus deciles 1-3 |
@@ -295,7 +296,7 @@ Read by `notebooks/Figure3.ipynb` and `notebooks/SI_S06_pairs.ipynb`.
 
 | column | meaning |
 | --- | --- |
-| `outcome` | citations (the five-year citation percentile of the document on a 0-1 scale: the rank of its five-year citation count among all OpenAlex works of its field and publication year, or among the patents of its WIPO technology sector and filing year), foundation, extension or generalization (the rank, 0-1, of that type's share among the document's five-year citations, among the documents of its publication year and field or filing year and CPC section that have at least one reference and were cited within five years) |
+| `outcome` | citations (the five-year citation percentile of the document on a 0-1 scale: the rank of its five-year citation count among all OpenAlex works of its field and publication year, or among the patents of its primary CPC section and filing year), foundation, extension or generalization (the rank, 0-1, of that type's share among the document's five-year citations, among the documents of its publication year and field or filing year and CPC section that have at least one reference and were cited within five years) |
 | `document` | paper or patent |
 | `ordered_by` | paper or patent improbability: the decile whose slope the row gives |
 | `slope_per_decile` | change of the outcome (0-1) per decile |
@@ -313,7 +314,7 @@ Read by `notebooks/Figure1.ipynb` and `notebooks/Figure3.ipynb` and `notebooks/S
 
 | column | meaning |
 | --- | --- |
-| `outcome` | citations (the five-year citation percentile of the document on a 0-1 scale: the rank of its five-year citation count among all OpenAlex works of its field and publication year, or among the patents of its WIPO technology sector and filing year), foundation, extension or generalization (the rank, 0-1, of that type's share among the document's five-year citations, among the documents of its publication year and field or filing year and CPC section that have at least one reference and were cited within five years) |
+| `outcome` | citations (the five-year citation percentile of the document on a 0-1 scale: the rank of its five-year citation count among all OpenAlex works of its field and publication year, or among the patents of its primary CPC section and filing year), foundation, extension or generalization (the rank, 0-1, of that type's share among the document's five-year citations, among the documents of its publication year and field or filing year and CPC section that have at least one reference and were cited within five years) |
 | `document` | whose outcome: the paper or the patent of the pair |
 | `ordered_by` | whose improbability orders the pairs: paper (panel C) or patent (panel D) |
 | `improbability_decile` | decile of that improbability among the paired documents |
@@ -346,7 +347,7 @@ Read by `notebooks/Figure3.ipynb`.
 
 ### `figure3/pairs.parquet`
 
-245,876 rows. One row: one patent-paper pair of the sample of panels C and D (both five-year windows closed, both documents cited).
+245,874 rows. One row: one patent-paper pair of the sample of panels C and D (both five-year windows closed, both documents cited).
 
 Read by `notebooks/Figure3.ipynb` and `notebooks/SI_S01_data.ipynb` and `notebooks/SI_S06_pairs.ipynb` and `notebooks/SI_S09_encoders.ipynb`.
 
@@ -354,7 +355,7 @@ Read by `notebooks/Figure3.ipynb` and `notebooks/SI_S01_data.ipynb` and `noteboo
 | --- | --- |
 | `paper_id` | OpenAlex id of the paper |
 | `patent_id` | USPTO number of the patent |
-| `paper_year` | publication year |
+| `paper_year` | publication year (OpenAlex release of 2026) |
 | `paper_field` | OpenAlex field of the paper |
 | `paper_improbability` | improbability of the paper (SD), standardized within publication year and field among the paired papers |
 | `patent_filing_year` | filing year |
@@ -366,11 +367,11 @@ Read by `notebooks/Figure3.ipynb` and `notebooks/SI_S01_data.ipynb` and `noteboo
 | `paper_foundation` | rank (0-1) of the foundation share among the paper's five-year citations, among the documents of its publication year and field that have at least one reference and were cited within five years, tied documents taking their mean rank |
 | `paper_extension` | rank (0-1) of the extension share among the paper's five-year citations, among the documents of its publication year and field that have at least one reference and were cited within five years, tied documents taking their mean rank |
 | `paper_generalization` | rank (0-1) of the generalization share among the paper's five-year citations, among the documents of its publication year and field that have at least one reference and were cited within five years, tied documents taking their mean rank |
-| `patent_citations` | the patent's five-year citation percentile on a 0-1 scale: the rank of its five-year citation count among the patents of its WIPO technology sector and filing year, tied documents taking the lowest rank they share |
+| `patent_citations` | the patent's five-year citation percentile on a 0-1 scale: the rank of its five-year citation count among the patents of its primary CPC section and filing year, tied documents taking the lowest rank they share |
 | `patent_foundation` | rank (0-1) of the foundation share among the patent's five-year citations, among the documents of its filing year and CPC section that have at least one reference and were cited within five years, tied documents taking their mean rank |
 | `patent_extension` | rank (0-1) of the extension share among the patent's five-year citations, among the documents of its filing year and CPC section that have at least one reference and were cited within five years, tied documents taking their mean rank |
 | `patent_generalization` | rank (0-1) of the generalization share among the patent's five-year citations, among the documents of its filing year and CPC section that have at least one reference and were cited within five years, tied documents taking their mean rank |
-| `paper_training_year` | year of the training file in which the paper chain was trained on the paper: its publication year in the OpenAlex snapshot from which the training corpus was cut. paper_year is the publication year of the record with which the pairs were assembled, a later one; the two differ where OpenAlex moved the publication date in between. Missing when the training corpus does not hold the paper under its identifier |
+| `paper_checkpoint` | year through which the checkpoint that scored the paper was trained: the year before the cohort in which the training corpus places the paper, its publication year in the OpenAlex release of 2024 from which the corpus was built. paper_year is the publication year in the OpenAlex release of 2026; where the two releases date the paper alike, paper_checkpoint = paper_year - 1 |
 
 ### `figure3/ppp_citation_percentiles.parquet`
 
@@ -672,7 +673,7 @@ Read by `notebooks/SI_S01_data.ipynb`.
 
 ### `si/s01_data/count_histogram.parquet`
 
-1,141 rows. One row: one cell of the joint distribution of the two five-year counts that holds at least one paper.
+1,133 rows. One row: one cell of the joint distribution of the two five-year counts that holds at least one paper.
 
 Read by `notebooks/SI_S01_data.ipynb`.
 
@@ -751,7 +752,7 @@ Read by `notebooks/SI_S01_data.ipynb`.
 
 | column | meaning |
 | --- | --- |
-| `citation_count` | "this study" (the line of Figure 3C, D, on its 245,876 pairs) or "SciSciNet v2" (its count, over the pairs whose paper it holds) |
+| `citation_count` | "this study" (the line of Figure 3C, D, on its 245,874 pairs) or "SciSciNet v2" (its count, over the pairs whose paper it holds) |
 | `ordered_by` | whose improbability orders the pairs: paper (Figure 3C) or patent (Figure 3D) |
 | `improbability_decile` | decile of that improbability among the paired documents |
 | `mean_rank` | adjusted mean of the paper's five-year citation rank (0-1) at that decile (the other document's decile and both cohort cells held fixed) |
@@ -1274,28 +1275,11 @@ Read by `notebooks/SI_S04_timing.ipynb`.
 | --- | --- |
 | `domain` | paper or patent |
 | `citation_type` | foundation, extension or generalization, or "all citations", the three together |
-| `weighting` | pooled (the citations of all documents together, as in Figure S12) or mean of documents (each document's own curve, averaged) |
+| `weighting` | pooled (the citations of all documents together, as in Figure S7) or mean of documents (each document's own curve, averaged) |
 | `minimum_citations` | mean of documents: the documents with at least this many citations of the type within twenty years; pooled: 0 |
 | `n` | documents behind the curve |
 | `early_arrival` | mean height of the cumulative arrival curve above the straight line of a constant rate (D): larger means earlier |
 | `share_by_year_10` | share of the twenty-year citations received by year ten |
-
-### `si/s04_timing/field_traits.parquet`
-
-18 rows. One row: one scientific field or CPC section of the twenty-year sample of Figure S12.
-
-Read by `notebooks/SI_S04_timing.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `group` | a scientific field (papers) or a CPC section letter (patents) |
-| `documents` | documents of the field or section with at least one reference, cited or not (N) |
-| `mean_references` | mean number of references per document |
-| `median_abstract_tokens` | median length of the abstract in tokens of the domain's own tokenizer, among the documents of the group with a scored abstract |
-| `citations_per_document` | twenty-year citations that the group's documents receive, from any document, per document (L / N) |
-| `citations_per_possible_pair` | the same citations per possible pair of the group's documents, L / (N (N - 1)); it can exceed 1 in a very small group |
-| `local_closure` | share of the twenty-year citations that are foundation or extension |
 
 ### `si/s04_timing/filing_characteristics_at_cutoffs.parquet`
 
@@ -1457,68 +1441,6 @@ Read by `notebooks/SI_S04_timing.ipynb`.
 | `rho` | Spearman correlation of size and curvature exponent |
 | `p` | its two-sided P value (t on groups - 3 degrees of freedom for both domains) |
 
-### `si/s04_timing/subgroup_trait_correlations.parquet`
-
-54 rows. One row: one trait, one citation type and one set of subgroups.
-
-Read by `notebooks/SI_S04_timing.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `trait` | a column of subgroup_traits.parquet |
-| `citation_type` | foundation, extension or generalization: the curve whose curvature exponent is correlated |
-| `sample` | papers (the subfields), patents (the subclasses) or both domains (exponent and trait ranked within domain) |
-| `groups` | number of subgroups with at least 1,000 documents cited by the type within twenty years |
-| `rho` | Spearman correlation of the curvature exponent with the trait |
-| `p` | its two-sided P value (t on groups - 3 degrees of freedom for both domains) |
-
-### `si/s04_timing/subgroup_traits.parquet`
-
-796 rows. One row: one OpenAlex subfield (papers) or CPC subclass (patents) of the twenty-year sample of Figure S12.
-
-Read by `notebooks/SI_S04_timing.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `parent` | the scientific field (papers) or CPC section letter (patents) of the group's documents; a group is a field and a subfield together (three subfield names occur under two fields) |
-| `group` | an OpenAlex subfield (of the paper's primary topic) or a CPC subclass (the first four characters of the primary code, such as H04N) |
-| `documents` | documents of the group with at least one reference, cited or not (N) |
-| `mean_references` | mean number of references per document |
-| `median_abstract_tokens` | median length of the abstract in tokens of the domain's own tokenizer, among the documents of the group with a scored abstract |
-| `citations_per_document` | twenty-year citations that the group's documents receive, from any document, per document (L / N) |
-| `citations_per_possible_pair` | the same citations per possible pair of the group's documents, L / (N (N - 1)); it can exceed 1 in a very small group |
-| `local_closure` | share of the twenty-year citations that are foundation or extension (missing for one subclass of four patents) |
-
-### `si/s04_timing/ten_year_paths.parquet`
-
-88 rows. One row: one arrival curve at one year, on a ten-year window.
-
-Read by `notebooks/SI_S04_timing.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `citation_type` | foundation, extension or generalization, or "all citations", the three together |
-| `n` | documents with a citation of the type within ten years, among the cohorts with a ten-year window (papers published and patents filed 1980-2015) |
-| `year` | years since publication or filing, 0-10 |
-| `cumulative_share` | share of the ten-year citations of that type received by that year |
-
-### `si/s04_timing/trait_correlations.parquet`
-
-54 rows. One row: one trait, one citation type and one set of groups.
-
-Read by `notebooks/SI_S04_timing.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `trait` | a column of field_traits.parquet |
-| `citation_type` | foundation, extension or generalization: the curve whose curvature exponent is correlated |
-| `sample` | papers (10 fields), patents (8 sections) or both domains (exponent and trait ranked within domain) |
-| `groups` | number of fields and sections |
-| `rho` | Spearman correlation of the curvature exponent with the trait |
-| `p` | its two-sided P value |
-
 ## si/s05_reception
 
 ### `si/s05_reception/check_contrasts.parquet`
@@ -1531,7 +1453,7 @@ Read by `notebooks/SI_S05_reception.ipynb`.
 | --- | --- |
 | `domain` | paper or patent |
 | `check` | the sample, clock, decile rule or period under which Figure 2 C-J is repeated; "main" is the estimate of Figure 2 (documents with at least one reference; patents on the filing clock); the notebook lists what each of the others changes |
-| `outcome` | citations (percentile of the five-year citation count among the documents of the same field and publication year, for patents of the same WIPO technology sector and filing year) or foundation, extension, generalization (percentile of the share of that type among the five-year citers, within the cell of improbability) |
+| `outcome` | citations (percentile of the five-year citation count among the documents of the same field and publication year, for patents of the same primary CPC section and filing year) or foundation, extension, generalization (percentile of the share of that type among the five-year citers, within the cell of improbability) |
 | `mean_deciles_1_3` | mean over improbability deciles 1-3 (0-1 scale) |
 | `mean_deciles_8_10` | mean over improbability deciles 8-10 |
 | `difference` | mean_deciles_8_10 minus mean_deciles_1_3 |
@@ -1550,7 +1472,7 @@ Read by `notebooks/SI_S05_reception.ipynb`.
 | --- | --- |
 | `domain` | paper or patent |
 | `check` | the sample, clock, decile rule or period under which Figure 2 C-J is repeated; "main" is the estimate of Figure 2 (documents with at least one reference; patents on the filing clock); the notebook lists what each of the others changes |
-| `outcome` | citations (percentile of the five-year citation count among the documents of the same field and publication year, for patents of the same WIPO technology sector and filing year) or foundation, extension, generalization (percentile of the share of that type among the five-year citers, within the cell of improbability) |
+| `outcome` | citations (percentile of the five-year citation count among the documents of the same field and publication year, for patents of the same primary CPC section and filing year) or foundation, extension, generalization (percentile of the share of that type among the five-year citers, within the cell of improbability) |
 | `improbability_decile` | decile of improbability within year and field (papers) or filing year and CPC section (patents), 1 = most probable |
 | `n` | documents of the decile |
 | `mean` | mean percentile of the outcome in the decile (0-1) |
@@ -1653,22 +1575,6 @@ Read by `notebooks/SI_S05_reception.ipynb`.
 | `later_citers_documents` | the documents behind later_citers_rho: those with citers in the shorter window and citers that arrive after it, within the longer one (no citer changes type between the two) |
 | `later_citers_rho` | Spearman's correlation between the share among the citers of the shorter window and the share among the citers that arrive after it |
 
-### `si/s05_reception/citation_type_windows_by_group.parquet`
-
-162 rows. One row: one citation type at two observation windows, for one field (papers) or CPC section (patents).
-
-Read by `notebooks/SI_S05_reception.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `group` | a scientific field (papers) or a CPC section letter (patents) |
-| `citation_type` | foundation, extension or generalization: the share of that type among the citers of a document |
-| `shorter_window` | the shorter of the two windows compared (years after publication or filing) |
-| `longer_window` | the longer window (years) |
-| `documents` | documents of the group |
-| `rank_correlation` | Spearman's correlation within cells, as in citation_type_windows |
-
 ### `si/s05_reception/citation_windows_by_decile.parquet`
 
 270 rows. One row: one improbability decile of one set of cohorts, with citations counted over one window.
@@ -1744,41 +1650,6 @@ Read by `notebooks/SI_S05_reception.ipynb`.
 | `n` | papers of the decile |
 | `value` | the quantity in the decile |
 | `se` | its standard error, clustered by cell |
-
-### `si/s05_reception/hit_probability_contrasts.parquet`
-
-80 rows. One row: one group of documents for one outcome: the hit probability of improbability deciles 8-10 against deciles 1-3.
-
-Read by `notebooks/SI_S05_reception.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `outcome` | citations (percentile of the five-year citation count among the documents of the same field and publication year, for patents of the same WIPO technology sector and filing year) or foundation, extension, generalization (percentile of the share of that type among the five-year citers, within the cell of improbability) |
-| `group` | "all", one of the ten scientific fields of Figure 2 (papers) or a CPC section letter (patents) |
-| `mean_deciles_1_3` | mean over improbability deciles 1-3 (0-1 scale) |
-| `mean_deciles_8_10` | mean over improbability deciles 8-10 |
-| `difference` | mean_deciles_8_10 minus mean_deciles_1_3 |
-| `se` | standard error of the difference (documents taken as independent) |
-| `p` | two-sided P value of the difference |
-| `n_deciles_1_3` | documents of deciles 1-3 |
-| `n_deciles_8_10` | documents of deciles 8-10 |
-
-### `si/s05_reception/hit_probability_profiles.parquet`
-
-800 rows. One row: one improbability decile of one group of documents for one outcome: the probability of a hit.
-
-Read by `notebooks/SI_S05_reception.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `outcome` | citations (percentile of the five-year citation count among the documents of the same field and publication year, for patents of the same WIPO technology sector and filing year) or foundation, extension, generalization (percentile of the share of that type among the five-year citers, within the cell of improbability) |
-| `group` | "all", one of the ten scientific fields of Figure 2 (papers) or a CPC section letter (patents) |
-| `improbability_decile` | decile of improbability within year and field (papers) or filing year and CPC section (patents), 1 = most probable |
-| `n` | documents of the decile |
-| `hit_probability` | probability of a hit: the top 5% of the cell on the outcome, documents tied at the cut sharing the remaining places in expectation (0-1) |
-| `se` | its standard error |
 
 ### `si/s05_reception/hit_rate_contrasts.parquet`
 
@@ -1863,58 +1734,6 @@ Read by `notebooks/SI_S05_reception.ipynb`.
 | `se` | its standard error |
 | `p` | two-sided P value |
 
-### `si/s05_reception/kpss_contrasts.parquet`
-
-8 rows. One row: one contrast of the stock-market value of patents (Kogan et al.) among the patents of listed firms.
-
-Read by `notebooks/SI_S05_reception.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `contrast` | improbability deciles 8-10 against 1-3, or PPP patents against the other patents |
-| `measure` | "raw": the value percentile within the grant year; "within firm × grant year": net of the firm-by-grant-year mean; "… and net of patents per firm-day": also net of the logarithm of the number of patents the firm was granted that day; "top 10%": the share in the top 10% of value |
-| `mean_low` | mean of the lower group (deciles 1-3, or the other patents), as a share (x 100 = percentile points or percent) |
-| `mean_high` | mean of the upper group (deciles 8-10, or PPP patents) |
-| `difference` | mean_high minus mean_low |
-| `se` | standard error, clustered by firm |
-| `p` | two-sided P value |
-| `firms` | firms in the comparison |
-
-### `si/s05_reception/median_percentile_contrasts.parquet`
-
-80 rows. One row: one group of documents for one outcome: the median of improbability deciles 8-10 against that of deciles 1-3.
-
-Read by `notebooks/SI_S05_reception.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `outcome` | citations (percentile of the five-year citation count among the documents of the same field and publication year, for patents of the same WIPO technology sector and filing year) or foundation, extension, generalization (percentile of the share of that type among the five-year citers, within the cell of improbability) |
-| `group` | "all", one of the ten scientific fields of Figure 2 (papers) or a CPC section letter (patents) |
-| `median_deciles_1_3` | median over the documents of deciles 1-3 |
-| `median_deciles_8_10` | median over the documents of deciles 8-10 |
-| `difference` | median_deciles_8_10 minus median_deciles_1_3 |
-| `se` | standard error of the difference (the two medians taken as independent) |
-| `p` | two-sided P value (missing when both medians sit on the same tie) |
-| `n_deciles_1_3` | documents of deciles 1-3 |
-| `n_deciles_8_10` | documents of deciles 8-10 |
-
-### `si/s05_reception/median_percentile_profiles.parquet`
-
-800 rows. One row: one improbability decile of one group of documents for one outcome: the median in place of the mean of Figure 2.
-
-Read by `notebooks/SI_S05_reception.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `outcome` | citations (percentile of the five-year citation count among the documents of the same field and publication year, for patents of the same WIPO technology sector and filing year) or foundation, extension, generalization (percentile of the share of that type among the five-year citers, within the cell of improbability) |
-| `group` | "all", one of the ten scientific fields of Figure 2 (papers) or a CPC section letter (patents) |
-| `improbability_decile` | decile of improbability within year and field (papers) or filing year and CPC section (patents), 1 = most probable |
-| `n` | documents of the decile |
-| `median` | median percentile of the outcome in the decile (0-1) |
-| `se` | standard error of the median, from its order statistics |
-
 ### `si/s05_reception/outcome_classes_by_decile.parquet`
 
 50 rows. One row: one class of five-year citation outcomes in one improbability decile of papers.
@@ -1997,41 +1816,6 @@ Read by `notebooks/SI_S05_reception.ipynb`.
 | `t_quadratic` | t statistic of the quadratic coefficient, clustered by cell |
 | `turning_point` | improbability at which the fitted curve turns (-linear / (2 quadratic)) |
 | `share_below_turning_point` | share of the documents below that value |
-
-### `si/s05_reception/token_statistic_contrasts.parquet`
-
-48 rows. One row: one outcome of one domain with improbability formed from one summary of the token scores: deciles 8-10 against 1-3 (pooled).
-
-Read by `notebooks/SI_S05_reception.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `statistic` | the summary of an abstract's token-level negative log-likelihoods from which improbability is formed: the mean (the manuscript's) or a percentile |
-| `domain` | paper or patent |
-| `outcome` | citations (percentile of the five-year citation count among the documents of the same field and publication year, for patents of the same WIPO technology sector and filing year) or foundation, extension, generalization (percentile of the share of that type among the five-year citers, within the cell of improbability) |
-| `mean_deciles_1_3` | mean over improbability deciles 1-3 (0-1 scale) |
-| `mean_deciles_8_10` | mean over improbability deciles 8-10 |
-| `difference` | mean_deciles_8_10 minus mean_deciles_1_3 |
-| `se` | standard error of the difference (documents taken as independent) |
-| `p` | two-sided P value of the difference |
-| `n_deciles_1_3` | documents of deciles 1-3 |
-| `n_deciles_8_10` | documents of deciles 8-10 |
-
-### `si/s05_reception/token_statistic_profiles.parquet`
-
-480 rows. One row: one improbability decile of one outcome of one domain, with improbability formed from one summary of the token scores (pooled).
-
-Read by `notebooks/SI_S05_reception.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `statistic` | the summary of an abstract's token-level negative log-likelihoods from which improbability is formed: the mean (the manuscript's) or a percentile |
-| `domain` | paper or patent |
-| `outcome` | citations (percentile of the five-year citation count among the documents of the same field and publication year, for patents of the same WIPO technology sector and filing year) or foundation, extension, generalization (percentile of the share of that type among the five-year citers, within the cell of improbability) |
-| `improbability_decile` | decile of the improbability formed from that statistic, within the same cells, 1 = most probable |
-| `n` | documents of the decile |
-| `mean` | mean percentile of the outcome in the decile (0-1) |
-| `se` | standard error |
 
 ### `si/s05_reception/window_contrasts.parquet`
 
@@ -2194,8 +1978,8 @@ Read by `notebooks/SI_S01_data.ipynb` and `notebooks/SI_S05_words_and_terms.ipyn
 | `paper_improbability` | the paper's improbability among the papers of the pairs (SD within publication year and field) |
 | `paper_improbability_decile` | its decile within that cell (1 = most probable) |
 | `paper_citation_percentile` | five-year citation percentile of the paper (0-1) |
-| `paper_checkpoint` | year of the PaperBERT checkpoint that scored the paper (the year before publication) |
-| `paper_scored_again` | True where the abstract the pair list gave for the paper differed from the paper's abstract in the training corpus, and the paper was scored again on the latter (every paper of the five is read on the abstract of the training corpus) |
+| `paper_checkpoint` | year of the PaperBERT checkpoint that scored the paper: the year before the cohort in which the training corpus places it (the year before publication, except where the two releases of OpenAlex date the paper differently, as for pair 3) |
+| `paper_scored_again` | True where the abstract the pair list gave for the paper differed from the paper's abstract in the training corpus and the paper's score is the one the pair run gave on the latter, the corpus run not having scored it (every paper of the five is read on the abstract of the training corpus) |
 | `patent_id` | US patent number |
 | `patent_title` | title of the patent |
 | `assignee` | first assignee |
@@ -2205,54 +1989,6 @@ Read by `notebooks/SI_S01_data.ipynb` and `notebooks/SI_S05_words_and_terms.ipyn
 | `patent_improbability_decile` | its decile within that cell |
 | `patent_citation_percentile` | five-year citation percentile of the patent on the filing clock (0-1) |
 | `patent_checkpoint` | year of the PatentBERT checkpoint that scored the patent (the year before filing) |
-
-### `si/s05_words_and_terms/example_tree_documents.parquet`
-
-10 rows. One row: the paper or the patent of one of the five pairs: what the head of its citation tree gives.
-
-Read by `notebooks/SI_S05_words_and_terms.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `pair` | number of the pair (as in example_pairs) |
-| `panel` | the panel of the pair in the figure of the trees (A to E) |
-| `pair_name` | the name of the panel: the corner of the two improbabilities the pair stands for |
-| `document` | paper or patent |
-| `id` | OpenAlex work id of the paper, US patent number of the patent |
-| `name` | the document as the figure names it |
-| `year` | publication year (paper) or filing year (patent) |
-| `improbability_decile` | its improbability decile among the paired documents of its year and field or CPC section (1 = most probable) |
-
-### `si/s05_words_and_terms/example_tree_links.parquet`
-
-136,304 rows. One row: one citation from a citing document of a tree to another document of the tree.
-
-Read by `notebooks/SI_S05_words_and_terms.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `pair` | number of the pair |
-| `document` | the tree: that of the paper or of the patent of the pair |
-| `citing` | the citing document (a node of the tree) |
-| `cited` | the document it cites |
-| `cited_role` | what the cited document is in the tree: a citing document of the focal document, or one of the focal document's references |
-
-### `si/s05_words_and_terms/example_tree_nodes.parquet`
-
-9,051 rows. One row: one document in one role in the citation tree of the paper or of the patent of one of the five pairs (a patent that the focal patent cites and that cites it in turn has two rows, as a reference and as a citing document: 20 patents).
-
-Read by `notebooks/SI_S05_words_and_terms.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `pair` | number of the pair (as in example_pairs) |
-| `document` | the tree: that of the paper or of the patent of the pair |
-| `node` | OpenAlex work id (papers) or US patent number (patents) |
-| `role` | focal document, citing document, or reference (a document the focal document cites; references without a year are left out) |
-| `year` | publication year (papers) or filing year (patents) |
-| `citation_type` | of a citing document: foundation, extension, generalization, or foundation and extension (it cites as many of the other citing documents as references: half a citation of each type) |
-| `references_cited` | of a citing document: how many of the focal document's references it cites |
-| `citing_documents_cited` | of a citing document: how many of the other documents citing the focal document it cites |
 
 ### `si/s05_words_and_terms/figure_2a_pair.parquet`
 
@@ -2284,7 +2020,7 @@ Read by `notebooks/SI_S05_words_and_terms.ipynb`.
 
 ### `si/s05_words_and_terms/ppp_word_rates.parquet`
 
-6,469 rows. One row: a single-piece word used at least 50 times in the abstracts of the main pairs' papers and of their patents (in alphabetical order).
+6,487 rows. One row: a single-piece word used at least 50 times in the abstracts of the main pairs' papers and of their patents (in alphabetical order).
 
 Read by `notebooks/SI_S05_words_and_terms.ipynb`.
 
@@ -2342,28 +2078,6 @@ Read by `notebooks/SI_S05_words_and_terms.ipynb`.
 | `uses_in_patent` | occurrences in the patent's |
 | `difference` | z_paper minus z_patent |
 
-### `si/s05_words_and_terms/term_changes.parquet`
-
-80 rows. One row: one of the ten words or collocations of a domain whose standing moved furthest in one direction between 1980-1991 and 2010-2020.
-
-Read by `notebooks/SI_S05_words_and_terms.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `term_kind` | word (a single word) or collocation (a two-word term) |
-| `direction` | towards improbable or towards probable |
-| `rank` | rank within the list |
-| `term` | the term |
-| `early_period` | the early years |
-| `late_period` | the late years |
-| `uses_early` | occurrences in the early period |
-| `uses_late` | in the late period |
-| `standing_early` | standing in the early period |
-| `standing_late` | standing in the late period |
-| `change` | late minus early |
-| `change_se` | its standard error |
-
 ### `si/s05_words_and_terms/term_corpus_by_year.parquet`
 
 82 rows. One row: one domain and year of the text the terms were counted in (the abstracts of the yearly corpora; a larger set than the scored abstracts of Figure 2).
@@ -2400,77 +2114,6 @@ Read by `notebooks/SI_S05_words_and_terms.ipynb`.
 | `standing_last` | standing in the last year |
 | `uses` | occurrences of the term |
 
-### `si/s05_words_and_terms/term_first_domain.parquet`
-
-18 rows. One row: a set of terms that changed status in both domains, by kind of term: which domain crossed first.
-
-Read by `notebooks/SI_S05_words_and_terms.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `terms_counted` | which terms are counted |
-| `term_kind` | word, collocation or all |
-| `terms_followed_in_both` | terms followed in both domains |
-| `terms` | terms in the set |
-| `papers_first` | terms that crossed first in papers |
-| `patents_first` | first in patents |
-| `same_year` | in the same year |
-| `median_lead_of_papers_years` | median of the patent crossing year minus the paper crossing year |
-| `sign_test_p` | two-sided sign test of papers first against patents first |
-| `order_unknown` | terms whose order cannot be told (the four counts add up to `terms`) |
-
-### `si/s05_words_and_terms/term_standing_2010_2020.parquet`
-
-13,122 rows. One row: a scientific or technical term in one domain over 2010-2020 (terms used at least once per million words).
-
-Read by `notebooks/SI_S05_words_and_terms.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `term_kind` | word (a single word) or collocation (a two-word term) |
-| `term` | the term |
-| `domain` | paper or patent |
-| `uses` | occurrences of the term |
-| `uses_per_million` | occurrences per million words |
-| `standing` | the term's mean within-abstract surprisal z less that of the median term of its WordPiece count in the same domain and period (at or below 0: probable) |
-| `standing_low` | lower end of the 95% interval of the standing |
-| `standing_high` | upper end |
-| `probable` | standing at or below zero |
-
-### `si/s05_words_and_terms/term_standing_against_frequency.parquet`
-
-16 rows. One row: a regression of the standing of a term in a year on the logarithm (base 2) of its frequency, with term and year effects.
-
-Read by `notebooks/SI_S05_words_and_terms.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `term_kind` | word (a single word) or collocation (a two-word term) |
-| `regressor` | frequency of the same year or of the year before |
-| `measure` | the standing of the main analysis ("mean z (main)") or a second measure of it ("check measure": for a word, log2 of its improbable-use rate over that of the median term; for a two-word term, the mean of the z of its two words less that of the median term) |
-| `terms` | terms in the regression |
-| `term_years` | observations |
-| `slope` | change of the standing when the frequency doubles |
-| `se` | standard error |
-| `p` | two-sided P value |
-
-### `si/s05_words_and_terms/term_standing_between_domains.parquet`
-
-2 rows. One row: words or collocations used at least once per million words in both domains over 2010-2020.
-
-Read by `notebooks/SI_S05_words_and_terms.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `term_kind` | word (a single word) or collocation (a two-word term) |
-| `terms` | terms compared |
-| `rank_correlation` | Spearman correlation of the standing in papers and in patents |
-| `improbable_in_both` | share of the terms above zero in both |
-| `probable_in_both` | share at or below zero in both |
-| `improbable_in_papers_only` | share above zero in papers only |
-| `improbable_in_patents_only` | share above zero in patents only |
-
 ### `si/s05_words_and_terms/term_standing_by_year.parquet`
 
 2,135 rows. One row: one of the 36 terms fixed in advance, in one domain and year (three-year windows).
@@ -2490,97 +2133,6 @@ Read by `notebooks/SI_S05_words_and_terms.ipynb`.
 | `standing_low` | lower end of the 95% interval of the standing |
 | `standing_high` | upper end |
 | `figure_panel` | position of the term among the twenty panels of the figure (0: not drawn) |
-
-### `si/s05_words_and_terms/top_terms_2010_2020.parquet`
-
-120 rows. One row: one of the fifteen most improbable or most probable words or collocations of a domain over 2010-2020.
-
-Read by `notebooks/SI_S05_words_and_terms.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `term_kind` | word (a single word) or collocation (a two-word term) |
-| `list` | most improbable or most probable |
-| `rank` | rank within the list (1 = the most) |
-| `term` | the term |
-| `uses` | occurrences of the term |
-| `uses_per_million` | occurrences per million words |
-| `standing` | the term's mean within-abstract surprisal z less that of the median term of its WordPiece count in the same domain and period (at or below 0: probable) |
-| `standing_low` | lower end of the 95% interval of the standing |
-| `standing_high` | upper end |
-
-### `si/s05_words_and_terms/word_kind_families.parquet`
-
-3 rows. One row: one family of the lexicon of technical function words.
-
-Read by `notebooks/SI_S05_words_and_terms.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `family` | action and process, enabling and purpose, or structure and relation |
-| `stems` | stems of the family |
-| `forms` | their forms (stem and inflections) |
-| `words_drawn` | forms among the single-piece words of Figure 2b,k |
-| `most_frequent` | its eight most frequent words |
-
-### `si/s05_words_and_terms/word_kind_frequent.parquet`
-
-60 rows. One row: one of the fifteen most frequent single-piece words of a named kind.
-
-Read by `notebooks/SI_S05_words_and_terms.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `kind` | the kind of word |
-| `rank` | rank within the kind by the mean uses per million words (1 = the most frequent) |
-| `word` | the word |
-| `uses_in_papers` | its uses in the abstracts of the papers published 1980-2020 |
-| `uses_in_patents` | its uses in the patent abstracts of the same years |
-| `uses_per_million_papers` | uses per million words of the paper abstracts |
-| `uses_per_million_patents` | the same in the patent abstracts |
-| `uses_per_million_mean` | the mean of the two |
-| `improbable_use_rate_papers` | share of its uses in papers that are improbable (z of at least 2 within the abstract) |
-| `improbable_use_rate_patents` | the same in patents |
-| `probable_in` | the domains in which its rate is at or below the median (papers only, patents only, both, neither) |
-| `family` | the family of the lexicon, as word_kind_families names it (technical function words only; empty for the other kinds) |
-| `heaviest_wordnet_file` | the WordNet lexicographer file with most of the word's sense weight |
-
-### `si/s05_words_and_terms/word_kind_rules.parquet`
-
-5 rows. One row: one kind of word: the rule that assigns it (the first rule a word meets, in this order).
-
-Read by `notebooks/SI_S05_words_and_terms.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `order` | the place of the rule (a word takes the first kind whose rule it meets) |
-| `kind` | the kind of word |
-| `rule` | the rule; sense weight: the first three WordNet senses of each part of speech, weighted 1, 1/2 and 1/3 (a relational adjective in the file of the noun it pertains to) |
-| `source` | where the rule looks the word up: the lexicon of technical function words, or WordNet 3.0 (— for the kind that is left) |
-| `words` | single-piece words of Figure 2b,k of the kind |
-| `share_of_words` | their share of the single-piece words (0-1) |
-| `most_frequent` | its eight most frequent words (mean uses per million words of the two corpora) |
-
-### `si/s05_words_and_terms/word_kinds.parquet`
-
-12 rows. One row: one kind of word under one way of scoring a word (the sum of its WordPieces, or the largest piece).
-
-Read by `notebooks/SI_S05_words_and_terms.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `piece_score` | how a word is scored from its WordPieces: sum (the main text) or maximum |
-| `word_kind` | a lexicon of technical function words, three groups of WordNet lexicographer classes, other words, and every single-piece word |
-| `words` | single-piece words of the kind |
-| `median_rate_paper` | median improbable-use rate of the kind in papers |
-| `median_rate_patent` | the same in patents |
-| `median_log2_rate_ratio` | median over the words of log2(paper rate / patent rate) |
-| `share_probable_in_papers_only` | share of the words whose rate is at or below the median in papers and above it in patents |
-| `share_probable_in_neither` | share above the median in both domains |
-| `share_probable_in_both` | share at or below the median in both |
-| `share_probable_in_patents_only` | share at or below the median in patents and above it in papers |
-| `p_against_other_words` | two-sided Mann-Whitney P of the kind's log2 rate ratios against the other words |
 
 ### `si/s05_words_and_terms/word_quadrants_under_both_scores.parquet`
 
@@ -2711,6 +2263,21 @@ Read by `notebooks/SI_S06_pairs.ipynb`.
 | `p` | two-sided P value |
 | `p_holm` | P value after Holm's adjustment over the sixteen lines |
 | `pairs` | pairs in the pooled model |
+
+### `si/s06_pairs/familiarity_thirds.parquet`
+
+15 rows. One row: the slope of the paper's improbability on one outcome within one third of the paper's unfamiliarity to technology, or the test that the three slopes are equal.
+
+Read by `notebooks/SI_S06_pairs.ipynb`.
+
+| column | meaning |
+| --- | --- |
+| `outcome` | the outcome |
+| `term` | the slope within a third of the paper's unfamiliarity to technology (deciles 1-3: familiar, 4-7, 8-10: unfamiliar), their difference, or the test that the three are equal |
+| `estimate` | points per standard deviation of the paper's improbability, in one model with the fixed effects and controls of cross_coefficients and the patent's two readings held fixed; for the test, the Wald statistic (2 degrees of freedom) |
+| `se` | standard error, clustered by paper and by patent (empty for the test) |
+| `p` | P value |
+| `pairs` | pairs in the model |
 
 ### `si/s06_pairs/field_groups.parquet`
 
@@ -2908,7 +2475,7 @@ Read by `notebooks/SI_S06_pairs.ipynb`.
 
 ### `si/s06_pairs/pair_lags.parquet`
 
-51 rows. One row: one lag in years, the patent's filing year minus the paper's publication year: the number of pairs of Figure 3c,d with that lag.
+52 rows. One row: one lag in years, the patent's filing year minus the paper's publication year: the number of pairs of Figure 3c,d with that lag.
 
 Read by `notebooks/SI_S06_pairs.ipynb`.
 
@@ -2933,20 +2500,6 @@ Read by `notebooks/SI_S06_pairs.ipynb`.
 | `se` | its standard error |
 | `change` | mean minus the mean of decile 1 |
 | `change_se` | standard error of the change |
-
-### `si/s06_pairs/patent_group_slope_differences.parquet`
-
-6 rows. One row: two groups of patents and one citation window.
-
-Read by `notebooks/SI_S06_pairs.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `window_years` | citation window in years (5: patents filed 1980-2020; 10: patents filed 1980-2015) |
-| `comparison` | the two groups whose slopes are compared |
-| `difference` | difference of the two slopes per standard deviation (0-1 scale) in one model of the three groups together (the slope and the level of each group, one set of fixed effects for filing year x CPC section); it need not equal the difference of two slopes of patent_group_slopes, each of which is estimated on its group alone |
-| `se` | its standard error, clustered by filing year x CPC section |
-| `p` | two-sided P value |
 
 ### `si/s06_pairs/patent_group_slopes.parquet`
 
@@ -3048,7 +2601,7 @@ Read by `notebooks/SI_S06_pairs.ipynb`.
 
 ### `si/s06_pairs/two_readings.parquet`
 
-410,327 rows. One row: one document of a patent-paper pair of Figure 3's population (205,307 papers and 205,020 patents; 49 of them without the two scores).
+410,323 rows. One row: one document of a patent-paper pair of Figure 3's population (205,305 papers and 205,018 patents; 49 of them without the two scores).
 
 Read by `notebooks/SI_S06_pairs.ipynb`.
 
@@ -3193,22 +2746,6 @@ Read by `notebooks/SI_S07_careers.ipynb`.
 | `n` | documents in the regression |
 | `n_group` | documents of the first kind of team (early career or senior); all documents for the slope |
 
-### `si/s07_careers/team_age_curves.parquet`
-
-264 rows. One row: one three-year bin of a summary of the career age of the writing team (30 years and more together), for one group of documents.
-
-Read by `notebooks/SI_S07_careers.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `population` | all documents, or PPP documents (those of a patent-paper pair) |
-| `summary` | how the team's career age is summarized: the median of its members (Figure 4), their mean, the youngest or the oldest member, the first or the last author or inventor |
-| `career_age` | lower end of the bin (years); 30 holds 30 years and more |
-| `n` | documents in the bin (every bin has at least 1,000, or 200 for PPP documents) |
-| `mean` | mean improbability (SD), centred within the cell, with the team size held fixed |
-| `se` | standard error |
-
 ### `si/s07_careers/team_age_summaries.parquet`
 
 12 rows. One row: one summary of the career age of the writing team in one domain.
@@ -3227,51 +2764,6 @@ Read by `notebooks/SI_S07_careers.ipynb`.
 | `rank_correlation_with_median` | Spearman correlation with the median of the team's members |
 | `single_member_share` | share of the documents with one author or inventor |
 
-### `si/s07_careers/team_trait_densities.parquet`
-
-4,800 rows. One row: one point of a Gaussian kernel density estimate of a trait of the writing teams.
-
-Read by `notebooks/SI_S07_careers.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `population` | all documents, or PPP documents (those of a patent-paper pair) |
-| `trait` | the team's median career age (years), its size (members) or the share of its members who are scientist-inventors |
-| `value` | value of the trait |
-| `density` | estimated density; for the scientist-inventor share, estimated on the teams whose share lies strictly between 0 and 1 (the teams with none and with only scientist-inventors are counted in team_trait_notes) |
-
-### `si/s07_careers/team_trait_histograms.parquet`
-
-410 rows. One row: one bar of a histogram of a trait of the writing teams.
-
-Read by `notebooks/SI_S07_careers.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `population` | all documents, or PPP documents (those of a patent-paper pair) |
-| `trait` | the team's median career age (years), its size (members) or the share of its members who are scientist-inventors |
-| `bin_left` | left edge of the bar |
-| `bin_width` | width of the bar |
-| `density` | share of the documents in the bar divided by its width; for the scientist-inventor share, the share among the teams whose share lies strictly between 0 and 1 (the teams with none and with only scientist-inventors are counted in team_trait_notes) |
-
-### `si/s07_careers/team_trait_notes.parquet`
-
-6 rows. One row: one panel of the figure of the distributions: its axis and the two lines printed in it.
-
-Read by `notebooks/SI_S07_careers.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `trait` | the team's median career age (years), its size (members) or the share of its members who are scientist-inventors |
-| `axis_label` | label of the horizontal axis |
-| `axis_minimum` | left end of the axis |
-| `axis_maximum` | right end of the axis |
-| `note_all_documents` | the line on all documents: the share beyond the axis (empty when there is none), or the shares of teams without and with only scientist-inventors |
-| `note_ppp_documents` | the same for PPP documents |
-
 ### `si/s07_careers/writing_team_contrasts.parquet`
 
 28 rows. One row: one contrast of Figure 4 A-F for one group of documents: a difference in mean improbability between two kinds of writing teams.
@@ -3289,22 +2781,6 @@ Read by `notebooks/SI_S07_careers.ipynb`.
 | `p` | two-sided P value |
 | `n` | documents in the regression: every document with a team career age (career age), the teams in the two smallest and in the two largest bins of team size (team size), the teams with at least one scientist-inventor (scientist-inventors) |
 | `n_first_group` | documents of the kind of team named first |
-
-### `si/s07_careers/writing_teams_fine_bins.parquet`
-
-211 rows. One row: one bin of a trait of the writing team for one group of documents: the mean improbability of its documents.
-
-Read by `notebooks/SI_S07_careers.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `domain` | paper or patent |
-| `population` | all documents, or PPP documents (those of a patent-paper pair) |
-| `attribute` | career age, team size or scientist-inventor share (the share of the members who are scientist-inventors, over every team; Figure 4 C, F count the scientist-inventors of the teams with at least one) |
-| `value` | the bin: the centre of a two-year bin of the team's median career age (1: under two years; ages under 50), the number of members, or the centre of a 0.2-wide bin of the share of the members who are scientist-inventors (0.1: under 0.2, the teams with none included; 0.9: 0.8 and more) |
-| `n` | documents in the bin (at least 1,000 for all documents and 200 for PPP documents; team sizes up to the first size with fewer) |
-| `mean` | mean improbability (SD), centred within the cell; along career age and the share with the team size held fixed |
-| `se` | standard error |
 
 ## si/s08_examiners
 
@@ -3487,7 +2963,7 @@ Read by `notebooks/SI_S09_encoders.ipynb`.
 
 | column | meaning |
 | --- | --- |
-| `specification` | the chains that supply the two improbabilities: the manuscript (the primary chains OA_BERT and Pat_BERT_filing; "Primary" in the table of the SI); BERT-base, grant-year patent chain (OA_BERT, Pat_BERT); domain models (OA_SciBERT, Pat_PatBERT); SciBERT for the papers alone (OA_SciBERT, Pat_BERT_filing); BERT for Patents alone (OA_BERT, Pat_PatBERT); and "the manuscript, all pairs" (the primary chains on the 245,876 pairs of Figure 3 C, D rather than on the 191,681 with a decile under every chain) |
+| `specification` | the chains that supply the two improbabilities: the manuscript (the primary chains OA_BERT and Pat_BERT_filing; "Primary" in the table of the SI); BERT-base, grant-year patent chain (OA_BERT, Pat_BERT); domain models (OA_SciBERT, Pat_PatBERT); SciBERT for the papers alone (OA_SciBERT, Pat_BERT_filing); BERT for Patents alone (OA_BERT, Pat_PatBERT); and "the manuscript, all pairs" (the primary chains on the 245,874 pairs of Figure 3 C, D rather than on the 155,484 with a decile under every chain) |
 | `document` | whose outcome: paper or patent |
 | `outcome` | citations (five-year citation rank), foundation, extension or generalization (rank of the share of that type among five-year citations) |
 | `ordered_by` | the improbability the pairs are ordered by: paper or patent |
@@ -3504,7 +2980,7 @@ Read by `notebooks/SI_S09_encoders.ipynb`.
 
 | column | meaning |
 | --- | --- |
-| `specification` | the chains that supply the two improbabilities: the manuscript (the primary chains OA_BERT and Pat_BERT_filing; "Primary" in the table of the SI); BERT-base, grant-year patent chain (OA_BERT, Pat_BERT); domain models (OA_SciBERT, Pat_PatBERT); SciBERT for the papers alone (OA_SciBERT, Pat_BERT_filing); BERT for Patents alone (OA_BERT, Pat_PatBERT); and "the manuscript, all pairs" (the primary chains on the 245,876 pairs of Figure 3 C, D rather than on the 191,681 with a decile under every chain) |
+| `specification` | the chains that supply the two improbabilities: the manuscript (the primary chains OA_BERT and Pat_BERT_filing; "Primary" in the table of the SI); BERT-base, grant-year patent chain (OA_BERT, Pat_BERT); domain models (OA_SciBERT, Pat_PatBERT); SciBERT for the papers alone (OA_SciBERT, Pat_BERT_filing); BERT for Patents alone (OA_BERT, Pat_PatBERT); and "the manuscript, all pairs" (the primary chains on the 245,874 pairs of Figure 3 C, D rather than on the 155,484 with a decile under every chain) |
 | `paper_chain` | the chain that scores the papers |
 | `patent_chain` | the chain that scores the patents |
 | `document` | whose outcome: paper or patent |
@@ -3523,7 +2999,7 @@ Read by `notebooks/SI_S09_encoders.ipynb`.
 
 | column | meaning |
 | --- | --- |
-| `specification` | the chains that supply the two improbabilities: the manuscript (the primary chains OA_BERT and Pat_BERT_filing; "Primary" in the table of the SI); BERT-base, grant-year patent chain (OA_BERT, Pat_BERT); domain models (OA_SciBERT, Pat_PatBERT); SciBERT for the papers alone (OA_SciBERT, Pat_BERT_filing); BERT for Patents alone (OA_BERT, Pat_PatBERT); and "the manuscript, all pairs" (the primary chains on the 245,876 pairs of Figure 3 C, D rather than on the 191,681 with a decile under every chain) |
+| `specification` | the chains that supply the two improbabilities: the manuscript (the primary chains OA_BERT and Pat_BERT_filing; "Primary" in the table of the SI); BERT-base, grant-year patent chain (OA_BERT, Pat_BERT); domain models (OA_SciBERT, Pat_PatBERT); SciBERT for the papers alone (OA_SciBERT, Pat_BERT_filing); BERT for Patents alone (OA_BERT, Pat_PatBERT); and "the manuscript, all pairs" (the primary chains on the 245,874 pairs of Figure 3 C, D rather than on the 155,484 with a decile under every chain) |
 | `document` | whose outcome: paper or patent |
 | `outcome` | citations (five-year citation rank), foundation, extension or generalization (rank of the share of that type among five-year citations) |
 | `ordered_by` | the improbability the pairs are ordered by: paper or patent |
@@ -3532,7 +3008,7 @@ Read by `notebooks/SI_S09_encoders.ipynb`.
 
 ### `si/s09_encoders/paired_documents_by_chain.parquet`
 
-806,902 rows. One row: one paired document under one chain: the papers and the patents of the patent-paper pairs (papers published and patents filed 1980-2020, both with a reference) that every one of these five chains scored, 157,097 papers and 164,236 patents.
+681,802 rows. One row: one paired document under one chain: the papers and the patents of the patent-paper pairs (papers published and patents filed 1980-2020, both with a reference) that every one of these five chains scored, 128,489 papers and 141,608 patents.
 
 Read by `notebooks/SI_S09_encoders.ipynb`.
 
@@ -3542,8 +3018,8 @@ Read by `notebooks/SI_S09_encoders.ipynb`.
 | `document` | a running number of the document within its domain |
 | `year` | publication year (papers) or filing year (patents) |
 | `chain` | the chain whose scores are used: OA_BERT or OA_SciBERT (papers); Pat_BERT_filing, Pat_BERT or Pat_PatBERT (patents) |
-| `improbability` | the chain's score standardized among these paired documents within the cell (year x field, or filing year x CPC section); missing for 67 papers and 221 patents |
-| `improbability_decile` | its decile within the cell, among these documents; missing for 1,151 papers and 358 patents |
+| `improbability` | the chain's score standardized among these paired documents within the cell (year x field, or filing year x CPC section); missing for 68 papers and 187 patents |
+| `improbability_decile` | its decile within the cell, among these documents; missing for 1,230 papers and 337 patents |
 
 ### `si/s09_encoders/score_profiles.parquet`
 
@@ -3756,16 +3232,16 @@ Read by `notebooks/SI_S10_robustness.ipynb`.
 
 | column | meaning |
 | --- | --- |
-| `figure` | the figure the estimate belongs to: a main figure, or Figure S12c (the figure on the pace of accumulation in the Supplementary Materials), with its panel letters in lower case |
+| `figure` | the figure the estimate belongs to: a main figure, or Figure S7c (the figure on the pace of accumulation in the Supplementary Materials), with its panel letters in lower case |
 | `block` | the group of rows the estimate belongs to in the table |
 | `line` | the row: an outcome, a career stage or a group of patents |
 | `kind` | estimate; difference (between two groups); level (a share at a decile, without a test) |
 | `unit` | unit of the estimate |
-| `sample` | all cohorts (the main analysis: filed 1980-2020; Figure S12: 1980-2005; Figure 4i: 2001-2020), complete windows (filed through 2013; Figure S12: through 1998) or incomplete windows (the cohorts after those) |
+| `sample` | all cohorts (the main analysis: filed 1980-2020; Figure S7: 1980-2005; Figure 4i: 2001-2020), complete windows (filed through 2013; Figure S7: through 1998) or incomplete windows (the cohorts after those) |
 | `estimate` | the estimate, in the unit of the column unit |
 | `se` | its standard error |
 | `p` | two-sided P value |
-| `n` | patents or pairs in the estimate (Figure S12c: the patents followed over twenty years; the levels: patents of the decile) |
+| `n` | patents or pairs in the estimate (Figure S7c: the patents followed over twenty years; the levels: patents of the decile) |
 
 ### `si/s10_robustness/cutoff_contrasts.parquet`
 
@@ -3918,42 +3394,6 @@ Read by `notebooks/SI_S10_robustness.ipynb`.
 | `p` | two-sided P value |
 | `n` | patents (Figure 2: those with the outcome of the line; Figure 4i, citations: the patents of the pooled model of the three groups; Figure 4i, share: the patents of the group of the line with a citation whose source is recorded) or pairs (Figure 3) in the estimate |
 | `unit` | unit of the estimate |
-
-### `si/s10_robustness/grant_citation_examiner_deciles.parquet`
-
-120 rows. One row: the patents of one group in one decile of their own improbability: their examiner-added citations on one window.
-
-Read by `notebooks/SI_S10_robustness.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `sample` | the citation record and the patents or pairs: main record (filing clock, citations of granted patents and of pre-grant publications) on all cohorts, on the cohorts with complete windows (filed through 2013) or with incomplete windows (2014-2020); granted citations (grant clock) on the same patents or pairs, on the complete-window cohorts, on the long range (every patent granted through 2020), on the patents filed 2014-2020, or another sample named in the value |
-| `window_years` | the citation window in years |
-| `group` | PPP patents, non-PPP patents citing papers or other patents |
-| `measure` | examiner-added citations per patent, or their share of the citations whose source is recorded (%) |
-| `improbability_decile` | decile of the patent's improbability, 1 to 10 |
-| `mean` | the mean |
-| `se` | its standard error |
-| `patents` | patents (for the share, those with a citation whose source is recorded) |
-
-### `si/s10_robustness/grant_citation_examiner_samples.parquet`
-
-16 rows. One row: the patents whose examiner-added citations are counted, in one sample and window.
-
-Read by `notebooks/SI_S10_robustness.ipynb`.
-
-| column | meaning |
-| --- | --- |
-| `sample` | the citation record and the patents or pairs: main record (filing clock, citations of granted patents and of pre-grant publications) on all cohorts, on the cohorts with complete windows (filed through 2013) or with incomplete windows (2014-2020); granted citations (grant clock) on the same patents or pairs, on the complete-window cohorts, on the long range (every patent granted through 2020), on the patents filed 2014-2020, or another sample named in the value; added patents: the patents of the long range that the main analysis of Figure 4i does not hold (filed before 2001, its first filing cohort). On the ten-year window the cohorts with complete windows are those filed through 2008 and the rows named incomplete windows or filed 2014-2020 hold the filings of 2009-2015 (see filing_years) |
-| `window_years` | the citation window in years |
-| `cohorts_by` | the clock of the citation window: filing year (main record) or grant year (granted citations) |
-| `filing_years` | the filing years of the patents |
-| `grant_years` | their grant years (on the granted record from 2002, the first grants whose citing patents record who added a citation) |
-| `patents` | patents |
-| `with_a_coded_citation` | patents with a citation whose source (applicant or examiner) is recorded |
-| `examiner_added_per_patent` | mean examiner-added citations per patent |
-| `coded_per_patent` | mean citations with a recorded source per patent |
-| `examiner_share_percent` | examiner-added citations as a share of those with a recorded source (%) |
 
 ### `si/s10_robustness/grant_citation_lines.parquet`
 
@@ -4114,16 +3554,16 @@ Read by `notebooks/SI_S10_robustness.ipynb`.
 
 ### `si/s10_robustness/pair_check_lines.parquet`
 
-480 rows. One row: one line of a check of Figure 3 C at one decile of paper improbability.
+560 rows. One row: one line of a check of Figure 3 C at one decile of paper improbability.
 
 Read by `notebooks/SI_S10_robustness.ipynb`.
 
 | column | meaning |
 | --- | --- |
-| `check` | base (the model of the checks: the patent's own improbability decile and the cohort cells of both documents held fixed), self-citation, firms and inventors, number of citers, or number of citers and references |
+| `check` | base (the model of the checks: the patent's own improbability decile and the cohort cells of both documents held fixed), self-citation, firms and inventors, number of citers, number of citers and references, or number of Foundation citations (the same models with the rank of the number of Foundation citations as the outcome) |
 | `specification` | base, or what the model adds or the pairs it is fitted on: fixed effects for the patent's first assignee or first inventor; the sector of the paper's authors and a company assignee as controls; company assignees only; other institutional assignees only (university, research institute, hospital, government); the document's own number of five-year citers held fixed (as fixed effects, alone or within its cohort cell); the pairs whose document has that many citers; the document's own number of citers within its cohort cell and its own number of references held fixed (references: the documents it cites in the citation record its citers are typed on; for a patent, U.S. patents); or one fixed effect for every combination of cohort cell, number of citers and number of references |
 | `document` | the document whose outcome it is: paper or patent of the pair |
-| `outcome` | citations (five-year citation percentile), foundation (percentile of the Foundation share), the paired patent's rank among the paired patents of its filing year and CPC section by all its five-year citers or by outsiders only (citers that share no assignee and no inventor with it), or the logarithm of one plus those counts |
+| `outcome` | citations (five-year citation percentile), foundation (percentile of the Foundation share), the paired patent's rank among the paired patents of its filing year and CPC section by all its five-year citers or by outsiders only (citers that share no assignee and no inventor with it), the logarithm of one plus those counts, or Foundation citations (percentile of the number of Foundation citations among the cited documents of the cohort cell, the outcome of Figure 1G) |
 | `unit` | percentile points or log points |
 | `pairs` | pairs the model is fitted on (with one fixed effect per combination of cohort cell, citers and references: the pairs in the cells that hold at least two deciles of paper improbability) |
 | `paper_improbability_decile` | decile of paper improbability among the papers of the pairs, within publication year and field (1 = most probable) |

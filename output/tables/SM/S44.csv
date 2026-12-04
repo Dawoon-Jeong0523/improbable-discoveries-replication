@@ -1,0 +1,5 @@
+first_chain,second_chain,documents,pearson,spearman,same_decile_percent,within_one_decile_percent,top3_kept_percent,yearly_spearman
+OA_BERT,OA_SciBERT,127259,0.891,0.89,38,76,80,0.83–0.90
+Pat_BERT,Pat_PatBERT,141271,0.896,0.896,39,78,80,0.82–0.93
+Pat_BERT_filing,Pat_PatBERT,141271,0.888,0.888,38,77,80,0.82–0.93
+Pat_BERT_filing,Pat_BERT,141271,0.969,0.969,61,95,90,0.94–0.98

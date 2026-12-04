@@ -1,0 +1,37 @@
+figure,block,line,all cohorts,complete windows,"all cohorts, n","complete windows, n"
+Figure S7c,"size and curvature, rank correlation",foundation,−0.41,−0.44,3227736,1857262
+Figure S7c,"size and curvature, rank correlation",extension,−0.50*,−0.53*,3227736,1857262
+Figure S7c,"size and curvature, rank correlation",generalization,−0.57*,−0.57*,3227736,1857262
+Figure 2g-j,"patents, deciles 8-10 minus 1-3",citations,+0.34***,+0.71***,6803225,4931208
+Figure 2g-j,"patents, deciles 8-10 minus 1-3",foundation,+0.91***,+1.06***,3527855,2754064
+Figure 2g-j,"patents, deciles 8-10 minus 1-3",extension,+0.05,−0.09*,3527855,2754064
+Figure 2g-j,"patents, deciles 8-10 minus 1-3",generalization,−0.41***,−0.28***,3527855,2754064
+"Figure 3c,d","along paper improbability, the paper",citations,−2.71***,−2.62***,245874,185493
+"Figure 3c,d","along paper improbability, the paper",foundation,−3.59***,−3.76***,245874,185493
+"Figure 3c,d","along paper improbability, the paper",extension,−4.08***,−3.67***,245874,185493
+"Figure 3c,d","along paper improbability, the paper",generalization,+4.57***,+4.46***,245874,185493
+"Figure 3c,d","along paper improbability, the patent",citations,+4.94***,+4.99***,245874,185493
+"Figure 3c,d","along paper improbability, the patent",foundation,+2.44***,+2.38***,245874,185493
+"Figure 3c,d","along paper improbability, the patent",extension,+0.95*,+1.42***,245874,185493
+"Figure 3c,d","along paper improbability, the patent",generalization,−0.85*,−1.23**,245874,185493
+"Figure 3c,d","along patent improbability, the paper",citations,+1.09***,+1.37***,245874,185493
+"Figure 3c,d","along patent improbability, the paper",foundation,+0.00,+0.43,245874,185493
+"Figure 3c,d","along patent improbability, the paper",extension,+3.95***,+4.56***,245874,185493
+"Figure 3c,d","along patent improbability, the paper",generalization,−4.38***,−5.28***,245874,185493
+"Figure 3c,d","along patent improbability, the patent",citations,−0.11,−0.38,245874,185493
+"Figure 3c,d","along patent improbability, the patent",foundation,+0.59,−0.08,245874,185493
+"Figure 3c,d","along patent improbability, the patent",extension,−3.38***,−2.77***,245874,185493
+"Figure 3c,d","along patent improbability, the patent",generalization,+3.41***,+3.08***,245874,185493
+Figure 4h,share of citing teams per SD,early career,+1.76***,+1.80***,5303820,3965453
+Figure 4h,share of citing teams per SD,mid career,−1.53***,−1.54***,5303820,3965453
+Figure 4h,share of citing teams per SD,senior,−0.23***,−0.25***,5303820,3965453
+Figure 4i,examiner-added citations per SD,non-PPP patents citing papers,+0.174***,+0.218***,4578279,2706262
+Figure 4i,examiner-added citations per SD,PPP patents,+0.144***,+0.185***,4578279,2706262
+Figure 4i,examiner-added citations per SD,other patents,+0.027*,+0.044**,4578279,2706262
+Figure 4i,examiner-added citations per SD,PPP minus non-PPP citing papers,−0.031*,−0.033,4578279,2706262
+Figure 4i,examiner-added share at decile 1 (%),non-PPP patents citing papers,18.8,22.1,96046,58662
+Figure 4i,examiner-added share at decile 10 (%),non-PPP patents citing papers,29.3,30.6,117056,70511
+Figure 4i,examiner-added share at decile 1 (%),PPP patents,24.1,24.3,7749,5313
+Figure 4i,examiner-added share at decile 10 (%),PPP patents,33.1,34.0,26691,17356
+Figure 4i,examiner-added share at decile 1 (%),other patents,38.8,38.8,259174,161295
+Figure 4i,examiner-added share at decile 10 (%),other patents,39.2,39.2,212617,134987

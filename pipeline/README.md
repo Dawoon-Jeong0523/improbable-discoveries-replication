@@ -45,7 +45,7 @@ Every chain has 50 annual checkpoints, 1976 to 2025. The table is `records/chain
 seconds per year that the trainer printed, on one GPU: NVIDIA H100 NVL (`OA_BERT`, `OA_SciBERT`) and NVIDIA H200 (`Pat_BERT_filing`, `Pat_PatBERT_filing`, `Pat_BERT`, `Pat_PatBERT`). The runs used Python 3.12.12, PyTorch
 2.9.1 and transformers 4.57.3.
 
-- The Supplementary Materials list the six chains (table S12). `OA_BERT` and `Pat_BERT_filing` are the primary chains; the two
+- The Supplementary Materials list the six chains (table S11). `OA_BERT` and `Pat_BERT_filing` are the primary chains; the two
   grant-year chains are trained on the same code with the patents grouped by grant year.
 - The paper chains were trained on 97,966,598 abstracts. Their 2025 cohort holds 31 abstracts, fewer than the trainer's
   minimum of 100, so it was not trained: the checkpoint of 2025 holds the weights of 2024 (the two files are identical).
@@ -138,11 +138,11 @@ Sections and tables are those of the Supplementary Materials; "Methods" is the M
 | Statement | In the paper | In the code | In the records |
 | --- | --- | --- | --- |
 | One checkpoint per year and domain, 1976 to 2025; each year starts from the year before and is trained once on its own abstracts | Methods; S2.1 | `train_chain.train`; `SHARED` | `training_runs.csv`, `chains.csv` |
-| The primary chains start from BERT-base; other chains from SciBERT and BERT for Patents | Methods; S2.4, table S12; S9 | `scitech/chains.py` | `chains.csv` |
-| Inputs limited to 256 tokens; dynamic masking of 15% of the tokens | Methods; table S13 | `SHARED["max_length"]`, `SHARED["mlm_prob"]`; `tokenize_fn` and the collator in `train_chain.train` | `training_settings.csv` |
-| Batch size, learning rate, warmup, weight decay, precision, seed, no validation | table S13 | `train_chain.training_args_kwargs` | `training_settings.csv` |
-| Papers: English OpenAlex works from 1970 on with an abstract; no filter on the document type; identifiers by title and year | S2.2, table S9 | `build_paper_corpus.py`: `extract`, `attach_ids` | `training_runs.csv` (abstracts per year) |
-| Patents: U.S. utility patents with an abstract, grouped by filing year | S2.2, table S10; S2.3 | `build_patent_corpus.py`: `PATENT_TYPES`, `--clock filing` | `training_runs.csv` (abstracts per year) |
+| The primary chains start from BERT-base; other chains from SciBERT and BERT for Patents | Methods; S2.4, table S11; S9 | `scitech/chains.py` | `chains.csv` |
+| Inputs limited to 256 tokens; dynamic masking of 15% of the tokens | Methods; table S12 | `SHARED["max_length"]`, `SHARED["mlm_prob"]`; `tokenize_fn` and the collator in `train_chain.train` | `training_settings.csv` |
+| Batch size, learning rate, warmup, weight decay, precision, seed, no validation | table S12 | `train_chain.training_args_kwargs` | `training_settings.csv` |
+| Papers: English OpenAlex works from 1970 on with an abstract; no filter on the document type; identifiers by title and year | S2.2, table S8 | `build_paper_corpus.py`: `extract`, `attach_ids` | `training_runs.csv` (abstracts per year) |
+| Patents: U.S. utility patents with an abstract, grouped by filing year | S2.2, table S9; S2.3 | `build_patent_corpus.py`: `PATENT_TYPES`, `--clock filing` | `training_runs.csv` (abstracts per year) |
 | A document is scored by the checkpoint of the year before it | Methods; S2.1, S2.7 | `MODEL_LAG` and `load_year(..., allow_previous=False)` in each scorer | the example checks `model_year == year - 1` |
 | Each token other than the special tokens is masked once; the pseudo-perplexity is the exponential of the mean NLL | Methods; S2.5 | `kernel.token_nll`, `kernel.score_row` | `kernel_check.csv` |
 | Longer abstracts: windows of 256 tokens (254 of the abstract) that move by 127 | Methods; S2.6 | `kernel.WINDOW`, `kernel.STRIDE`, `kernel.windows` | `kernel_check.csv` (documents in several windows) |

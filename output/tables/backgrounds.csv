@@ -1,7 +1,0 @@
-citing patents,rate,decile 1,decile 10,change,95% interval
-all,names the paired patent,2.69%,2.65%,−0.04,−0.33 to +0.25
-all,names a limit where it names the patent,0.87%,0.84%,−0.03,−0.17 to +0.11
-all,"names a limit, among backgrounds naming the patent",32.4%,32.6%,+0.2,−3.2 to +3.5
-outsiders,names the paired patent,2.46%,2.14%,−0.31,−0.61 to −0.02
-outsiders,names a limit where it names the patent,0.81%,0.71%,−0.10,−0.25 to +0.06
-outsiders,"names a limit, among backgrounds naming the patent",32.8%,34.0%,+1.3,−2.7 to +5.3

@@ -288,13 +288,14 @@ def draw_mirror(c, axis, panel, ylabel=True, left=8.5):
     # the names of the two sides, the arrows of rising improbability, the y-axis label, the panel letter and title (mm)
     mm = mm_canvas(c)
     x0 = left + aw / 2
+    axis_colr = PAPER if axis == 'paper' else PATENT       # the arrows and their labels in the colour of the ordering document
     for side, sign, colr in (('paper', -1, PAPER), ('patent', 1, PATENT)):
         mm.text(x0 + sign * (span / 2 + .5) * unit, B + ah + 1.0, SIDE_NAME[axis][side], ha='center', va='bottom',
                 fontsize=TYPE['title'], fontweight='bold', color=colr)
         mm.annotate('', xy=(x0 + sign * span * unit, B - 6.3), xytext=(x0 + sign * 1.5 * unit, B - 6.3),
-                    arrowprops=dict(arrowstyle='->', color=GRAY, lw=LW['arrow']))
+                    arrowprops=dict(arrowstyle='->', color=axis_colr, lw=LW['arrow']))
         mm.text(x0 + sign * (span + 1.5) / 2 * unit, B - 7.3, MIRROR_ARROW[axis], ha='center', va='top', fontsize=TYPE['small'],
-                color=GRAY)
+                color=axis_colr)
     mm.text(x0, B - 3.6, 'decile', ha='center', va='center', fontsize=TYPE['small'], color=GRAY)
     if ylabel:
         mm.text(2.6, B + ah / 2, 'Change in rank from decile 1\n(percentile points)', rotation=90, ha='center', va='center',

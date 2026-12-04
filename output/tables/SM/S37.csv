@@ -1,0 +1,15 @@
+domain,,paper,paper,patent,patent
+population,,all documents,PPP documents,all documents,PPP documents
+contrast,summary,,,,
+early career minus mid career,Median (Figure 4),+0.114***,+0.082***,+0.075***,+0.155***
+early career minus mid career,Mean,+0.136***,+0.106***,+0.076***,+0.173***
+early career minus mid career,Youngest member,+0.022***,+0.021***,+0.030***,+0.084***
+early career minus mid career,Oldest member,+0.113***,+0.073***,+0.077***,+0.164***
+early career minus mid career,First author or inventor,+0.016***,-0.007,+0.042***,+0.103***
+early career minus mid career,Last author or inventor,+0.117***,+0.121***,+0.058***,+0.106***
+senior minus mid career,Median (Figure 4),+0.040***,-0.029***,+0.025***,-0.016
+senior minus mid career,Mean,+0.039***,-0.033***,+0.023***,-0.021
+senior minus mid career,Youngest member,+0.106***,+0.046***,+0.049***,+0.049**
+senior minus mid career,Oldest member,-0.024***,-0.040***,-0.004,-0.060***
+senior minus mid career,First author or inventor,+0.078***,+0.034***,+0.024***,-0.023**
+senior minus mid career,Last author or inventor,-0.010***,-0.039***,+0.011**,-0.006

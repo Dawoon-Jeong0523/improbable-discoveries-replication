@@ -1,0 +1,35 @@
+domain,field_or_section,paired,share_paired_percent,share_all_percent,improbability_paired,improbability_all
+paper,Engineering,60160,24.3,15.2,-0.28,-0.18
+paper,Medicine,47548,19.2,20.1,-0.17,-0.12
+paper,"Biochemistry, Genetics and Molecular Biology",35987,14.5,8.1,-0.16,-0.07
+paper,Computer Science,32042,12.9,7.6,-0.24,-0.17
+paper,Materials Science,16712,6.8,4.7,-0.04,-0.08
+paper,Physics and Astronomy,11689,4.7,5.4,-0.17,-0.09
+paper,Chemistry,10607,4.3,3.0,0.04,-0.02
+paper,Immunology and Microbiology,8789,3.5,1.5,-0.16,-0.09
+paper,Neuroscience,5641,2.3,2.5,-0.16,-0.07
+paper,Agricultural and Biological Sciences,5383,2.2,4.3,-0.51,-0.14
+paper,Environmental Science,3218,1.3,4.5,-0.43,-0.14
+paper,Chemical Engineering,1735,0.7,0.4,-0.04,-0.07
+paper,"Pharmacology, Toxicology and Pharmaceutics",1357,0.5,0.5,-0.17,-0.11
+paper,Energy,1334,0.5,0.7,-0.3,-0.2
+paper,Earth and Planetary Sciences,1211,0.5,2.1,-0.18,-0.12
+paper,Nursing,971,0.4,0.5,-0.35,-0.16
+paper,Decision Sciences,554,0.2,1.0,-0.14,-0.15
+paper,Social Sciences,534,0.2,5.9,-0.4,-0.24
+paper,Dentistry,522,0.2,0.5,-0.24,-0.09
+paper,Psychology,496,0.2,2.6,-0.32,-0.16
+paper,Health Professions,310,0.1,1.5,-0.46,-0.24
+paper,"Business, Management and Accounting",277,0.1,2.0,-0.27,-0.23
+paper,Veterinary,215,0.1,0.2,-0.37,-0.11
+paper,Mathematics,171,0.1,1.9,-0.08,-0.06
+paper,"Economics, Econometrics and Finance",69,0.0,1.9,-0.09,-0.22
+paper,Arts and Humanities,50,0.0,1.5,-0.66,-0.19
+patent,C,79790,31.5,9.9,0.23,-0.01
+patent,G,70419,27.8,26.5,0.49,0.01
+patent,H,45369,17.9,24.4,0.53,0.01
+patent,A,39316,15.5,13.4,0.23,-0.01
+patent,B,11425,4.5,14.5,0.35,0.01
+patent,F,4517,1.8,7.6,0.31,0.0
+patent,E,1435,0.6,2.8,0.45,-0.0
+patent,D,780,0.3,0.9,0.23,0.0

@@ -1,0 +1,11 @@
+outcome,pairs,citations,citations,foundation,foundation
+document,,paper,patent,paper,patent
+group,,,,,
+"all pairs of Figure 3C,D",245874,−2.6***,+5.0***,−3.0***,+2.5***
+patent filed first (lag <= -1),90116,−2.5***,+5.0***,−2.6***,+2.7***
+same year (lag 0),42520,−2.5***,+5.5***,−2.4***,+2.7***
+patent 1-2 years later,53930,−2.8***,+4.9***,−3.5***,+2.6***
+patent 3+ years later,59308,−2.7***,+4.5***,−3.6***,+1.9***
+filed within a year of the paper (|lag| <= 1),107977,−2.7***,+5.4***,−2.9***,+2.8***
+patent public before the paper,45410,−2.6***,+4.7***,−2.6***,+2.4***
+with gap fixed effects,245874,−2.6***,+5.0***,−3.0***,+2.5***

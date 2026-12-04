@@ -45,6 +45,7 @@ COUNT_MODELS = [('Base', 'base', 'base'),
 RANK_AMONG_PAIRED = "Self-citation: the patent's rank among paired patents"
 OWN_CITERS = "The document's own number of five-year citers"
 OWN_BOTH = "The document's own numbers of five-year citers and of references"
+OWN_COUNT = 'The number of Foundation citations in place of the share'     # these rows put the rank of the number in the Foundation columns
 TABLE_ROWS = [
     ('Base', "Both cohort cells and the patent's decile", 'base', 'base', 'citations'),
     (RANK_AMONG_PAIRED, 'All citers', 'self-citation', 'base', 'citers, rank among paired patents'),
@@ -64,7 +65,14 @@ TABLE_ROWS = [
     (OWN_BOTH, 'Citers within the cohort cell, and references', 'number of citers and references',
      'own citer count and reference count held fixed', 'citations'),
     (OWN_BOTH, 'One fixed effect per cohort cell, citers and references', 'number of citers and references',
-     'cohort cell × citer count × reference count', 'citations')]
+     'cohort cell × citer count × reference count', 'citations'),
+    (OWN_COUNT, 'Base model', 'number of Foundation citations', 'base', None, 'Foundation citations'),
+    (OWN_COUNT, 'Citers within the cohort cell', 'number of Foundation citations', 'own citer count held fixed within cohort cell', None,
+     'Foundation citations'),
+    (OWN_COUNT, 'Citers within the cohort cell, and references', 'number of Foundation citations',
+     'own citer count and reference count held fixed', None, 'Foundation citations'),
+    (OWN_COUNT, 'One fixed effect per cohort cell, citers and references', 'number of Foundation citations',
+     'cohort cell × citer count × reference count', None, 'Foundation citations')]
 
 
 def plain_style():
@@ -115,14 +123,15 @@ def decile_10_table(lines, decimals=1):
     on self-citation the citation rank is the patent's rank among paired patents."""
     last = lines[lines.paper_improbability_decile == 10]
     rows = []
-    for heading, label, check, specification, citation_rank in TABLE_ROWS:
-        r = last[(last.check == check) & (last.specification == specification) & last.outcome.isin([citation_rank, 'foundation'])]
+    for heading, label, check, specification, citation_rank, *rest in TABLE_ROWS:
+        found = rest[0] if rest else 'foundation'          # the outcome set in the Foundation columns
+        r = last[(last.check == check) & (last.specification == specification) & last.outcome.isin([citation_rank, found])]
         cell = {(o, d): stats.signed(c, decimals) + stats.stars(p) for o, d, c, p in zip(r.outcome, r.document, r.change, r.p)}
         rows.append({'check': heading, 'specification': label,
                      'citation rank, paper': cell.get((citation_rank, 'paper'), ''),
                      'citation rank, paired patent': cell.get((citation_rank, 'patent'), ''),
-                     'Foundation rank, paper': cell.get(('foundation', 'paper'), ''),
-                     'Foundation rank, paired patent': cell.get(('foundation', 'patent'), ''),
+                     'Foundation rank, paper': cell.get((found, 'paper'), ''),
+                     'Foundation rank, paired patent': cell.get((found, 'patent'), ''),
                      'pairs': '; '.join(f'{n:,}' for n in dict.fromkeys(r.pairs))})
     return pd.DataFrame(rows).set_index(['check', 'specification'])
 

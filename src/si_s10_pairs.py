@@ -1,6 +1,6 @@
 """The pairs along the paper's and the patent's improbability, once more (Supplementary sections S10.13 to S10.16).
 
-Three figures repeat Figure 1 E to H with the panels of `pair_rows`: `windows_row` sets them in a row with a note under each
+Three figures repeat Figure 1 D to G with the panels of `pair_rows`: `windows_row` sets them in a row with a note under each
 panel, without smoothing or with the Foundation share in place of the number of Foundation citations, and `patent_axis`
 draws them along the improbability of the patent. `groups` gives the change in the citation rank within periods, fields
 and CPC sections, `background_rates` what the background sections of citing patents say about the paired patent, and
@@ -49,7 +49,7 @@ def plain_style(size=11):
 
 
 def windows_row(lines, tops, foundation='foundation citations', smooth=True, tops_along_patent=None):
-    """Figure 1 E to H in a row, with a note under each panel: citations on three windows (A) and at the top (B), and the
+    """Figure 1 D to G in a row, with a note under each panel: citations on three windows (A) and at the top (B), and the
     Foundation outcome named by `foundation` on three windows (C) and at the top (D): 'foundation citations', their number
     ranked among the cited documents, or 'foundation share'. smooth: the lines as smoothing splines, as in Figure 1 (the dots
     are the estimates); otherwise the estimates joined by straight lines. tops_along_patent: the tops along the patent's
@@ -68,8 +68,8 @@ def windows_row(lines, tops, foundation='foundation citations', smooth=True, top
 
 
 def patent_axis(lines_along_patent, tops_along_patent, lines, tops):
-    """Figure 1 E to H along the improbability of the patent, in two rows of two: the patent in blue, its paired paper in red.
-    lines, tops: the tables of Figure 1 E to H along the paper's improbability, whose range the y axes cover as well, so that
+    """Figure 1 D to G along the improbability of the patent, in two rows of two: the patent in blue, its paired paper in red.
+    lines, tops: the tables of Figure 1 D to G along the paper's improbability, whose range the y axes cover as well, so that
     the two figures read on one scale."""
     axis = axis_of(lines_along_patent, 'patent', names=PATENT_NAMES, beside=lines)
     beside = (tops_of(tops, 'citations'), tops_of(tops, 'foundation citations'))

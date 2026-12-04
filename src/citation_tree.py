@@ -15,7 +15,7 @@ Thin lines join a citing document to every citing document it cites, earlier or 
 references of the focal document it cites; the heavy line is the longest line of descent.
 
 `tree_of` takes one tree from the tables of its nodes and links, `generations` gives every citing document its generation,
-`draw_tree` draws the tree on an axes and `summary` counts it. Figure 1 C and D and the figure of the five pairs in
+`draw_tree` draws the tree on an axes and `summary` counts it. Figure 1 C and the figure of the five pairs in
 Supplementary section S5 are drawn with them.
 """
 import numpy as np

@@ -27,7 +27,7 @@ GROUPS = ['PPP patents', 'non-PPP patents citing papers', 'other patents']
 YEARS = (1980, 2020)                    # the filing years of the main analysis
 OBS_END = 2025                          # the last observed citing year
 COMPLETE_SHARE = 0.95                   # a citing year is complete when 95% of a filing cohort has been granted
-H, H20 = 5, 20                          # the windows of Figures 2-4 and of Figure S12, in years
+H, H20 = 5, 20                          # the windows of Figures 2-4 and of Figure S7, in years
 Y5, Y20 = 2013, 1998                    # the last filing cohorts with a complete five-year and twenty-year window
 BASE = (2004, 2013)                     # the complete cohorts that are cut to shorter records
 PATHS20 = (1990, 1998)                  # the complete cohorts that give the age profile of the twenty-year citers
@@ -527,7 +527,7 @@ def draw_windows_observed():
     ax.set_xlabel('Years from filing to the citing filing'); ax.set_ylabel('Citers at the lag against\nthe complete cohorts (%)')
     open_axes(ax, grid='y')
     panel_title(c_, 'By lag'); letter(c_, 'C')
-    # d: the twenty-year windows of Figure S12
+    # d: the twenty-year windows of Figure S7
     c_ = cell(fig, 3 * PW, 0, PW, PH)
     ax = ax_at(c_, AX['x'], AX['y'], PW - AX['x'] - AX['right'], PH - AX['y'] - AX['top'])
     e = TWENTY_YEAR.loc[PATHS20[0]:]
@@ -686,7 +686,7 @@ def draw_complete_windows():
     TOP, BOTTOM, KEY5 = 6.5 + 4 * COHORT_ROW_MM + 13.5, 6.5 + 10 * COHORT_ROW_MM + 11.5, 6.0
     fig = canvas(180, TOP + BOTTOM + KEY5)
     for k_, x_, w_, rows_, title, xlabel, x0 in (
-            ('A', 0, 43, rows_of('Figure S12c', ['Foundation', 'Extension', 'Generalization']), 'Figure S12C', 'Rank correlation of\nsize and curvature', 21.0),
+            ('A', 0, 43, rows_of('Figure S7c', ['Foundation', 'Extension', 'Generalization']), 'Figure S7C', 'Rank correlation of\nsize and curvature', 21.0),
             ('B', 43, 43, rows_of('Figure 2g-j', names4), 'Figure 2G–J', 'Deciles 8–10 minus 1–3\n(points)', 21.0),
             ('C', 86, 43, rows_of('Figure 4h', ['Early career', 'Mid career', 'Senior']), 'Figure 4H', 'Share of citing teams\n(points per SD)', 18.5),
             ('D', 129, 51, rows_of('Figure 4i', ['Non-PPP patents\nciting papers', 'PPP patents', 'Other patents']), 'Figure 4I', 'Examiner-added\ncitations per SD', 25.5)):
@@ -800,7 +800,7 @@ def side_samples(lines, contrasts):
 
 def windows_observed(grant_lags, five_year, twenty_year):
     """How much of a citation window is observed: the grant lags (A), the five-year window by filing year (B) and lag by lag
-    for the filings of 2014-2020 (C), and the twenty-year windows of Figure S12 by citation type (D)."""
+    for the filings of 2014-2020 (C), and the twenty-year windows of Figure S7 by citation type (D)."""
     global GRANT_LAGS, K_COMPLETE, FIVE_YEAR, TWENTY_YEAR
     assert five_year.loc[five_year.complete_window, 'filing_year'].max() == Y5, 'the last cohort with a complete five-year window'
     assert twenty_year.loc[twenty_year.complete_window, 'filing_year'].max() == Y20, 'the last cohort with a complete twenty-year window'

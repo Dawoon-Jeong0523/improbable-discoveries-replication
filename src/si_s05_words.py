@@ -1,7 +1,7 @@
-"""Supplementary sections S5.8 to S5.10: which words and terms are unfamiliar.
+"""Supplementary sections S5.7 to S5.9: which words and terms are unfamiliar.
 
-S5.8 asks what kinds of words lie in each quadrant of Figure 2k and why the word panels draw single-piece words; S5.9
-shows five patent-paper pairs word by word, and the documents that cite them as citation trees; S5.10 follows scientific and
+S5.7 asks what kinds of words lie in each quadrant of Figure 2k and why the word panels draw single-piece words; S5.8
+shows five patent-paper pairs word by word, and the documents that cite them as citation trees; S5.9 follows scientific and
 technical terms through the years.
 
 Each public function takes the tables of `data/si/s05_words_and_terms` and returns a figure:
@@ -34,7 +34,7 @@ KINDS_SUM_SCORE = KINDS_MAX_SCORE = BY_PIECES = QUADRANTS = FREQUENT_WORDS = KIN
 PAIRS = WORDS = SHARED_WORDS = None
 YEARLY = SERIES_YEARS = STANDING = TOP_TERMS = CHANGES = PERIODS = None
 
-# S5.8: two large panels
+# S5.7: two large panels
 SIZE = dict(label=18, legend=12, tick=12, note=12, inset=11)        # type sizes of the large panels (points)
 PANEL_GRID = '#eeeeee'
 QUADRANT_CODE = {'probable in papers only': 'patents', 'probable in neither': 'both', 'probable in both': 'neither',
@@ -42,20 +42,20 @@ QUADRANT_CODE = {'probable in papers only': 'patents', 'probable in neither': 'b
 QUADRANT_LABEL = {'patents': 'Probable in papers only', 'both': 'Probable in neither', 'papers': 'Probable in patents only',
                   'neither': 'Probable in both'}                 # the quadrants' names in the figure of the pairs' words
 
-# S5.9: the pair figures are composed in millimetres at the printed size
+# S5.8: the pair figures are composed in millimetres at the printed size
 TYPE = dict(letter=9, title=7.5, label=7, tick=6.5, legend=6.5, annot=6.5, small=6)
 LW = dict(data=1.1, thin=0.7, bold=1.6, axis=0.5, ref=0.6, grid=0.35, err=0.7, stem=0.55)
 OUTLINE_Z = 2.0                                                      # a word is outlined when its surprisal is 2 SD above its abstract's mean
-# S5.9: the citation trees of the pairs
+# S5.8: the citation trees of the pairs
 ROOT_SPAN = 12                                                       # a tree's references older than this many years before its document are drawn at that depth
 RASTER_OVER = 4000                                                   # a tree's thin lines are drawn as a picture when there are more of them
 
-# S5.10
+# S5.9
 MUTED = '#52514e'
 
 
 def _plain_style(size):
-    """The plain settings of the figures of S5.9 and S5.10: Helvetica (Nimbus Sans TT), no top and right spines."""
+    """The plain settings of the figures of S5.8 and S5.9: Helvetica (Nimbus Sans TT), no top and right spines."""
     style.register_fonts()
     matplotlib.rcdefaults()
     matplotlib.rcParams.update({
@@ -69,7 +69,7 @@ def _plain_style(size):
 
 
 def large_panel_style():
-    """Settings of the two large panels of S5.8: 18-point labels, 12-point ticks and legends, figures saved trimmed."""
+    """Settings of the two large panels of S5.7: 18-point labels, 12-point ticks and legends, figures saved trimmed."""
     style.register_fonts()
     matplotlib.rcdefaults()
     matplotlib.rcParams.update({
@@ -82,7 +82,7 @@ def large_panel_style():
 
 
 def pair_style():
-    """Settings of the pair figures of S5.9: the type and line scale of Figure 2, saved at the printed size."""
+    """Settings of the pair figures of S5.8: the type and line scale of Figure 2, saved at the printed size."""
     _plain_style(11)
     matplotlib.rcParams.update({
         'font.size': TYPE['tick'], 'axes.labelsize': TYPE['label'], 'axes.titlesize': TYPE['title'], 'xtick.labelsize': TYPE['tick'],
@@ -102,14 +102,14 @@ def tree_style():
 
 
 def term_style():
-    """Settings of the term figures of S5.10: 7- to 8-point type at the printed width, figures saved trimmed."""
+    """Settings of the term figures of S5.9: 7- to 8-point type at the printed width, figures saved trimmed."""
     _plain_style(8)
     matplotlib.rcParams.update({'axes.titlesize': 8, 'axes.labelsize': 7.5, 'xtick.labelsize': 7, 'ytick.labelsize': 7, 'legend.fontsize': 7,
                                 'axes.linewidth': .6, 'xtick.major.width': .6, 'ytick.major.width': .6, 'xtick.major.size': 2.5,
                                 'ytick.major.size': 2.5})
 
 
-# --- S5.8: the kinds of words and the pieces ----------------------------------------------------------------------------
+# --- S5.7: the kinds of words and the pieces ----------------------------------------------------------------------------
 
 
 KIND_ROWS = [('concept / knowledge', 'Concept / knowledge'), ('technical function word', 'Technical function words'), ('action verb', 'Action verbs'),
@@ -207,7 +207,7 @@ def draw_word_kind_frequent(fig):
             ax.legend(frameon=False, loc='lower right', fontsize=SIZE['legend'])
 
 
-# --- S5.9: a pair, word by word -----------------------------------------------------------------------------------------
+# --- S5.8: a pair, word by word -----------------------------------------------------------------------------------------
 
 
 # geometry (mm)
@@ -531,7 +531,7 @@ def draw_pair(pair):
     return c, L
 
 
-# --- S5.10: terms through time -------------------------------------------------------------------------------------------
+# --- S5.9: terms through time -------------------------------------------------------------------------------------------
 
 
 def draw_terms(terms):
@@ -897,7 +897,7 @@ def example_trees(nodes, links, documents):
                  for side in ('paper', 'patent')}
         draw_pair_trees(fig, heads.panel.iloc[0], heads.pair_name.iloc[0], trees, heads, (i % 2) * cw, H - (i // 2 + 1) * ch, cw - 1.5, ch - 1.0, (W, H),
                         last_year)
-    key = [Line2D([], [], color=TREE_COLOR[t], lw=1.6, marker='o', ms=2.4, markevery=[1], mew=0, label=f'{style.CITATION_TYPE[t][0]} citer') for t in 'FEG'] + [
+    key = [Line2D([], [], color=TREE_COLOR[t], lw=0, marker='o', ms=2.6, markevery=[1], mew=0, label=f'{style.CITATION_TYPE[t][0]} citer') for t in 'FEG'] + [     # a citer is a dot (its leaf in the tree)
         Line2D([], [], color=TREE_COLOR['F'], lw=0.6, alpha=0.7, label='cites an earlier citer'),
         Line2D([], [], color=TREE_COLOR['E'], lw=0.6, alpha=0.85, label='cites a reference'),
         Line2D([], [], color=DESCENT, lw=1.5, marker='o', ms=2.6, mew=0, label='longest line of descent')]
@@ -937,7 +937,7 @@ def term_changes(changes):
 
 
 def crossing_table(crossings):
-    """The table of S5.10: for the terms fixed in advance that became probable in at least one domain, the year from
+    """The table of S5.9: for the terms fixed in advance that became probable in at least one domain, the year from
     which the standing stays at or below zero in papers and in patents (a range where years are missing), with the highest
     standing before that year and the standing in the last year. The two terms of the text first, then by year."""
     def cell(r):

@@ -1,0 +1,17 @@
+ordered_by,document,outcome,common sample,"largest sample, main record","largest sample, granted citations","common sample, pairs","largest sample, main record, pairs","largest sample, granted citations, pairs"
+paper,paper,citations,−2.7***,−8.0***,,245874,332815,
+paper,paper,foundation,−3.6***,−3.3***,,245874,311086,
+paper,paper,extension,−4.1***,−3.7***,,245874,311086,
+paper,paper,generalization,+4.6***,+3.9***,,245874,311086,
+paper,patent,citations,+4.9***,+6.8***,+6.1***,245874,332819,307695
+paper,patent,foundation,+2.4***,+2.3***,+1.1***,245874,264110,203791
+paper,patent,extension,+0.9*,+0.7,−0.1,245874,264110,203791
+paper,patent,generalization,−0.9*,−0.5,+0.1,245874,264110,203791
+patent,paper,citations,+1.1***,+1.2***,,245874,332815,
+patent,paper,foundation,+0.0,+0.1,,245874,311086,
+patent,paper,extension,+3.9***,+4.0***,,245874,311086,
+patent,paper,generalization,−4.4***,−4.6***,,245874,311086,
+patent,patent,citations,−0.1,−0.9,−0.3,245874,332819,307695
+patent,patent,foundation,+0.6,+0.6,+0.4,245874,264110,203791
+patent,patent,extension,−3.4***,−3.2***,−2.6***,245874,264110,203791
+patent,patent,generalization,+3.4***,+3.3***,+2.5***,245874,264110,203791

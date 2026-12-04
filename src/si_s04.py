@@ -1,19 +1,19 @@
-"""Supplementary section S4: the timing of citations, the analyses behind Figure S12 (drawn by `si_s04_accumulation`).
+"""Supplementary section S4: the timing of citations, the analyses behind Figure S7 (drawn by `si_s04_accumulation`).
 
-Eleven figures. `labelled_paths` and `generalization_paths` name every arrival curve of Figure S12 d, e. `shape_correlates`
+Eleven figures. `labelled_paths` and `generalization_paths` name every arrival curve of Figure S7 d, e. `shape_correlates`
 sets the curvature exponent of each field and CPC section against six of its traits, and `shape_correlates_subgroups` that
 of every OpenAlex subfield and CPC subclass. `cohort_shares` follows the shares of the three citation types over the
 publication and filing cohorts. `size_curvature_subgroups` sets the
 exponent of every OpenAlex subfield and CPC subclass against its number of documents, each domain in a panel of its own (the
-groups of Figure S12 C), and `size_curvature_topics_groups` that of every OpenAlex topic and CPC main group, one level further
+groups of Figure S7 C), and `size_curvature_topics_groups` that of every OpenAlex topic and CPC main group, one level further
 down. `foundation_delay` asks how much of
 the late arrival of Foundation citations follows from their definition. `ten_year_paths`, `citation_minimum` and
-`patent_clocks` repeat Figure S12 b on a ten-year window, with every document weighted the same, and on other patent
+`patent_clocks` repeat Figure S7 b on a ten-year window, with every document weighted the same, and on other patent
 clocks. Each function takes tidy tables of data/si/s04_timing and returns the figure.
 
 The six figures drawn at a large size share the settings of `si_style`; they are saved trimmed. `shape_correlates` is drawn
 at its printed size (180 x 102 mm), as is `shape_correlates_subgroups`; the two figures of the subgroups' size at 180 x 160 mm
-and `cohort_shares` at 130 x 58 mm, in the style of Figure S12.
+and `cohort_shares` at 130 x 58 mm, in the style of Figure S7.
 """
 import matplotlib as mpl
 import matplotlib.pyplot as plt
@@ -27,7 +27,7 @@ from .style import CITATION_TYPE, CPC_SECTIONS, FIELDS, GRAY, INK, LIGHT, MM, PA
 from .style import FULL_WIDTH, LW, TYPE, ax_at, canvas, cell, letter, mm_canvas, mm_to_data, print_style, size_mm
 from .style import section_label as section_short
 
-YEARS = 20                                   # the window of Figure S12
+YEARS = 20                                   # the window of Figure S7
 YEAR_COLUMNS = [f's{t}' for t in range(YEARS + 1)]
 CODE ={'foundation': 'F', 'extension': 'E', 'generalization': 'G', 'all citations': 'all citers'}
 MIN_GROUP_DOCUMENTS = 1000                   # a field or section is drawn when this many documents have a citation of the type
@@ -75,12 +75,12 @@ def above_diagonal(path, h=YEARS):
     return float(np.mean(np.asarray(path, float) - np.arange(h + 1) / h))
 
 
-LINE_WEIGHT = {'paper': 3.0, 'patent': 1.25}     # as in Figure S12B: papers in a heavy line, patents in a light one (points)
+LINE_WEIGHT = {'paper': 3.0, 'patent': 1.25}     # as in Figure S7B: papers in a heavy line, patents in a light one (points)
 DASH_POINTS = (7.0, 3.8)                         # a dash and its gap in points, the same at either weight
 
 
 def type_linestyle(k, lw):
-    """Figure S12's line styles: Extension dashed, the other types solid. Matplotlib scales a dash pattern by the line's weight,
+    """Figure S7's line styles: Extension dashed, the other types solid. Matplotlib scales a dash pattern by the line's weight,
     so the pattern is divided by it."""
     return (0, (DASH_POINTS[0] / lw, DASH_POINTS[1] / lw)) if k == 'E' else '-'
 
@@ -197,7 +197,7 @@ def trait_span(v, log, pad=.12):
 
 def draw_shape_correlates(fig, W=180.0, H_=102.0):
     """Gamma of the F, E and G paths (rows) against six traits (columns): the fields on the bottom axes (circles, solid lines),
-    the Sections on the top axes (squares, dashed lines), each point in its colour of Figure S12 d, e; each side's least-squares
+    the Sections on the top axes (squares, dashed lines), each point in its colour of Figure S7 d, e; each side's least-squares
     line (on log10 of the trait where its axis is logarithmic); Spearman's rho across fields, across Sections and with both
     ranked within side."""
     L, R, TOP, BOT, GX, GY = 12.0, 1.0, 15.0, 9.5, 4.2, 2.6
@@ -258,14 +258,14 @@ def draw_shape_correlates(fig, W=180.0, H_=102.0):
         fig.text((L + j * (pw + GX) + pw / 2) / W, (H_ - 1.2) / H_, title, ha='center', va='top', fontsize=6.3, fontweight='bold',
                  linespacing=1.05)
     fig.text((L + (W - L - R) / 2) / W, 1.0 / H_, 'Bottom axes: ● papers, the ten fields (solid lines)        '
-             'Top axes: ■ patents, the eight CPC Sections (dashed lines)        colours: those of Figure S12D,E', ha='center',
+             'Top axes: ■ patents, the eight CPC Sections (dashed lines)        colours: those of Figure S7D,E', ha='center',
              va='bottom', fontsize=6)
 
 
 def draw_shape_correlates_subgroups(fig, W=180.0, H_=102.0):
     """The figure above one level below: gamma of the F, E and G paths (rows) of every OpenAlex subfield (bottom axes, circles,
     solid lines) and CPC subclass (top axes, squares, dashed lines) with a fitted path of the type, against the six traits
-    (columns); each point small and faint in the colour of its field or Section (Figure S12 d, e); each side's least-squares
+    (columns); each point small and faint in the colour of its field or Section (Figure S7 d, e); each side's least-squares
     line (on log10 of the trait where its axis is logarithmic); Spearman's rho across the subfields, across the subclasses
     and with both ranked within side."""
     L, R, TOP, BOT, GX, GY = 12.0, 1.0, 15.0, 9.5, 4.2, 2.6
@@ -315,7 +315,7 @@ def draw_shape_correlates_subgroups(fig, W=180.0, H_=102.0):
         fig.text((L + j * (pw + GX) + pw / 2) / W, (H_ - 1.2) / H_, title, ha='center', va='top', fontsize=6.3, fontweight='bold',
                  linespacing=1.05)
     fig.text((L + (W - L - R) / 2) / W, 1.0 / H_, 'Bottom axes: ● papers, the OpenAlex subfields (solid lines)        '
-             'Top axes: ■ patents, the CPC subclasses (dashed lines)        colours: the field or Section, as in Figure S12D,E',
+             'Top axes: ■ patents, the CPC subclasses (dashed lines)        colours: the field or Section, as in Figure S7D,E',
              ha='center', va='bottom', fontsize=6)
 
 
@@ -364,7 +364,7 @@ def draw_cohort_shares(c):
 
 # the curves of panels A and B: the model's key in the drawing code (`_set_delay` maps the tables' names to it), its
 # legend, line style and line width
-MODELS = [('observed (pooled, main)', 'Observed (Figure S12B)', '-', 2.6),
+MODELS = [('observed (pooled, main)', 'Observed', '-', 2.6),
           ('permutation null (type unrelated to timing within each document)', 'Permutation null', '--', 1.8),
           ('pool only (type set by the citer pool at arrival)', 'Pool only', ':', 2.2)]
 
@@ -421,13 +421,13 @@ TEN_YEAR_COLUMNS = [f's{t}' for t in range(TEN_YEARS + 1)]
 
 
 def draw_ten_years(fig):
-    """The Foundation and Extension curves over ten years, in the lines of Figure S12B: Extension dashed, papers heavy, patents light."""
+    """The Foundation and Extension curves over ten years, in the lines of Figure S7B: Extension dashed, papers heavy, patents light."""
     ax = fig.add_subplot(111)
     ax.plot([0, TEN_YEARS], [0, 1], ':', color=GRAY, lw=1)
     for side in ('paper', 'patent'):
         for k in ('F', 'E'):
             r = TEN_YEAR_PATHS[(TEN_YEAR_PATHS.side == side) & (TEN_YEAR_PATHS.type == k)].iloc[0]
-            lw = LINE_WEIGHT[side]                                          # Figure S12B's lines: Extension dashed, papers heavy, patents light
+            lw = LINE_WEIGHT[side]                                          # Figure S7B's lines: Extension dashed, papers heavy, patents light
             ax.plot(range(TEN_YEARS + 1), r[TEN_YEAR_COLUMNS].to_numpy(float), ls=type_linestyle(k, lw), color=CITATION_TYPE[k][1], lw=lw, dash_capstyle='butt',
                     path_effects=casing(lw) if (side, k) == ('patent', 'F') else None)
     ax.set(xlim=(0, TEN_YEARS), ylim=(0, 1.02), xlabel='years since publication (papers) / application (patents)',
@@ -444,11 +444,11 @@ MINIMUMS = (1, 3, 5, 10, 20)             # the minimums of citations of the figu
 
 
 def draw_citation_minimum(fig):
-    """D of the mean of the documents' own curves against the minimum of citations; horizontal lines: the pooled curves. The lines are those of Figure S12B: Extension dashed, papers heavy, patents light."""
+    """D of the mean of the documents' own curves against the minimum of citations; horizontal lines: the pooled curves. The lines are those of Figure S7B: Extension dashed, papers heavy, patents light."""
     ax = fig.add_subplot(111)
     M = BY_MINIMUM[BY_MINIMUM.type.isin(['F', 'E'])]
     doc, pooled = M[M.weighting == 'document mean'], M[M.weighting == 'pooled']
-    for (side, k), d in doc.groupby(['side', 'type']):                # Figure S12B's lines: Extension dashed, papers heavy, patents light
+    for (side, k), d in doc.groupby(['side', 'type']):                # Figure S7B's lines: Extension dashed, papers heavy, patents light
         d = d.sort_values('min_total')
         lw = LINE_WEIGHT[side]
         ax.plot(d.min_total, d.D, ls=type_linestyle(k, lw), marker='o', color=CITATION_TYPE[k][1], lw=lw, ms=3.5 + 1.5 * lw, dash_capstyle='butt',
@@ -551,7 +551,7 @@ def _curves(paths, columns):
 
 
 def _set_paths(paths, groups):
-    """The curves of Figure S12 by field and CPC section."""
+    """The curves of Figure S7 by field and CPC section."""
     global PATHS
     wide = _curves(paths, YEAR_COLUMNS).merge(groups, on=['domain', 'citation_type', 'group'])
     wide = wide[wide.citation_type.isin(['foundation', 'extension', 'generalization'])]
@@ -710,20 +710,20 @@ def foundation_delay(paths, leads, pool):
 
 
 def ten_year_paths(paths):
-    """Figure S12 b on a ten-year window."""
+    """Figure S7 b on a ten-year window."""
     _set_ten_years(paths)
     return _large(draw_ten_years, (8, 6))
 
 
 def citation_minimum(table):
     """How early Foundation and Extension citations arrive when each document's own curve is averaged, by the minimum
-    number of citations a document must have; the horizontal lines are the pooled curves of Figure S12."""
+    number of citations a document must have; the horizontal lines are the pooled curves of Figure S7."""
     _set_minimum(table)
     return _large(draw_citation_minimum, (8, 6))
 
 
 def size_curvature_subgroups(subgroups, correlation):
-    """The groups of Figure S12 C by domain: the curvature exponent of every OpenAlex subfield (A, papers) and CPC subclass
+    """The groups of Figure S7 C by domain: the curvature exponent of every OpenAlex subfield (A, papers) and CPC subclass
     (B, patents) against its number of documents, at the printed size (180 x 160 mm)."""
     return _subgroup_figure(subgroups, correlation, {'paper': 'Science: OpenAlex subfields', 'patent': 'Technology: CPC subclasses'})
 

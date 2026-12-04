@@ -1,0 +1,8 @@
+,,five years,five years,ten years,ten years
+,,estimate,p,estimate,p
+model,term,,,,
+patent improbability alone,patent improbability,+0.92***,<0.001,+0.83***,<0.001
+paired paper improbability alone,paired paper improbability,-0.06,0.690,+0.28,0.071
+both improbabilities,patent improbability,+0.93***,<0.001,+0.82***,<0.001
+both improbabilities,paired paper improbability,-0.15,0.314,+0.20,0.201
+paired paper improbability at a given total,paired paper improbability,+0.62***,<0.001,+0.88***,<0.001

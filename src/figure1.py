@@ -3,16 +3,17 @@
 Panels A and B are drawings: how improbability is measured (a language model updated year by year, each abstract scored by
 the model trained through the year before it) and the three types of citation, with time running upward. Each is a list of
 marks in millimetres (boxes, words, arrows, paths), which `render` draws; `panel_improbability` and `panel_types` hold the
-lists, so that a box or a word is moved by changing a number. Panels C and D are the citation trees of one patent-paper
-pair (`citation_tree`), and panels E to H follow the pairs along the improbability of the paper (`pair_rows`).
+lists, so that a box or a word is moved by changing a number. Panel C holds the citation trees of one patent-paper pair
+(`citation_tree`) and the two bylines under them, and panels D to G follow the pairs along the improbability of the paper
+(`pair_rows`).
 
 The symbols of the two drawings. Panel A: p(w2 | w1, w3) is the probability the model gives to a masked token from the
 tokens around it; t0, t1, ... are the years the models are trained through, up to tn for papers and tk for patents; the
-word "perplexity" on the broad arrows stands for the pseudo-perplexity of an abstract. Panel B: t-1 to t2 order the
+broad arrows carry the pseudo-perplexity of an abstract. Panel B: t-1 to t2 order the
 references, the focal document, its first citing documents and three later ones in time; cf, ce and cg are those three, one
 of each type; ei and ej are the numbers of earlier citing documents and of references that a citing document cites.
 
-`draw` builds the whole figure from the tables of data/figure1; `panel_a`, `panel_b`, `panels_c_d` and `panels_e_to_h` draw
+`draw` builds the whole figure from the tables of data/figure1; `panel_a`, `panel_b`, `panel_c` and `panels_d_to_g` draw
 the parts alone. The type sizes of the figure are those of `pair_rows` (ROW_TYPE), not those of `style.py`.
 """
 import re
@@ -21,16 +22,16 @@ import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.patches import Ellipse, FancyBboxPatch, Polygon, Rectangle
+from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Polygon, Rectangle, Wedge
 
 from .citation_tree import DESCENT, FOCAL_COLOR, TREE_COLOR, draw_tree, generations, summary, tree_of
 from .pair_rows import MM, ROW_TYPE, ROW_W, axis_of, figure1_panels, grid_geometry, grid_panels, row_style
-from .style import CITATION_TYPE, INK, PAPER, PATENT
+from .style import CITATION_TYPE, INK, PAPER, PATENT, text_width_mm
 
 TYPE_NAMES = {kind: name for kind, (name, _) in CITATION_TYPE.items()}
 TYPE_COLORS = {kind: colour for kind, (_, colour) in CITATION_TYPE.items()}
 MAIN_NAMES = {'paper': 'Papers', 'patent': 'Paired patents'}        # the two documents as Figure 3 names them
-EMPHASIS = 'Top 5%'                                                 # the cutoff that panels F and H bring forward
+EMPHASIS = 'Top 5%'                                                 # the cutoff that panels E and G bring forward
 
 F1_MUTED, F1_SOFT = '#666666', '#F4F4F4'              # the second-order words; the ground of a group
 F1_REF, F1_FOCAL = '#A6A6A6', '#3A3A3A'               # the concept drawing: references and earlier citers; the focal document
@@ -130,12 +131,12 @@ def panel_improbability():
                   arrow((bx + 6.0, y + 8.2), (bx + 6.0, y + 11.1), color=c, lw=0.5)]
         m += [arrow((a, mid), (b, mid)) for a, b in ((41.3, 44.7), (57.3, 60.3), (64.1, 67.2), (79.8, 85.6))]      # the weights carried forward; then scoring
         m += [text(62.2, mid, '···', 6.5), text(62.2, y + 5.3, '···', 6.5, color=c)]
-        tip, half = 108.2, 2.3                                                                                      # the score: a broad arrow
-        m.append(path([(94.4, mid - half), (tip - 3.0, mid - half), (tip - 3.0, mid - 3.4), (tip, mid), (tip - 3.0, mid + 3.4), (tip - 3.0, mid + half),
+        tip, half, wing = 108.2, 2.8, 3.9                                                                           # the score: a broad arrow, two lines high
+        m.append(path([(94.4, mid - half), (tip - 3.0, mid - half), (tip - 3.0, mid - wing), (tip, mid), (tip - 3.0, mid + wing), (tip - 3.0, mid + half),
                        (94.4, mid + half)], fill=tint(c, .24), edge=None, closed=True))
         m += page(86.0, mid - 3.75, 6.0, 7.5, c, seal=row['seal'])
         m += [text(84.4, y + row['label'], [(row['doc'], c, True), (f" {row['verb']} *t*_{{{row['last']}+1}}", INK, False)], 5.8, ha='left'),
-              text(100.2, mid, 'perplexity', 5.6), text(109.2, mid + 1.35, row['doc'].split()[-1].capitalize(), 6.2, color=c, ha='left', bold=True),
+              text(100.2, mid + 1.15, 'pseudo-', 5.6), text(100.2, mid - 1.15, 'perplexity', 5.6), text(109.2, mid + 1.35, row['doc'].split()[-1].capitalize(), 6.2, color=c, ha='left', bold=True),
               text(109.2, mid - 1.35, 'improbability', 6.2, color=c, ha='left', bold=True)]
     m += [path([(89.0, 18.65), (89.0, 30.55)], lw=0.6, dashes=True), text(91.0, 26.1, 'Patent–paper pair', 5.8, ha='left', bold=True),
           text(91.0, 23.5, 'one discovery written twice', 5.6, color=F1_MUTED, ha='left')]
@@ -273,42 +274,90 @@ def render(cv, marks, x0=0.0, y0=0.0, z=2.0):
 F1_TOP, F1_GAP = 50.0, 1.0                            # mm: the band of panels A and B; the space under it
 F1_B_X = 126.5                                        # mm: where panel B starts (panel A takes the width before it)
 F1_TREES = {'paper': (1.5, 30.0, 0.6), 'patent': (34.0, 55.0, 1.1)}     # each tree's axes: left edge, width (mm), half-width (leaf lengths)
-F1_PEOPLE_H = 13.5                                    # mm: the band under the trees that holds the two bylines
+F1_PEOPLE_H = 15.0                                    # mm: the band under the trees that holds the two bylines
+F1_ICON_H = 2.3                                       # mm: the height of a person on the bylines
 HEAD_SIZES = (ROW_TYPE['letter'], ROW_TYPE['title'], ROW_TYPE['annot'])
-LOWER = grid_geometry([(None, None, None, kind, None) for kind in ('change', 'ratio', 'change', 'ratio')])     # the four panels E to H: their cells (mm)
+LOWER = grid_geometry([(None, None, None, kind, None) for kind in ('change', 'ratio', 'change', 'ratio')])     # the four panels D to G: their cells (mm)
 CITING = {'paper': ('Paper', 'citing papers'), 'patent': ('Paired patent', 'citing patents')}
 F1_DESCENT_LABEL = 2003.5                             # the year beside which the patent's longest line of descent is labelled (a clear place of this tree)
 
 
 def tree_key(cv, x, y, step=2.95):
     """The key of the citation trees, its first line at (x, y)."""
-    leaf = lambda t: dict(color=TREE_COLOR[t], lw=1.5, marker='o', ms=2.3, markevery=[1], mew=0)
-    rows = [(leaf('F'), 'Foundation citer'), (leaf('E'), 'Extension citer'), (leaf('G'), 'Generalization citer'),
+    dot = lambda t: dict(color=TREE_COLOR[t], lw=0, marker='o', ms=2.6, markevery=[1], mew=0)       # in the key a citer is a dot (its leaf in the tree)
+    rows = [(dot('F'), 'Foundation citer'), (dot('E'), 'Extension citer'), (dot('G'), 'Generalization citer'),
             (dict(color=TREE_COLOR['F'], lw=0.6, alpha=0.7), 'cites an earlier citer'), (dict(color=TREE_COLOR['E'], lw=0.6, alpha=0.85), 'cites a reference'),
             (dict(color=DESCENT, lw=1.5, marker='o', ms=2.6, mew=0), 'longest line of descent')]
     for i, (style, word) in enumerate(rows):
         cv.plot([x, x + 4.2], [y - step * i] * 2, solid_capstyle='round', zorder=4, **style)
         cv.text(x + 5.5, y - step * i, word, fontsize=ROW_TYPE['legend'], color=INK, ha='left', va='center')
-    cv.text(x, y - step * len(rows), 'generation 0: cites no earlier citer', fontsize=ROW_TYPE['legend'], color=F1_MUTED, ha='left', va='center')
 
 
-def draw_bylines(cv, bylines, top=F1_PEOPLE_H - 1.3, step=2.45, x_paper=27.0, x_patent=44.0):
-    """Under the trees: the paper's authors (right-aligned, ending at x_paper mm) and the patent's inventors (from x_patent),
-    each in the order of its source, the people whom the author-inventor mapping finds on both joined by a dotted line."""
+def person_icon(cv, x, y, color, z=6):
+    """A person, head and shoulders, centred on x with its middle at y (F1_ICON_H mm tall)."""
+    s = F1_ICON_H / 2.1
+    cv.add_patch(Circle((x, y + 0.52 * s), 0.46 * s, fc=color, ec='white', lw=0.25, zorder=z))
+    cv.add_patch(Wedge((x, y - 1.02 * s), 0.92 * s, 0, 180, fc=color, ec='white', lw=0.25, zorder=z))
+
+
+def scientist_icon(cv, x, y, color=PAPER, z=7):
+    """A scientist: a person with a flask at the shoulder."""
+    person_icon(cv, x, y, color)
+    s, bx, by = F1_ICON_H / 2.1, x + 0.78, y - 1.02
+    body = [(-0.15, 1.05), (0.15, 1.05), (0.15, 0.6), (0.5, 0.0), (-0.5, 0.0), (-0.15, 0.6)]
+    cv.add_patch(Polygon([(bx + a * s, by + b * s) for a, b in body], closed=True, fc='white', ec=color, lw=0.45, zorder=z, joinstyle='round'))
+    fill = [(-0.36, 0.08), (0.36, 0.08), (0.24, 0.3), (-0.24, 0.3)]
+    cv.add_patch(Polygon([(bx + a * s, by + b * s) for a, b in fill], closed=True, fc=color, ec='none', zorder=z + 0.1))
+
+
+def inventor_icon(cv, x, y, color=PATENT, z=7):
+    """An inventor: a person with a light bulb beside the head."""
+    person_icon(cv, x - 0.25, y, color)
+    s, bx, by = F1_ICON_H / 2.1, x + 0.75, y + 0.05
+    cv.add_patch(Circle((bx, by + 0.62 * s), 0.36 * s, fc='white', ec=color, lw=0.45, zorder=z))
+    cv.add_patch(Rectangle((bx - 0.16 * s, by), 0.32 * s, 0.27 * s, fc=color, ec='none', zorder=z))
+    c = np.array([bx, by + 0.62 * s])
+    for a in (40, 90, 140):
+        u = np.array([np.cos(np.radians(a)), np.sin(np.radians(a))])
+        cv.plot(*zip(c + u * 0.52 * s, c + u * 0.78 * s), color=color, lw=0.45, solid_capstyle='round', zorder=z)
+
+
+def draw_bylines(fig, cv, bylines, top=F1_PEOPLE_H - 1.3, step=2.75, x_paper=28.0, x_patent=43.5):
+    """Under the trees: the paper's authors (each name before a scientist at x_paper mm) and the patent's inventors (each name
+    after an inventor at x_patent mm). The people found on both bylines (`same_person`; `link` says how) come first, each pair
+    on one row joined by a dotted line, all of them inside one dashed outline; the other people follow in the order of their
+    source."""
     size = ROW_TYPE['legend']
-    cv.text(x_paper, top, "Paper's authors", fontsize=size, color=PAPER, fontweight='bold', ha='right', va='center')
-    cv.text(x_patent, top, "Patent's inventors", fontsize=size, color=PATENT, fontweight='bold', ha='left', va='center')
+    cv.text(x_paper + 1.1, top, "Paper's authors", fontsize=size, color=PAPER, fontweight='bold', ha='right', va='center')
+    cv.text(x_patent - 1.1, top, "Patent's inventors", fontsize=size, color=PATENT, fontweight='bold', ha='left', va='center')
+    paper = bylines[bylines.document == 'paper'].sort_values('position')
+    linked = paper[paper.same_person.notna()]
+    paper = pd.concat([linked, paper[paper.same_person.isna()]])
+    patent = bylines[bylines.document == 'patent'].sort_values('position')
+    rank = {p: i for i, p in enumerate(linked.same_person)}
+    patent = patent.assign(_r=patent.person.map(rank).fillna(len(rank) + patent.position)).sort_values('_r')
     at = {}
-    for side, x, ha in (('paper', x_paper, 'right'), ('patent', x_patent, 'left')):
-        rows = bylines[bylines.document == side].sort_values('position')
+    for side, rows, x in (('paper', paper, x_paper), ('patent', patent, x_patent)):
         for i, r in enumerate(rows.itertuples()):
-            y = top - step * (i + 1)
-            cv.text(x, y, r.name, fontsize=size, color=INK, ha=ha, va='center')
+            y = top - step * (i + 1) - 0.35
+            if side == 'paper':
+                scientist_icon(cv, x, y)
+                cv.text(x - 1.7, y, r.name, fontsize=size, color=INK, ha='right', va='center')
+            else:
+                inventor_icon(cv, x, y)
+                cv.text(x + 1.9, y, r.name, fontsize=size, color=INK, ha='left', va='center')
             at[r.person] = y
-    for r in bylines[(bylines.document == 'paper') & bylines.same_person.notna()].itertuples():
-        cv.plot([x_paper + 0.9, x_patent - 0.9], [at[r.person], at[r.same_person]], color=F1_MUTED, lw=0.6, ls=(0, (1, 1.2)), solid_capstyle='round')
-    cv.text(x_patent + 23.0, top - step, 'dotted: same person,', fontsize=size, color=F1_MUTED, ha='left', va='center')
-    cv.text(x_patent + 23.0, top - 2 * step, 'not a citation', fontsize=size, color=F1_MUTED, ha='left', va='center')
+    for r in linked.itertuples():
+        cv.plot([x_paper + 1.9, x_patent - 1.9], [at[r.person], at[r.same_person]], color=F1_MUTED, lw=0.6, ls=(0, (1, 1.2)), solid_capstyle='round', zorder=5)
+    if len(linked):
+        ys = [at[p] for p in linked.person]
+        left = x_paper - 1.7 - max(text_width_mm(fig, n, size) for n in linked.name) - 1.2
+        right = x_patent + 1.9 + max(text_width_mm(fig, n, size) for n in patent[patent.person.isin(linked.same_person)].name) + 1.2
+        lo, hi = min(ys) - 1.55, max(ys) + 1.45
+        cv.add_patch(FancyBboxPatch((left, lo), right - left, hi - lo, boxstyle='round,pad=0,rounding_size=1.4', fc='none', ec=F1_MUTED,
+                                    lw=0.6, ls=(0, (2.2, 1.4)), zorder=4))
+        cv.text(right + 1.2, hi - 1.2, 'the same people:', fontsize=size, color=F1_MUTED, ha='left', va='center')
+        cv.text(right + 1.2, hi - 1.2 - step, 'scientist–inventors', fontsize=size, color=F1_MUTED, ha='left', va='center')
 
 
 def trees_span(trees, maxd, height, guess):
@@ -347,9 +396,10 @@ def draw_b(cv, x, y, right):
 
 
 def draw_trees(fig, cv, nodes, links, documents, low, size, bylines=None):
-    """Panels C and D in the lower left of a figure of `size` mm whose lower band is `low` mm high: the citation trees of the
-    paper and of the paired patent on common scales, each under its head (the document, its improbability decile, its citing
-    documents in all and by type), and under the trees the two bylines (when `bylines` is given)."""
+    """Panel C in the lower left of a figure of `size` mm whose lower band is `low` mm high: the citation trees of the paper
+    and of the paired patent on common scales under one letter, each under its head (the document, its improbability decile,
+    its citing documents in all and by type), the two focal documents joined by a dotted line, and under the trees the two
+    bylines (when `bylines` is given)."""
     W, H = size
     documents = documents.set_index('document')
     trees = {side: tree_of(nodes[nodes.document == side], links[links.document == side]) for side in F1_TREES}
@@ -362,7 +412,7 @@ def draw_trees(fig, cv, nodes, links, documents, low, size, bylines=None):
         drawn[side] = {}
         drawn[side]['counts'] = draw_tree(ax, trees[side], side, ah, width, maxd, xlim=(-half, half), ylim=years, out=drawn[side])
     per_year, per_leaf = ah / (years[1] - years[0]), F1_TREES['patent'][1] / (2 * F1_TREES['patent'][2])
-    for letter_, side, x in (('C', 'paper', 0.0), ('D', 'patent', F1_TREES['patent'][0] - 0.8)):
+    for letter_, side, x in (('C', 'paper', 0.0), ('', 'patent', F1_TREES['patent'][0] - 0.8)):     # one letter for the two trees
         k, (title, citers) = drawn[side]['counts'], CITING[side]
         lines = (documents.name[side], f'improbability decile {int(documents.improbability_decile[side])}', f"{k['citers']:,} {citers}")
         n = summary(trees[side])                                        # the citing documents by type (one tied between two counts half for each)
@@ -373,9 +423,13 @@ def draw_trees(fig, cv, nodes, links, documents, low, size, bylines=None):
                + page(4.8, low - 8.6, 4.2, 5.4, FOCAL_COLOR[side], seal=side == 'patent', lw=0.6), x, 0.0)
     tree_key(cv, 2.6, low - 32.0)
     if bylines is not None:
-        draw_bylines(cv, bylines)
+        draw_bylines(fig, cv, bylines)
     # the depth of each lineage, said beside its longest line of descent; the roots named once
     to_mm = lambda side, p: (F1_TREES[side][0] + (p[0] + F1_TREES[side][2]) * per_leaf, ay + (p[1] - years[0]) * per_year)
+    # the patent-paper pair: the two focal documents joined by a dotted line, as panel A joins the paper and the patent
+    (px, py), (qx, qy) = to_mm('paper', drawn['paper']['focal']), to_mm('patent', drawn['patent']['focal'])
+    cv.plot([px + 1.3, qx - 1.3], [py, qy], color=INK, lw=0.7, ls=(0, (1, 1.3)), solid_capstyle='round', dash_capstyle='round', zorder=3)
+    cv.text(37.0, py + 1.4, 'patent–paper pair', fontsize=ROW_TYPE['legend'], color=INK, ha='center', va='bottom', zorder=3)
     said = lambda side: f"generation {drawn[side]['counts']['deepest_generation']}"
     if len(drawn['paper']['chain']):
         ex, ey = to_mm('paper', drawn['paper']['chain'][-1])
@@ -403,16 +457,16 @@ def panel_b():
     return fig
 
 
-def panels_c_d(nodes, links, documents, bylines=None):
-    """Panels C and D alone, at their size in the figure (the lower band is as high as the four panels beside it)."""
+def panel_c(nodes, links, documents, bylines=None):
+    """Panel C alone, at its size in the figure (the lower band is as high as the four panels beside it)."""
     width, height = ROW_W - LOWER['width'], LOWER['height']
     fig, cv = sheet(width, height)
     draw_trees(fig, cv, nodes, links, documents, height, (width, height), bylines)
     return fig
 
 
-def panels_e_to_h(lines, tops, smooth=True):
-    """Panels E to H alone: the pairs along the paper's improbability; smooth: the lines as smoothing splines, as in the
+def panels_d_to_g(lines, tops, smooth=True):
+    """Panels D to G alone: the pairs along the paper's improbability; smooth: the lines as smoothing splines, as in the
     figure (the dots are the estimates)."""
     fig, _ = sheet(LOWER['width'], LOWER['height'])
     grid_panels(fig, figure1_panels(tops), smooth, axis_of(lines, names=MAIN_NAMES), emphasis=EMPHASIS)
@@ -420,15 +474,14 @@ def panels_e_to_h(lines, tops, smooth=True):
 
 
 def tree_table(nodes, links):
-    """The two trees in numbers, one row per panel."""
-    rows = [dict(panel=letter_, document=side, **summary(tree_of(nodes[nodes.document == side], links[links.document == side])))
-            for letter_, side in (('C', 'paper'), ('D', 'patent'))]
-    return pd.DataFrame(rows).set_index('panel')
+    """The two trees of panel C in numbers, one row a document."""
+    rows = [dict(document=side, **summary(tree_of(nodes[nodes.document == side], links[links.document == side]))) for side in ('paper', 'patent')]
+    return pd.DataFrame(rows).set_index('document')
 
 
 def draw(lines, tops, nodes, links, documents, bylines=None):
-    """Figure 1 from the tables of data/figure1: A (improbability) and B (the citation types) above; C and D (the citation
-    trees of the example pair, the two bylines under them) beside E to H (the pairs along the paper's improbability) below.
+    """Figure 1 from the tables of data/figure1: A (improbability) and B (the citation types) above; C (the citation trees
+    of the example pair, the two bylines under them) beside D to G (the pairs along the paper's improbability) below.
     Returns the figure (180 x 165 mm)."""
     W, H = float(ROW_W), F1_TOP + F1_GAP + LOWER['height']
     fig, cv = sheet(W, H)

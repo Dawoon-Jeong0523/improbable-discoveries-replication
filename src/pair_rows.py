@@ -3,9 +3,9 @@
 Two kinds of panel. A *change* panel draws the change of a rank from decile 1 on citation windows of three, five and ten
 years (lighter for the shorter window, with the 95% band of the five-year line) for the paper and for the paired patent. A
 *ratio* panel draws the probability that the document is in the top 25, 10, 5 or 1% of its reference population, relative
-to decile 1, on a logarithmic axis (`top_panel` brings one cutoff forward, as Figure 1 F and H do with the top 5%).
-`grid_panels` sets four such panels in two rows of two (Figure 1 E to H) and `draw_row`
-sets them in a row with a note under each; the figures of Supplementary section S10 that repeat Figure 1 E to H are drawn
+to decile 1, on a logarithmic axis (`top_panel` brings one cutoff forward, as Figure 1 E and G do with the top 5%).
+`grid_panels` sets four such panels in two rows of two (Figure 1 D to G) and `draw_row`
+sets them in a row with a note under each; the figures of Supplementary section S10 that repeat Figure 1 D to G are drawn
 with the same panels.
 
 The panels read two tables. `lines_of` and `tops_of` bring the tidy tables of data/ into the columns they use, and
@@ -374,7 +374,7 @@ def top_panel(ax, table, ylim, ticks, emphasis, reach=1.0, by=X, xlabel='Paper i
 
 
 def main_panels(letters, tops, foundation='foundation citations', title='Foundation citations'):
-    """The four panels of Figure 1 E to H: citations and the Foundation citations, each by mean rank on three windows and at
+    """The four panels of Figure 1 D to G: citations and the Foundation citations, each by mean rank on three windows and at
     the top on the five-year window. tops: the tidy table of tops along the improbability the panels run along."""
     a, b, c, d = letters
     return [(a, 'Citations', 'Mean rank', 'change', ('citations', MAIN_YLABEL)), (b, 'Citations', 'Top of the distribution', 'ratio', tops_of(tops, 'citations')),
@@ -382,10 +382,10 @@ def main_panels(letters, tops, foundation='foundation citations', title='Foundat
 
 
 def figure1_panels(tops):
-    """The four panels of Figure 1 E to H under the names the figure gives them (MAIN_HEADS): the rank by total citations and
+    """The four panels of Figure 1 D to G under the names the figure gives them (MAIN_HEADS): the rank by total citations and
     by Foundation citations, and the top of each distribution."""
     return [(letter_, title, subtitle, kind, what)
-            for (letter_, _, _, kind, what), (title, subtitle) in zip(main_panels('EFGH', tops), MAIN_HEADS)]
+            for (letter_, _, _, kind, what), (title, subtitle) in zip(main_panels('DEFG', tops), MAIN_HEADS)]
 
 
 def grid_figure(panels, axis, smooth=True, beside=(), extra_right=0.0):

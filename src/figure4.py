@@ -56,17 +56,21 @@ STAGES4 = [('early', 'Early career', f'≤ {EARLY} y', EARLY_CAREER), ('mid', 'M
            ('senior', 'Senior', f'≥ {SENIOR} y', SENIOR_CAREER)]
 
 
-def draw_stage_panel(c, D, strip, S, xlabel):
+def draw_stage_panel(c, D, strip, S, xlabel, side):
     """Panels G and H. Above: each career stage's share of the citing teams as a change from decile 1 (points), named at
     its end with its stars and its share at decile 1. Below: the shift of the citing teams' career age, deciles 8-10
     minus 1-3 (points), coloured by stage.
 
     D: shares by decile (rows) and stage (columns); strip: the shift by career age, 0 to 40 years (the label of the
-    senior teams sums the ages from 20 to 40); S: the test of each stage."""
+    senior teams sums the ages from 20 to 40); S: the test of each stage; side: 'paper' or 'patent', the documents cited,
+    which the title names in their colour."""
     W, Hh = size_mm(c)
     Lm, Rm = 11.5, 19.0
     ax = ax_at(c, Lm, 38.0, W - Lm - Rm, Hh - 38.0 - 6.5)
-    mm_canvas(c).text(Lm, Hh - 1.6, 'Career stage of the citing teams', fontsize=TYPE['small'], color=INK, fontweight='bold', va='top')
+    # the title and the x-axis label in the colour of the cited documents (side: 'paper' or 'patent'): papers red, patents blue
+    noun, side_c = ('papers', PAPER) if side == 'paper' else ('patents', PATENT)
+    mm_canvas(c).text(Lm, Hh - 1.6, 'Career stage of the teams citing ' + noun, fontsize=TYPE['small'], color=side_c, fontweight='bold',
+                      va='top')
     ch = {k: D[k] - D[k].iloc[0] for k, *_ in STAGES4}
     for k, _, _, col in STAGES4:
         ax.plot(D.index, ch[k], '-o', color=col, lw=LW['data'], ms=MS['small'], mec='white', mew=.3, zorder=3)
@@ -76,7 +80,7 @@ def draw_stage_panel(c, D, strip, S, xlabel):
     ax.set_xlim(.6, 10.4); ax.set_xticks(range(1, 11)); ax.set_xticklabels(['1', '', '', '', '5', '', '', '', '', '10'])
     ax.yaxis.set_major_locator(MaxNLocator(nbins=5, integer=True))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v:+.0f}'.replace('-', '−').replace('+0', '0')))
-    ax.set_xlabel(xlabel, labelpad=1.5); ax.set_ylabel('Citing-team share minus\nits decile-1 share (pp)')
+    ax.set_xlabel(xlabel, labelpad=1.5, color=side_c); ax.set_ylabel('Citing-team share minus\nits decile-1 share (pp)')
     open_axes(ax, grid='y')
     ends = np.array([ch[k].iloc[-1] for k, *_ in STAGES4])
     ys = spread(ends, mm_to_data(ax, dy_mm=5.4))
@@ -119,7 +123,7 @@ def draw_i(c):
     patent, one axis each."""
     W, H = size_mm(c)
     Lm, Rm, y0 = 11.5, 18.5, 38.0                               # the margins of panels G and H, and the height their strip takes: here the three small axes
-    w_ax, h_ax = W - Lm - Rm, H - y0 - 2.5
+    w_ax, h_ax = W - Lm - Rm, H - y0 - 6.5                      # room above for the title, as G and H keep
     ax = ax_at(c, Lm, y0, w_ax, h_ax)
     D5 = EXAMINER
     for g_, lab, colr, mk, _ in EXAMINER_SERIES:
@@ -137,7 +141,8 @@ def draw_i(c):
     ax.set_ylim(y_foot, y_foot + h_ax * per_mm)
     ax.set_xlim(.6, 10.4); ax.set_xticks(range(1, 11)); ax.set_xticklabels(['1', '', '', '', '5', '', '', '', '', '10'])
     ax.set_yticks([v for v in MaxNLocator(nbins=6, steps=[1, 2, 2.5, 5, 10]).tick_values(lo, hi) if y_foot <= v <= hi + .5 * per_mm])
-    ax.set_xlabel("Focal patent improbability decile", labelpad=1.5)
+    ax.set_xlabel("Focal patent improbability decile", labelpad=1.5, color=PATENT)       # the patents' blue, as the title
+    mm_canvas(c).text(Lm, H - 1.6, 'Examiner-added citations to patents', fontsize=TYPE['small'], color=PATENT, fontweight='bold', va='top')
     ax.set_ylabel('Examiner-added citations\nper patent (5 y)')
     open_axes(ax, grid='y')
     mm = mm_canvas(c)
@@ -189,7 +194,7 @@ def draw_i(c):
         mm.text(Lm + j * (ws + gap) + (ws if right else 0), ys + hs + .7, CITATION_TYPE[T][0], fontsize=TYPE['small'], color=CITATION_TYPE[T][1], fontweight='bold',
                 va='bottom', ha='right' if right else 'left')
         if j == 1:
-            a_.set_xlabel("Focal patent improbability decile", fontsize=TYPE['small'], labelpad=1.2)
+            a_.set_xlabel("Focal patent improbability decile", fontsize=TYPE['small'], labelpad=1.2, color=PATENT)
     mm.text(1.5, 8.6 + 15.5 + 1.0, 'By citation type: examiner-added, per patent (5 y)', fontsize=TYPE['small'], color=INK, va='bottom')
 
 
@@ -331,7 +336,7 @@ def _draw_a_to_f(fig, top=0.0):
 def _draw_stage(fig, side, name, x=0.0, y=0.0, height=LOWER_ROW_H):
     """Panel G (papers) or H (patents), `height` mm high."""
     c = cell(fig, x, y, 60, height)
-    draw_stage_panel(c, STAGE_SHARES[side], AGE_SHIFT[side], STAGE_TESTS[side], f'Focal {side} improbability decile')
+    draw_stage_panel(c, STAGE_SHARES[side], AGE_SHIFT[side], STAGE_TESTS[side], f'Focal {side} improbability decile', side)
     letter(c, name.upper())
 
 

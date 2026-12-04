@@ -1,0 +1,7 @@
+first,second,same_sign,significant,r,largest_difference
+"BERT-base, grant-year patent chain",domain models,16 of 16,14 of 14,0.992,0.54
+the manuscript,domain models,16 of 16,13 of 13,0.988,0.81
+the manuscript,SciBERT for the papers alone,16 of 16,13 of 13,0.997,0.49
+"BERT-base, grant-year patent chain",BERT for Patents alone,16 of 16,14 of 14,0.994,0.52
+the manuscript,"BERT-base, grant-year patent chain",16 of 16,13 of 13,0.997,0.43
+"the manuscript, all pairs",the manuscript,15 of 16,13 of 13,0.991,0.68
