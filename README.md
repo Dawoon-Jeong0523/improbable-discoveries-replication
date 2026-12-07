@@ -1,4 +1,4 @@
-# 📘 Improbable discoveries are overlooked in science but anchor high-impact inventions
+# 📘 High-impact technologies build on improbable discoveries that science discounts
 
 Replication materials for the paper and its Supplementary Materials.
 
