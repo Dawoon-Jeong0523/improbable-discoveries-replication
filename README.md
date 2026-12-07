@@ -37,7 +37,7 @@ and the score files are not included.
 │   ├── pair_rows.py                # Panels that follow the pairs along an improbability (Figure 1 D to G; section S10)
 │   ├── pair_model.py               # The model behind Figure 3 C and D
 │   ├── figure1_pptx.py             # Writes static/Figure1_panels_AB.pptx from the marks of figure1.py
-│   ├── release_check.py            # Compares the tables of data/ with the released scores of the documents (see Data)
+│   ├── release_check.py            # Compares the tables of data/ with the document scores to be deposited (see Data)
 │   └── fonts/                      # Nimbus Sans, the typeface of the figures
 │
 ├── static/                         # A schematic panel (the three citation types) and Figure1_panels_AB.pptx,
@@ -131,11 +131,20 @@ patent-paper pairs:
 - `data/figure1/example_tree_*.parquet`: the documents that cite the example pair of Figure 1 C and the citations
   among them, from which its citation trees are drawn
 
-The scores of the documents themselves are released apart from this folder, as three tables: `paper_master.parquet` and
-`patent_master.parquet` (one row per scored document: its year, its field or CPC section, and the raw score of its
-abstract) and `PPP_master.parquet` (the patent-paper pairs). `python -m src.release_check <folder of the three tables>`,
-run from the top folder, computes the standardized scores of the paper from those raw scores and compares them with the
-tables of this folder: the cells of the standardization, the pairs of Figure 3 C and D, and the example documents.
+The scores of the documents themselves are not in this folder. They will be deposited at Zenodo when the paper is
+published, as three tables: `paper_master.parquet` and `patent_master.parquet` (one row per scored document: its year,
+its field or CPC section, and the raw score of its abstract) and `PPP_master.parquet` (the patent-paper pairs). Until
+then, they are available to the editors and reviewers on request. With the three tables in one folder,
+`python -m src.release_check <folder of the three tables>`, run from the top folder, computes the standardized scores of
+the paper from those raw scores and compares them with the tables of this folder: the cells of the standardization, the
+pairs of Figure 3 C and D, and the example documents. The run needs about 14 GB of memory. The tables to be deposited
+(1.6 GB, 167 MB and 3.4 MB) have these SHA-256 checksums:
+
+```
+62fcbe98dd24d350126f692be59d43ffd96f3979f46ac8e65aa0600755c7aa0f  paper_master.parquet
+41f2c4f8042b592f27c2cb0678d170b4dffaf5bde83f60efef038721dec340fa  patent_master.parquet
+3d01396c03a1e9b5ed9cfe1ba5e9ecf80a02f36830f0e7d872bd10ad8acb2672  PPP_master.parquet
+```
 
 The papers leave out the records of the abstract service ChemInform, which reprinted summaries of chemistry papers
 published in other journals as works of their own (835,129 OpenAlex works; Supplementary Materials, section S1); the

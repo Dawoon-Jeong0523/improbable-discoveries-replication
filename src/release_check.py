@@ -1,6 +1,7 @@
-"""This folder's tables against the released document scores.
+"""This folder's tables against the document scores to be deposited at Zenodo.
 
-The scores of the documents are released as three tables, apart from this folder:
+The scores of the documents will be deposited at Zenodo when the paper is published (until then, they are available
+to the editors and reviewers on request), as three tables, apart from this folder:
 
     paper_master.parquet    one row a scored paper: OpenAlex identifier, publication year, field, the year of the checkpoint
                             that scored it, the number of tokens and the pseudo-perplexity (PPPL) of its abstract
@@ -13,7 +14,7 @@ the paper from those three tables alone and compares it with what the folder hol
     1. the cells of the standardization (year x field, filing year x CPC section): documents, mean and standard deviation
        of the raw score in each cell, against data/si/s02_improbability/raw_pppl_by_cell.parquet;
     2. the pairs behind Figure 3 C and D (data/figure3/pairs.parquet): each pair is an analyzed pair of the list, and its
-       years, field, section, checkpoint, improbability and improbability deciles follow from the released tables;
+       years, field, section, checkpoint, improbability and improbability deciles follow from the three tables;
     3. the first steps of the selection of the pairs (data/figure3/pair_selection.parquet) and the improbability of the
        paired documents among all documents (data/figure3/improbability_summary.parquet);
     4. the example documents of the figures and of the Supplementary Materials.
